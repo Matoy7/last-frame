@@ -26,8 +26,7 @@ export function LatestReviews({ articles, path }: { articles: Article[]; path: s
               <Link to={articlePath(a)} className="latest__row">
                 <div className="latest__text">
                   <h3>{film.replace(/\s*–$/, '')}</h3>
-                  <p className="latest__verdict">{verdict.join(' ')}</p>
-                  <p className="latest__deck">{a.deck}</p>
+                  <p>{verdict.join(' ')}</p>
                 </div>
                 <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
               </Link>

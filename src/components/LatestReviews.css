@@ -66,24 +66,15 @@
   text-wrap: balance;
 }
 
-.latest__verdict {
-  margin-top: var(--space-half);
-  font-size: var(--text-ui);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-item);
-}
-
-.latest__deck {
+.latest__row p {
   margin-top: var(--space-1);
-  color: var(--color-black-soft);
-  font-size: var(--text-meta);
+  font-size: var(--text-ui);
   line-height: var(--leading-meta);
   text-wrap: pretty;
 }
 
 .latest__row img {
   flex: none;
-  align-self: stretch; /* As tall as the text when that is taller than 5:4. */
   width: min(48%, 216px);
   height: auto;
   aspect-ratio: 5 / 4;
