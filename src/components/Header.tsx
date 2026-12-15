@@ -47,14 +47,10 @@ export function Header() {
         {menuOpen ? <CloseIcon /> : <MenuIcon />}
       </button>
 
-      {article ? (
-        <Link to="/" className="header__brand" aria-label={`${site.name}, לדף הבית`}>
-          <CameraIllustration />
-          <Wordmark />
-        </Link>
-      ) : (
+      <Link to="/" className="header__brand" aria-label={`${site.name}, לדף הבית`}>
         <CameraIllustration className="header__camera" />
-      )}
+        <Wordmark className="header__wordmark" />
+      </Link>
 
       <nav id="main-nav" className={`header__nav${menuOpen ? ' is-open' : ''}`} aria-label="ניווט ראשי">
         <ul>

@@ -1,6 +1,5 @@
 .header {
   --header-height: 64px;
-  --camera-width: 44px;
   position: relative;
   display: flex;
   align-items: center;
@@ -48,19 +47,45 @@
   }
 }
 
-/* The camera stands on whatever the header rests on: the masthead or the divider. */
-.header__camera {
-  --illustration-fill: var(--color-muted);
-  position: absolute;
-  inset-inline-start: 48px;
-  bottom: 0;
-  width: var(--camera-width);
-  height: auto;
-  pointer-events: none;
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
-.header--inner {
-  border-bottom: 1px solid var(--color-divider);
+.header__camera {
+  --illustration-fill: var(--color-muted);
+  width: 32px;
+  height: auto;
+}
+
+.header__wordmark {
+  width: 144px;
+  height: auto;
+}
+
+/* Phones: equal side columns keep the logo on the center line of the screen. */
+@media (max-width: 639.98px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header__search {
+    justify-self: end;
+    width: var(--control);
+    height: var(--control);
+    margin-inline-start: 0;
+  }
+
+  .header__search svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header__wordmark {
+    width: clamp(128px, 41vw, 176px);
+  }
 }
 
 .header__nav {
@@ -96,21 +121,36 @@
   border-bottom-color: var(--color-orange);
 }
 
-@media (max-width: 1023.98px) {
-  .header--inner .header__camera,
-  .header:has(.header__nav.is-open) .header__camera {
-    display: none;
-  }
-}
-
 @media (min-width: 640px) {
   .header {
     --header-height: 80px;
     --camera-width: 56px;
   }
 
-  .header__camera {
+  .header--inner {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  /* Outside articles the camera stands alone, on the masthead or the divider below the bar. */
+  .header:not(.header--article) .header__brand {
+    position: absolute;
     inset-inline-start: 56px;
+    bottom: 0;
+  }
+
+  .header:not(.header--article) .header__camera {
+    width: var(--camera-width);
+  }
+
+  .header:not(.header--article) .header__wordmark {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .header.header--inner .header__brand,
+  .header:not(.header--article):has(.header__nav.is-open) .header__brand {
+    display: none;
   }
 }
 
@@ -124,11 +164,11 @@
     display: none;
   }
 
-  .header__camera {
+  .header:not(.header--article) .header__brand {
     inset-inline-start: 32px;
   }
 
-  .header--inner .header__camera {
+  .header.header--inner .header__brand {
     inset-inline-start: 0;
   }
 
@@ -175,23 +215,6 @@
 }
 
 /* Articles carry the name in the bar: camera and logo on the right, search on the left. */
-.header__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.header__brand svg:first-child {
-  --illustration-fill: var(--color-muted);
-  width: 32px;
-  height: auto;
-}
-
-.header__brand svg:last-child {
-  width: 144px;
-  height: auto;
-}
-
 @media (min-width: 1024px) {
   .header--article {
     --header-height: 80px;
@@ -211,11 +234,11 @@
     margin-inline-start: 0;
   }
 
-  .header__brand svg:first-child {
+  .header--article .header__camera {
     width: 40px;
   }
 
-  .header__brand svg:last-child {
+  .header--article .header__wordmark {
     width: clamp(144px, 15vw, 208px);
   }
 }

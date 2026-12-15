@@ -1,25 +1,13 @@
-/* The lettering always spans the content grid, edge to edge. */
+/* Spans the content grid, edge to edge. Phones show the name in the header instead. */
 .masthead__line {
+  display: none;
   width: 100%;
   height: auto;
   overflow: hidden;
 }
 
-.masthead__line--full {
-  display: none;
-}
-
-/* Phones: one word per line keeps the name as loud as it is on desktop. */
-.masthead__line--split + .masthead__line--split {
-  margin-top: var(--space-1);
-}
-
 @media (min-width: 640px) {
-  .masthead__line--full {
+  .masthead__line {
     display: block;
-  }
-
-  .masthead__line--split {
-    display: none;
   }
 }
