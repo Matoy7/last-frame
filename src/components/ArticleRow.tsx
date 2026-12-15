@@ -17,7 +17,7 @@ interface Props {
   article: Article
   /** Topic cards leave out the meta line. */
   showMeta?: boolean
-  /** The dark topic card lets its larger pictures lead instead. */
+  /** Topic cards let their larger pictures lead instead. */
   showArrow?: boolean
   onNavigate?: () => void
 }

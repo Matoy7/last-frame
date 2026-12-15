@@ -49,6 +49,10 @@
   color: var(--color-orange);
 }
 
+.topic--dark .topic__title span:first-child {
+  color: var(--color-orange);
+}
+
 /* All illustrations share one optical height. */
 .topic__art {
   flex: none;
@@ -81,28 +85,6 @@
 .topic .article-row h3 span:first-child:nth-last-child(3) ~ span {
   font-size: 0.89em;
   font-weight: var(--weight-medium);
-}
-
-@media (max-width: 1199.98px) {
-  .topic .article-row {
-    gap: var(--space-2);
-  }
-}
-
-/* Narrow columns: a smaller thumbnail leaves the headline its width. */
-@media (max-width: 639.98px), (min-width: 1024px) {
-  .topic .article-row {
-    gap: var(--space-1);
-  }
-
-  .topic .article-row__arrow {
-    margin-inline-start: var(--space-1);
-  }
-
-  .topic .article-row__thumb {
-    width: 72px;
-    height: 56px;
-  }
 }
 
 /* Tablet: the heading moves beside its list, so rows keep a readable width. */
@@ -138,23 +120,18 @@
 }
 
 /*
- * The dark card is picture-led: no arrows, landscape stills on the left, text centered beside
- * them. At 128x88 with 16px above and below, a still fills the same 120px row as the other
- * cards, so all three stay level.
+ * Rows are picture-led: no arrows, landscape stills on the left, text centered beside them.
+ * At 128x88 with 16px above and below, a still fills a 120px row exactly; longer headlines make the whole set taller together.
  */
-.topic--dark {
+.topic {
   --still-width: 120px;
 }
 
-.topic--dark .topic__title span:first-child {
-  color: var(--color-orange);
-}
-
-.topic--dark .article-row {
+.topic .article-row {
   gap: var(--space-2);
 }
 
-.topic--dark .article-row .article-row__thumb {
+.topic .article-row .article-row__thumb {
   width: var(--still-width);
   height: auto;
   aspect-ratio: 16 / 11;
@@ -162,50 +139,46 @@
 }
 
 /* The divider counts as part of the 16px above the still. */
-.topic--dark li + li {
+.topic li + li {
   padding-top: calc(var(--space-2) - 1px);
 }
 
-.topic--dark .article-row h3 {
+.topic .article-row h3 {
   transition: color 0.15s;
 }
 
-.topic--dark .article-row:hover h3 {
+.topic .article-row:hover h3 {
   color: var(--color-orange);
 }
 
 @media (max-width: 359.98px) {
-  .topic--dark {
+  .topic {
     --still-width: 104px;
   }
 }
 
 @media (min-width: 640px) {
-  .topic--dark {
+  .topic {
     --still-width: 144px;
   }
 
-  .topic--dark .article-row {
+  .topic .article-row {
     gap: var(--space-3);
   }
 }
 
 @media (min-width: 1024px) {
-  .topic--dark {
+  .topic {
     --still-width: 112px;
   }
 
-  .topic--dark .article-row {
+  .topic .article-row {
     gap: var(--space-2);
   }
 }
 
 @media (min-width: 1200px) {
-  .topic--dark {
+  .topic {
     --still-width: 128px;
-  }
-
-  .topic--dark .article-row {
-    gap: var(--space-3);
   }
 }
