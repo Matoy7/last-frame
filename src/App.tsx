@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
 import { ReviewCardShape } from './components/ReviewCard.tsx'
 import { articleTitle, findArticle } from './content/articles.ts'
-import { pages, site } from './content/site.ts'
+import { pages, redirects, site } from './content/site.ts'
 import { AboutPage } from './pages/AboutPage.tsx'
 import { ArticlePage } from './pages/ArticlePage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
@@ -44,9 +44,11 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/reviews" element={<ListingPage title="ביקורות" section="reviews" />} />
-            <Route path="/lists" element={<ListingPage title="רשימות מומלצות" section="lists" />} />
-            <Route path="/festivals" element={<ListingPage title="פסטיבלים" section="festivals" />} />
-            <Route path="/articles" element={<ListingPage title="מאמרים" />} />
+            <Route path="/opinions" element={<ListingPage title="דעות" section="opinion" />} />
+            <Route path="/events" element={<ListingPage title="אירועים" section="events" />} />
+            {Object.entries(redirects).map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
             <Route path="/topics" element={<TopicsPage />} />
             <Route path="/israeli" element={<ListingPage title="קולנוע ישראלי" category="israeli" />} />
             <Route path="/world" element={<ListingPage title="קולנוע עולמי" category="world" />} />

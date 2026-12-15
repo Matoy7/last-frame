@@ -3,7 +3,7 @@ export const site = {
   /** Under the name on the homepage. */
   subtitle: 'ביקורות ושאר מחשבות על קולנוע',
   tagline: 'ביקורות קולנוע ישראלי ועולמי',
-  description: 'מגזין קולנוע עצמאי: ביקורות קולנוע ישראלי ועולמי, רשימות מומלצות, פסטיבלים ומאמרים.',
+  description: 'מגזין קולנוע עצמאי: ביקורות קולנוע ישראלי ועולמי, דעות ואירועים.',
   /** Used for link previews, which need full addresses. Change it when moving to a custom domain. */
   origin: 'https://matoy7.github.io',
 }
@@ -18,15 +18,21 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   { path: '/', nav: 'בית', title: site.tagline },
   { path: '/reviews', nav: 'ביקורות', title: 'ביקורות' },
-  { path: '/lists', nav: 'רשימות מומלצות', title: 'רשימות מומלצות' },
-  { path: '/festivals', nav: 'פסטיבלים', title: 'פסטיבלים' },
-  { path: '/articles', nav: 'מאמרים', title: 'מאמרים' },
+  { path: '/opinions', nav: 'דעות', title: 'דעות' },
+  { path: '/events', nav: 'אירועים', title: 'אירועים' },
   { path: '/about', nav: 'על האתר', title: 'על האתר' },
   { path: '/topics', title: 'כל הנושאים' },
   { path: '/israeli', title: 'קולנוע ישראלי' },
   { path: '/world', title: 'קולנוע עולמי' },
   { path: '/documentary', title: 'דוקומנטרי' },
 ]
+
+/** Former addresses, kept so links shared before the sections were renamed still work. */
+export const redirects: Record<string, string> = {
+  '/lists': '/opinions',
+  '/articles': '/opinions',
+  '/festivals': '/events',
+}
 
 export const navItems = pages.filter((p): p is PageMeta & { nav: string } => Boolean(p.nav))
 
@@ -38,7 +44,7 @@ export const link = (path: string) => {
 
 export const footerColumns = [
   { title: 'קטגוריות', links: ['/reviews', '/israeli', '/world', '/documentary'].map(link) },
-  { title: 'עוד באתר', links: ['/festivals', '/lists', '/articles', '/about'].map(link) },
+  { title: 'עוד באתר', links: ['/opinions', '/events', '/about'].map(link) },
 ]
 
 /** Fill in the profile addresses: an icon becomes a link as soon as it has one. */

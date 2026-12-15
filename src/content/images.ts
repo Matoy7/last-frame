@@ -30,9 +30,8 @@ export const reviewerUrl = (id: ReviewerId) => faces[`../assets/reviewers/${id}.
 /** Cinema photographs for articles that only have a thumbnail, which is too small for a hero. */
 const sectionPhoto: Record<Section, { photo: string; caption: string }> = {
   reviews: { photo: 'theatre', caption: 'אולם קולנוע, רגע לפני שהסרט מתחיל' },
-  lists: { photo: 'archive', caption: 'גלילי פילם בארכיון' },
-  festivals: { photo: 'premiere', caption: 'הכניסה לקולנוע בערב בכורה' },
-  opinion: { photo: 'theatre', caption: 'אולם קולנוע, רגע לפני שהסרט מתחיל' },
+  events: { photo: 'premiere', caption: 'הכניסה לקולנוע בערב בכורה' },
+  opinion: { photo: 'archive', caption: 'גלילי פילם בארכיון' },
 }
 
 export function heroPhoto(article: Article) {

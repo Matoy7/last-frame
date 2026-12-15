@@ -49,7 +49,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="סרט, פסטיבל, מבקר…"
+            placeholder="סרט, אירוע, מבקר…"
             aria-label="מה לחפש?"
           />
           <SearchIcon className="search__icon" />

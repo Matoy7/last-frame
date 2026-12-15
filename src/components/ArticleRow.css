@@ -69,11 +69,11 @@
   background: var(--color-cream);
 }
 
-.article-row__thumb--art.is-festivals {
+.article-row__thumb--art.is-events {
   background: var(--color-lavender);
 }
 
-.article-row__thumb--art.is-lists {
+.article-row__thumb--art.is-opinion {
   --illustration-ink: var(--color-black-soft);
   background: var(--color-black-soft);
 }

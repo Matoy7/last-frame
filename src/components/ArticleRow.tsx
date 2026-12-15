@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom'
 import { articlePath, type Article, type Section } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
 import { ArrowIcon } from './Icons.tsx'
-import { CameraIllustration, DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
+import { DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
 import { StarRating } from './StarRating.tsx'
 import './ArticleRow.css'
 
-const fallbackArt: Record<Section, typeof CameraIllustration> = {
+const fallbackArt: Record<Section, typeof PopcornIllustration> = {
   reviews: PopcornIllustration,
-  festivals: LaurelIllustration,
-  lists: DirectorsChairIllustration,
-  opinion: CameraIllustration,
+  opinion: DirectorsChairIllustration,
+  events: LaurelIllustration,
 }
 
 interface Props {

@@ -1,15 +1,14 @@
 import type { ReviewerId } from './reviewers.ts'
 
-export type Section = 'reviews' | 'lists' | 'festivals' | 'opinion'
+export type Section = 'reviews' | 'opinion' | 'events'
 /** Cross-section categories listed in the footer. */
 export type Category = 'israeli' | 'world' | 'documentary'
 
 /** Page that lists each section; its navigation item is highlighted on the section's articles. */
 export const sectionPath: Record<Section, string> = {
   reviews: '/reviews',
-  lists: '/lists',
-  festivals: '/festivals',
-  opinion: '/articles',
+  opinion: '/opinions',
+  events: '/events',
 }
 
 export type Rating = 1 | 2 | 3 | 4 | 5
@@ -50,7 +49,7 @@ export interface Article {
 
 export const articles: Article[] = [
   {
-    slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'מאמר מיוחד', minutes: 8, reviewer: 'uri-gal',
+    slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'דעה', minutes: 8, reviewer: 'uri-gal',
     wide: 'projector', lines: ['למה אנחנו עדיין הולכים', 'לקולנוע?'],
     deck: 'בעידן של סטרימינג אינסופי, מסכים בכל מקום ותוכן זמין בלחיצת כפתור – הקולנוע עדיין מצליח לרגש, לאחד וליצור חוויה שאין לה תחליף.',
     body: [
@@ -115,7 +114,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'best-israeli-films', date: '2026-12-08', section: 'lists', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'uri-gal',
+    slug: 'best-israeli-films', date: '2026-12-08', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'uri-gal',
     lines: ['הסרטים הישראליים המצטיינים', 'של השנה'],
     deck: 'הסרטים שנשארו איתנו שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
     body: [
@@ -126,7 +125,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'haifa-what-to-see', date: '2026-09-20', section: 'festivals', kicker: 'סקירה', minutes: 6, reviewer: 'dana-sela',
+    slug: 'haifa-what-to-see', date: '2026-09-20', section: 'events', kicker: 'סקירה', minutes: 6, reviewer: 'dana-sela',
     lines: ['פסטיבל חיפה 2026:', 'כל מה שכדאי לראות'],
     deck: 'עשרות סרטים, מעט ימים. איך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
     body: [
@@ -138,7 +137,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'מאמר דעה', minutes: 8, reviewer: 'yael-bar-on',
+    slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'דעה', minutes: 8, reviewer: 'yael-bar-on',
     lines: ['איך ״ברבי״ שינה את', 'תעשיית הקולנוע?'],
     deck: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי ומובחן של יוצרת, ואיזה לקח בחרו האולפנים ללמוד ממנו?',
     body: [
@@ -150,7 +149,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'best-closing-scenes', date: '2026-12-01', section: 'lists', kicker: 'רשימה', minutes: 7, reviewer: 'uri-gal',
+    slug: 'best-closing-scenes', date: '2026-12-01', section: 'opinion', kicker: 'רשימה', minutes: 7, reviewer: 'uri-gal',
     lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'],
     deck: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשרה סיומים שמשנים את כל מה שבא לפניהם.',
     body: [
@@ -192,7 +191,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'jerusalem-festival', date: '2026-07-26', section: 'festivals', kicker: 'סיכום', minutes: 5, reviewer: 'dana-sela',
+    slug: 'jerusalem-festival', date: '2026-07-26', section: 'events', kicker: 'סיכום', minutes: 5, reviewer: 'dana-sela',
     thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026:', 'הרגעים הגדולים'],
     deck: 'הסרטים, השיחות על המדרגות והוויכוחים שנמשכו עד ההקרנה הבאה.',
     body: [
@@ -203,7 +202,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'cannes', date: '2026-05-24', section: 'festivals', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'uri-gal',
+    slug: 'cannes', date: '2026-05-24', section: 'events', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'uri-gal',
     thumb: 'cannes', lines: ['קאן 2026:', 'הזוכים, ההפתעות והסיפורים', 'מאחורי הקלעים'],
     deck: 'מעבר לשטיח האדום ולרשימת הזוכים: הסרטים שעשויים ללוות אותנו גם בעוד כמה שנים.',
     body: [
@@ -214,7 +213,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'haifa-festival-guide', date: '2026-09-13', section: 'festivals', kicker: 'מדריך', minutes: 4, reviewer: 'yael-bar-on',
+    slug: 'haifa-festival-guide', date: '2026-09-13', section: 'events', kicker: 'מדריך', minutes: 4, reviewer: 'yael-bar-on',
     thumb: 'haifa', lines: ['פסטיבל חיפה:', 'מדריך לצופים'],
     deck: 'פעם ראשונה בפסטיבל? כך בונים לוח צפייה, בוחרים מושב ונשארים סקרנים גם בסרט הרביעי.',
     body: [
@@ -225,7 +224,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'sci-fi-must-see', date: '2026-10-18', section: 'lists', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'uri-gal',
+    slug: 'sci-fi-must-see', date: '2026-10-18', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'uri-gal',
     thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'],
     deck: 'קלאסיקות שקטות לצד סרטים עמוסי אפקטים, ורעיון אחד גדול שמסרב להשתחרר.',
     body: [
@@ -236,7 +235,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'charlie-chaplin', date: '2026-10-04', section: 'lists', categories: ['world'], kicker: 'רשימה', minutes: 7, reviewer: 'dana-sela',
+    slug: 'charlie-chaplin', date: '2026-10-04', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 7, reviewer: 'dana-sela',
     thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'],
     deck: 'נקודות כניסה למי שעוד לא צפה, וסיבות לחזור למי שבטוח שהוא כבר מכיר.',
     body: [
@@ -247,7 +246,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'israeli-coming-of-age', date: '2026-09-27', section: 'lists', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'yael-bar-on',
+    slug: 'israeli-coming-of-age', date: '2026-09-27', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'yael-bar-on',
     thumb: 'coming-of-age', lines: ['5 סרטי התבגרות ישראליים', 'שכדאי להכיר'],
     deck: 'קיץ ארוך, חברות שמשתנה ובית שפתאום נראה קטן מדי. חמישה סרטים שכדאי להכיר.',
     body: [
@@ -297,6 +296,6 @@ export interface Topic {
 
 export const topics: Topic[] = [
   { tone: 'cream', lines: ['ביקורות חדשות'], path: '/reviews', items: pick('small-things-like-these', 'black-notebooks', 'mission-impossible-8') },
-  { tone: 'lavender', lines: ['פסטיבלים'], path: '/festivals', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
-  { tone: 'dark', lines: ['רשימות', 'וקטגוריות'], path: '/lists', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
+  { tone: 'lavender', lines: ['אירועים'], path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
+  { tone: 'dark', lines: ['דעות'], path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
 ]

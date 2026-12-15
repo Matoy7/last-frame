@@ -5,7 +5,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { articles, articlePath, articleTitle } from '../src/content/articles.ts'
-import { pages, site } from '../src/content/site.ts'
+import { pages, redirects, site } from '../src/content/site.ts'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(join(dist, 'index.html'), 'utf8')
@@ -38,6 +38,7 @@ function render({ path, title, description = site.description, type = 'website' 
 
 const routes = [
   ...pages,
+  ...Object.entries(redirects).map(([path, to]) => ({ ...pages.find((p) => p.path === to), path })),
   ...articles.map((a) => ({ path: articlePath(a), title: articleTitle(a), description: a.deck, type: 'article' })),
 ]
 for (const route of routes) {
