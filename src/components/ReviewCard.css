@@ -1,7 +1,6 @@
 /*
- * One rule set for every review card. The silhouette keeps its 285:479 proportion, which puts
- * the still at 2:3, and the tail at the bottom is always --tail tall. Text is sized by role
- * and anchored to the bottom, so a short or long title never moves the rating line.
+ * One rule set for every review card. The silhouette keeps its 285:431 proportion, and the tail at the bottom is always --tail tall. Text is sized by role
+ * and anchored to the bottom, so all cards end on the same line.
  */
 .review-card {
   --tail: calc(44 / 285 * 100cqi);
@@ -13,7 +12,7 @@
 .review-card__body {
   position: relative;
   display: block;
-  aspect-ratio: 285 / 479;
+  aspect-ratio: 285 / 431;
   background: var(--color-card-shade);
   color: var(--color-white);
   clip-path: url(#review-card-shape);
@@ -33,6 +32,7 @@
   width: 100%;
   height: calc(100% - var(--tail) + 1px);
   object-fit: cover;
+  object-position: 50% 20%;
 }
 
 .review-card__body::after {
@@ -40,8 +40,8 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    transparent 41%,
-    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 57%,
+    transparent 44%,
+    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 60%,
     var(--color-card-shade) 78%
   );
 }
@@ -75,19 +75,6 @@
   text-wrap: balance;
 }
 
-.review-card__content .stars {
-  margin-top: var(--space-2);
-}
-
-.review-card__meta {
-  display: flex;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
-  color: var(--color-muted);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
-}
-
 /* Tucked into the space the tail leaves free. */
 .review-card__reviewer {
   margin-top: calc(var(--space-2) - var(--tail));
@@ -101,11 +88,6 @@
 
   .review-card__content {
     bottom: calc(var(--tail) + var(--space-2));
-  }
-
-  .review-card__meta {
-    gap: var(--space-half);
-    letter-spacing: var(--tracking-item);
   }
 }
 

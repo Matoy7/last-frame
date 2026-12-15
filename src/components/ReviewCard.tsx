@@ -2,17 +2,16 @@ import { Link } from 'react-router-dom'
 import { articlePath, type Article } from '../content/articles.ts'
 import { stillSources } from '../content/images.ts'
 import { ReviewerProfile } from './ReviewerProfile.tsx'
-import { StarRating } from './StarRating.tsx'
 import './ReviewCard.css'
 
-/** The speech-bubble outline shared by every review card, drawn on the 285×479 card of the design. */
+/** The speech-bubble outline shared by every review card, drawn on the 285×431 card of the design. */
 export function ReviewCardShape() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <clipPath id="review-card-shape" clipPathUnits="objectBoundingBox">
         <path
-          transform={`scale(${1 / 285} ${1 / 479})`}
-          d="M16 0H269Q285 0 285 16V471Q285 479 280 479Q277 479 274 475L247 444Q239 435 228 435H16Q0 435 0 419V16Q0 0 16 0Z"
+          transform={`scale(${1 / 285} ${1 / 431})`}
+          d="M16 0H269Q285 0 285 16V423Q285 431 280 431Q277 431 274 427L247 396Q239 387 228 387H16Q0 387 0 371V16Q0 0 16 0Z"
         />
       </clipPath>
     </svg>
@@ -39,12 +38,6 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
             ))}
           </h2>
           {article.subtitle && <p className="review-card__subtitle">{article.subtitle}</p>}
-          {article.rating && <StarRating value={article.rating} />}
-          <p className="review-card__meta">
-            <span>{article.kicker}</span>
-            <span aria-hidden="true">•</span>
-            <span>{article.minutes} דק׳ קריאה</span>
-          </p>
         </div>
       </Link>
       <ReviewerProfile id={article.reviewer} className="review-card__reviewer" />
