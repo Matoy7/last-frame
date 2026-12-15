@@ -31,17 +31,6 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  const searchButton = (
-    <button
-      type="button"
-      className="header__button header__search"
-      aria-label="חיפוש באתר"
-      aria-haspopup="dialog"
-      onClick={() => setSearchOpen(true)}
-    >
-      <SearchIcon />
-    </button>
-  )
   const variant = article ? ' header--article' : pathname === '/' ? '' : ' header--inner'
 
   return (
@@ -64,10 +53,7 @@ export function Header() {
           <Wordmark />
         </Link>
       ) : (
-        <>
-          {searchButton}
-          <CameraIllustration className="header__camera" />
-        </>
+        <CameraIllustration className="header__camera" />
       )}
 
       <nav id="main-nav" className={`header__nav${menuOpen ? ' is-open' : ''}`} aria-label="ניווט ראשי">
@@ -87,7 +73,15 @@ export function Header() {
         </ul>
       </nav>
 
-      {article && searchButton}
+      <button
+        type="button"
+        className="header__button header__search"
+        aria-label="חיפוש באתר"
+        aria-haspopup="dialog"
+        onClick={() => setSearchOpen(true)}
+      >
+        <SearchIcon />
+      </button>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>

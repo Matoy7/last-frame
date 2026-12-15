@@ -1,6 +1,6 @@
 .header {
   --header-height: 64px;
-  --camera-width: 64px;
+  --camera-width: 44px;
   position: relative;
   display: flex;
   align-items: center;
@@ -29,11 +29,30 @@
   margin-inline-start: -12px;
 }
 
+/* On the left edge, larger than the other controls. */
+.header__search {
+  width: 56px;
+  height: 56px;
+  margin-inline: auto -12px;
+}
+
+.header__search svg {
+  width: 32px;
+  height: 32px;
+  transition: transform var(--motion-card);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .header__search:hover svg {
+    transform: scale(1.08);
+  }
+}
+
 /* The camera stands on whatever the header rests on: the masthead or the divider. */
 .header__camera {
   --illustration-fill: var(--color-muted);
   position: absolute;
-  inset-inline-start: 88px;
+  inset-inline-start: 48px;
   bottom: 0;
   width: var(--camera-width);
   height: auto;
@@ -87,30 +106,30 @@
 @media (min-width: 640px) {
   .header {
     --header-height: 80px;
-    --camera-width: 80px;
+    --camera-width: 56px;
   }
 
   .header__camera {
-    inset-inline-start: 104px;
+    inset-inline-start: 56px;
   }
 }
 
 @media (min-width: 1024px) {
   .header {
     --header-height: 96px;
-    --camera-width: 88px;
+    --camera-width: 64px;
   }
 
   .header__menu {
     display: none;
   }
 
-  .header__search {
-    margin-inline-start: -12px;
+  .header__camera {
+    inset-inline-start: 32px;
   }
 
-  .header__camera {
-    inset-inline-start: 56px;
+  .header--inner .header__camera {
+    inset-inline-start: 0;
   }
 
   /* Centered on the page, whatever stands beside it. */
@@ -164,17 +183,13 @@
 
 .header__brand svg:first-child {
   --illustration-fill: var(--color-muted);
-  width: 40px;
+  width: 32px;
   height: auto;
 }
 
 .header__brand svg:last-child {
   width: 144px;
   height: auto;
-}
-
-.header--article .header__search {
-  margin-inline: auto -12px;
 }
 
 @media (min-width: 1024px) {
@@ -197,7 +212,7 @@
   }
 
   .header__brand svg:first-child {
-    width: 48px;
+    width: 40px;
   }
 
   .header__brand svg:last-child {

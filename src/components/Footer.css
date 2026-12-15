@@ -23,7 +23,7 @@
 .footer__camera {
   --illustration-ink: var(--color-white);
   --illustration-fill: var(--color-black-soft);
-  width: 56px;
+  width: 40px;
   height: auto;
 }
 
