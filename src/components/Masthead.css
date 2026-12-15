@@ -1,13 +1,24 @@
-/* Spans the content grid, edge to edge. Phones show the name in the header instead. */
+/* A centered nameplate, about half the width of the grid. Phones show the name in the header instead. */
 .masthead__line {
   display: none;
-  width: 100%;
+  width: 52%;
   height: auto;
+  margin-inline: auto;
   overflow: hidden;
 }
 
 @media (min-width: 640px) {
+  .masthead {
+    padding-block: var(--space-3) var(--space-1);
+  }
+
   .masthead__line {
     display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masthead {
+    padding-block: var(--space-4) var(--space-2);
   }
 }
