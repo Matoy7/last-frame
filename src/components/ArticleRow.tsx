@@ -17,11 +17,13 @@ interface Props {
   article: Article
   /** Topic cards leave out the meta line. */
   showMeta?: boolean
+  /** The dark topic card lets its larger pictures lead instead. */
+  showArrow?: boolean
   onNavigate?: () => void
 }
 
 /** Headline, thumbnail, arrow: the content item used in topic cards, listings and search. */
-export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
+export function ArticleRow({ article, showMeta = true, showArrow = true, onNavigate }: Props) {
   const image = thumbUrl(article)
   const Fallback = fallbackArt[article.section]
   return (
@@ -46,7 +48,7 @@ export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
           <Fallback />
         </span>
       )}
-      <ArrowIcon className="article-row__arrow" />
+      {showArrow && <ArrowIcon className="article-row__arrow" />}
     </Link>
   )
 }
