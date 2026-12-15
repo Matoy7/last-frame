@@ -3,7 +3,6 @@ import { articlePath, type Article } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
 import { ArrowIcon } from './Icons.tsx'
 import { PopcornIllustration } from './Illustrations.tsx'
-import { StarRating } from './StarRating.tsx'
 import './LatestReviews.css'
 
 /** New reviews on phones: one open, picture-led row for each film. */
@@ -27,8 +26,8 @@ export function LatestReviews({ articles, path }: { articles: Article[]; path: s
               <Link to={articlePath(a)} className="latest__row">
                 <div className="latest__text">
                   <h3>{film.replace(/\s*–$/, '')}</h3>
-                  <p>{verdict.join(' ')}</p>
-                  {a.rating && <StarRating value={a.rating} />}
+                  <p className="latest__verdict">{verdict.join(' ')}</p>
+                  <p className="latest__deck">{a.deck}</p>
                 </div>
                 <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
               </Link>
