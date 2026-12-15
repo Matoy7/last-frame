@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findArticle, sectionPath } from '../content/articles.ts'
-import { navItems, site } from '../content/site.ts'
+import { footerColumns, navItems, site } from '../content/site.ts'
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons.tsx'
 import { CameraIllustration } from './Illustrations.tsx'
 import { SearchDialog } from './SearchDialog.tsx'
@@ -14,6 +14,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const article = findArticle(pathname.match(/^\/article\/([^/]+)/)?.[1])
   const menuButton = useRef<HTMLButtonElement>(null)
+  const siteMenu = useRef<HTMLElement>(null)
 
   useEffect(() => {
     setMenuOpen(false)
@@ -27,11 +28,21 @@ export function Header() {
       setMenuOpen(false)
       menuButton.current?.focus()
     }
+    // The desktop menu floats over the page, so a click anywhere else closes it.
+    const onPointer = (e: PointerEvent) => {
+      const target = e.target as Node
+      const floating = siteMenu.current?.offsetParent
+      if (floating && !siteMenu.current?.contains(target) && !menuButton.current?.contains(target)) setMenuOpen(false)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onPointer)
+    }
   }, [menuOpen])
 
-  const variant = article ? ' header--article' : pathname === '/' ? '' : ' header--inner'
+  const variant = article ? ' header--article' : pathname === '/' ? ' header--home' : ' header--inner'
 
   return (
     <header className={`header${variant}`}>
@@ -41,11 +52,29 @@ export function Header() {
         className="header__button header__menu"
         aria-label={menuOpen ? 'סגירת התפריט' : 'פתיחת התפריט'}
         aria-expanded={menuOpen}
-        aria-controls="main-nav"
+        aria-controls="main-nav site-menu"
         onClick={() => setMenuOpen((v) => !v)}
       >
         {menuOpen ? <CloseIcon /> : <MenuIcon />}
       </button>
+
+      {/* Desktop shows the main navigation in the bar, so there the button opens every section of the site. */}
+      <nav ref={siteMenu} id="site-menu" className={`header__sections${menuOpen ? ' is-open' : ''}`} aria-label="כל המדורים">
+        {footerColumns.map((column) => (
+          <div key={column.title}>
+            <h2>{column.title}</h2>
+            <ul>
+              {column.links.map((l) => (
+                <li key={l.path}>
+                  <NavLink to={l.path} onClick={() => setMenuOpen(false)}>
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
 
       <Link to="/" className="header__brand" aria-label={`${site.name}, לדף הבית`}>
         <CameraIllustration className="header__camera" />

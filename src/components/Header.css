@@ -88,6 +88,11 @@
   }
 }
 
+/* Desktop only. */
+.header__sections {
+  display: none;
+}
+
 .header__nav {
   position: absolute;
   z-index: 5;
@@ -143,25 +148,29 @@
     border-bottom: 1px solid var(--color-divider);
   }
 
-  /* Outside articles the camera stands alone, on the masthead or the divider below the bar. */
-  .header:not(.header--article) .header__brand {
+  /* The homepage carries the name in its masthead. */
+  .header--home .header__brand {
+    display: none;
+  }
+
+  /* On inner pages the camera stands alone, on the divider below the bar. */
+  .header--inner .header__brand {
     position: absolute;
     inset-inline-start: 56px;
     bottom: 0;
   }
 
-  .header:not(.header--article) .header__camera {
+  .header--inner .header__camera {
     width: var(--camera-width);
   }
 
-  .header:not(.header--article) .header__wordmark {
+  .header--inner .header__wordmark {
     display: none;
   }
 }
 
 @media (min-width: 640px) and (max-width: 1023.98px) {
-  .header.header--inner .header__brand,
-  .header:not(.header--article):has(.header__nav.is-open) .header__brand {
+  .header--inner .header__brand {
     display: none;
   }
 }
@@ -173,19 +182,57 @@
   }
 
   .header__menu {
-    display: none;
+    position: relative;
+    z-index: 1;
   }
 
-  .header:not(.header--article) .header__brand {
-    inset-inline-start: 32px;
+  .header__menu svg {
+    width: 28px;
+    height: 28px;
   }
 
-  .header.header--inner .header__brand {
+  .header__sections.is-open {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% - var(--space-1));
     inset-inline-start: 0;
+    display: flex;
+    gap: var(--space-7);
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--color-black-soft);
+    color: var(--color-white);
+  }
+
+  .header__sections h2 {
+    color: var(--color-orange);
+    font-size: var(--text-ui);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-item);
+  }
+
+  .header__sections ul {
+    margin-top: var(--space-1);
+  }
+
+  .header__sections a {
+    display: block;
+    padding-block: var(--space-1);
+    font-size: var(--text-item);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-item);
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+
+  .header__sections a:hover,
+  .header__sections a.active {
+    color: var(--color-orange);
   }
 
   /* Centered on the page, whatever stands beside it. */
-  .header__nav {
+  .header__nav,
+  .header__nav.is-open {
     inset: 0;
     display: flex;
     align-items: center;
@@ -230,12 +277,15 @@
 @media (min-width: 1024px) {
   .header--article {
     --header-height: 80px;
-    justify-content: space-between;
+  }
+
+  .header--article .header__brand {
+    margin-inline-start: var(--space-1);
   }
 
   .header--article .header__nav {
     position: relative;
-    margin: 0;
+    margin-inline: auto;
   }
 
   .header--article .header__nav ul {
