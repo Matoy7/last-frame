@@ -1,0 +1,49 @@
+:root {
+  /* Color */
+  --color-background: #fefdfb;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-black-soft: #1d1e1d;
+  --color-orange: #ee4c1b;
+  --color-text-secondary: #858585;
+  --color-muted: #a7a7a7;
+  --color-divider: #d9d9d9;
+  --color-cream: #f9ebcd;
+  --color-lavender: #ebdef3;
+  /* Solid base the film stills fade into: halfway between the two brand blacks. */
+  --color-card-shade: color-mix(in srgb, var(--color-black), var(--color-black-soft) 55%);
+
+  /* Type */
+  --font-family: 'Heebo Variable', 'Heebo', Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  /*
+   * --u is one pixel of the 1156px-wide design reference.
+   * Desktop scales it with the page, so the composition keeps its proportions at every width.
+   * Tablet and mobile fix it and re-flow the layout instead.
+   */
+  --u: 1px;
+  --page-max: 1640px;
+  --gutter: 16px;
+
+  --radius-card: calc(16 * var(--u));
+  --radius-thumb: calc(10 * var(--u));
+}
+
+@media (min-width: 640px) {
+  :root {
+    --u: 1.06px;
+    --gutter: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --u: calc(min(100cqw, var(--page-max)) / 1156);
+    --gutter: calc(18 * var(--u));
+  }
+}

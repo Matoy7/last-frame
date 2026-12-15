@@ -1,0 +1,30 @@
+.masthead__line {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.masthead__line--full {
+  display: none;
+}
+
+/* Phones: one word per line keeps the name as loud as it is on desktop. */
+.masthead__line--split + .masthead__line--split {
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .masthead__line--full {
+    display: block;
+  }
+
+  .masthead__line--split {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masthead {
+    margin-inline: calc(17 * var(--u)) calc(26 * var(--u));
+  }
+}

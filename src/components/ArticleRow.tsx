@@ -1,0 +1,52 @@
+import { Link } from 'react-router-dom'
+import { articlePath, type Article, type Section } from '../content/articles.ts'
+import { thumbUrl } from '../content/images.ts'
+import { ArrowIcon } from './Icons.tsx'
+import { CameraIllustration, DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
+import { StarRating } from './StarRating.tsx'
+import './ArticleRow.css'
+
+const fallbackArt: Record<Section, typeof CameraIllustration> = {
+  reviews: PopcornIllustration,
+  festivals: LaurelIllustration,
+  lists: DirectorsChairIllustration,
+  opinion: CameraIllustration,
+}
+
+interface Props {
+  article: Article
+  /** Topic cards leave out the meta line. */
+  showMeta?: boolean
+  onNavigate?: () => void
+}
+
+/** Arrow, headline, thumbnail: the content item used in topic cards, listings and search. */
+export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
+  const image = thumbUrl(article)
+  const Fallback = fallbackArt[article.section]
+  return (
+    <Link to={articlePath(article)} className="article-row" onClick={onNavigate}>
+      <ArrowIcon className="article-row__arrow" />
+      <div className="article-row__text">
+        <h3>
+          {article.lines.map((line) => (
+            <span key={line}>{line} </span>
+          ))}
+        </h3>
+        {article.rating && <StarRating value={article.rating} />}
+        {showMeta && (
+          <p>
+            {article.kicker} • {article.minutes} דק׳ קריאה
+          </p>
+        )}
+      </div>
+      {image ? (
+        <img className="article-row__thumb" src={image} alt="" width={348} height={280} loading="lazy" />
+      ) : (
+        <span className={`article-row__thumb article-row__thumb--art is-${article.section}`}>
+          <Fallback />
+        </span>
+      )}
+    </Link>
+  )
+}

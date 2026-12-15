@@ -1,0 +1,15 @@
+.topics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 1024px) {
+  /* New reviews on the left, lists on the right, as in the design. */
+  .topics-grid {
+    direction: ltr;
+    grid-template-columns: minmax(0, 374fr) minmax(0, 354fr) minmax(0, 378fr);
+    gap: calc(12 * var(--u));
+    margin-inline: calc(-4 * var(--u)) calc(-6 * var(--u));
+  }
+}

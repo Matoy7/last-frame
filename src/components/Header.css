@@ -1,0 +1,208 @@
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  margin-bottom: 40px;
+}
+
+.header__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: color 0.15s;
+}
+
+.header__button:hover {
+  color: var(--color-orange);
+}
+
+.header__button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.header__menu {
+  margin-inline-start: -10px;
+}
+
+.header__logo {
+  margin-inline-start: auto;
+  width: 148px;
+}
+
+.header__logo svg {
+  width: 100%;
+  height: auto;
+}
+
+.header__logo span {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.1px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* The camera's tripod stands on the masthead, clear of the buttons. */
+.header__camera {
+  --illustration-fill: var(--color-muted);
+  position: absolute;
+  inset-inline-start: 84px;
+  bottom: -38px;
+  width: min(78px, 19cqw);
+  height: auto;
+  pointer-events: none;
+}
+
+.header--inner {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.header__nav {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  inset-inline: calc(-1 * var(--gutter));
+  display: none;
+  padding: 4px var(--gutter) 20px;
+  background: var(--color-background);
+  border-bottom: 1.5px solid var(--color-black);
+}
+
+.header__nav.is-open {
+  display: block;
+}
+
+.header__nav a {
+  display: block;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 22px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.header__nav a:hover,
+.header__nav a.active {
+  color: var(--color-orange);
+}
+
+.header__nav a.active {
+  border-bottom-color: var(--color-orange);
+}
+
+@media (max-width: 1023.98px) {
+  .header--inner .header__camera,
+  .header:has(.header__nav.is-open) .header__camera {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .header {
+    height: 96px;
+    margin-bottom: 34px;
+  }
+
+  .header__logo {
+    width: 196px;
+  }
+
+  .header__logo span {
+    font-size: 16px;
+  }
+
+  .header__camera {
+    width: 104px;
+    inset-inline-start: 96px;
+    bottom: -32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header,
+  .header--inner {
+    align-items: flex-start;
+    height: calc(137 * var(--u));
+    margin-bottom: 0;
+  }
+
+  .header__menu {
+    display: none;
+  }
+
+  .header__button {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+    margin-top: calc(33.5 * var(--u));
+    margin-inline-start: calc(5 * var(--u));
+  }
+
+  .header__button svg {
+    width: calc(21 * var(--u));
+    height: calc(21 * var(--u));
+  }
+
+  .header__camera {
+    top: calc(35 * var(--u));
+    bottom: auto;
+    inset-inline-start: calc(55 * var(--u));
+    width: calc(109 * var(--u));
+  }
+
+  .header__nav {
+    position: static;
+    display: block;
+    padding: 0;
+    margin-top: calc(35 * var(--u));
+    margin-inline-start: calc(124 * var(--u));
+    background: none;
+    border: 0;
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: calc(47.5 * var(--u));
+  }
+
+  .header__nav a {
+    position: relative;
+    padding: 0;
+    border: 0;
+    font-size: calc(18.9 * var(--u));
+    font-weight: var(--weight-medium);
+    line-height: calc(30 * var(--u));
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+
+  .header__nav a.active {
+    font-weight: var(--weight-bold);
+  }
+
+  .header__nav a.active::after {
+    content: '';
+    position: absolute;
+    inset-inline: calc(-3 * var(--u));
+    bottom: calc(-4 * var(--u));
+    height: calc(2 * var(--u));
+    background: var(--color-orange);
+  }
+
+  .header__logo {
+    width: calc(187 * var(--u));
+    margin-top: calc(39.5 * var(--u));
+    margin-inline-end: calc(23 * var(--u));
+  }
+
+  .header__logo span {
+    margin-top: calc(-0.5 * var(--u));
+    font-size: calc(15 * var(--u));
+    font-weight: var(--weight-medium);
+    line-height: calc(22 * var(--u));
+  }
+}

@@ -1,0 +1,109 @@
+.home-top {
+  display: grid;
+  gap: 36px;
+  margin-top: 28px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* Phones: a swipeable row that bleeds off the edge, so the next review is always visible. */
+.home-featured {
+  min-width: 0;
+}
+
+.home-featured ul {
+  --card-width: min(78cqw, 330px);
+  display: flex;
+  gap: 14px;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  padding-block: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.home-featured li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.home-topics {
+  padding-block: 28px 40px;
+}
+
+.home-topics__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+
+.home-topics__all {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: min(calc(18 * var(--u)), 4.8cqw);
+  font-weight: var(--weight-bold);
+  line-height: calc(28 * var(--u));
+  transition: color 0.15s;
+}
+
+.home-topics__all:hover {
+  color: var(--color-orange);
+}
+
+.home-topics__all svg {
+  width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+}
+
+@media (min-width: 640px) {
+  .home-featured ul {
+    --card-width: calc((100cqw - 2 * var(--gutter) - 2 * 14px) / 3);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-top {
+    grid-template-columns: calc(212 * var(--u)) auto;
+    justify-content: space-between;
+    gap: 0;
+    height: calc(510 * var(--u));
+    margin-top: calc(22.5 * var(--u));
+    padding: 0;
+  }
+
+  .home-top > .latest {
+    grid-area: 1 / 1;
+  }
+
+  .home-featured {
+    grid-area: 1 / 2;
+  }
+
+  .home-featured ul {
+    --card-width: calc(285 * var(--u));
+    gap: calc(14 * var(--u));
+  }
+
+  .home-topics {
+    padding-block: calc(33 * var(--u)) calc(18 * var(--u));
+  }
+
+  .home-topics__all {
+    gap: calc(14 * var(--u));
+  }
+
+  /* The title sits on the left here, over the first topic card. */
+  .home-topics__header {
+    flex-direction: row-reverse;
+    margin-bottom: calc(18 * var(--u));
+    padding-inline-end: calc(4 * var(--u));
+  }
+}

@@ -1,0 +1,59 @@
+import { useEffect, useRef } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { Header } from './components/Header.tsx'
+import { ReviewCardShape } from './components/ReviewCard.tsx'
+import { articleTitle, findArticle } from './content/articles.ts'
+import { pages, site } from './content/site.ts'
+import { AboutPage } from './pages/AboutPage.tsx'
+import { ArticlePage } from './pages/ArticlePage.tsx'
+import { HomePage } from './pages/HomePage.tsx'
+import { ListingPage } from './pages/ListingPage.tsx'
+import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { TopicsPage } from './pages/TopicsPage.tsx'
+
+function documentTitle(pathname: string) {
+  const path = pathname.replace(/(.)\/$/, '$1')
+  if (path === '/') return `${site.name} – ${site.tagline}`
+  const article = path.startsWith('/article/') ? findArticle(path.slice('/article/'.length)) : undefined
+  const title = article ? articleTitle(article) : pages.find((p) => p.path === path)?.title
+  return `${title ?? 'הדף לא נמצא'} | ${site.name}`
+}
+
+export function App() {
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const firstRender = useRef(true)
+
+  useEffect(() => {
+    document.title = documentTitle(pathname)
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    window.scrollTo(0, 0)
+    main.current?.focus({ preventScroll: true })
+  }, [pathname])
+
+  return (
+    <div className="page">
+      <a className="skip-link" href="#main">
+        דילוג לתוכן
+      </a>
+      <ReviewCardShape />
+      <Header />
+      <main id="main" ref={main} tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/reviews" element={<ListingPage title="ביקורות" section="reviews" />} />
+          <Route path="/lists" element={<ListingPage title="רשימות מומלצות" section="lists" />} />
+          <Route path="/festivals" element={<ListingPage title="פסטיבלים" section="festivals" />} />
+          <Route path="/articles" element={<ListingPage title="מאמרים" />} />
+          <Route path="/topics" element={<TopicsPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/article/:slug" element={<ArticlePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </div>
+  )
+}

@@ -1,0 +1,29 @@
+.reviewer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(13 * var(--u));
+}
+
+.reviewer__text {
+  text-align: end;
+}
+
+.reviewer__name {
+  font-size: calc(17.5 * var(--u));
+  font-weight: var(--weight-bold);
+  line-height: calc(21 * var(--u));
+}
+
+.reviewer__role {
+  color: var(--color-text-secondary);
+  font-size: calc(16 * var(--u));
+  line-height: calc(21 * var(--u));
+}
+
+.reviewer__avatar {
+  width: calc(49 * var(--u));
+  height: calc(49 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+}

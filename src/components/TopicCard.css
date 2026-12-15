@@ -1,0 +1,144 @@
+.topic {
+  --line: color-mix(in srgb, var(--color-black) 28%, transparent);
+  direction: rtl;
+  padding: 0 calc(20 * var(--u)) calc(6 * var(--u)) calc(19 * var(--u));
+  border-radius: var(--radius-card);
+}
+
+.topic--cream {
+  --illustration-fill: transparent;
+  background: var(--color-cream);
+}
+
+.topic--lavender {
+  background: var(--color-lavender);
+}
+
+.topic--dark {
+  --line: color-mix(in srgb, var(--color-white) 45%, transparent);
+  --illustration-ink: var(--color-black-soft);
+  background: var(--color-black-soft);
+  color: var(--color-white);
+}
+
+.topic--dark .article-row__thumb {
+  border: 1px solid var(--color-white);
+}
+
+.topic__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  gap: calc(12 * var(--u));
+  height: calc(108 * var(--u));
+  padding-top: calc(7 * var(--u));
+  border-bottom: 1px solid var(--line);
+}
+
+.topic__title {
+  font-size: min(calc(37.6 * var(--u)), 9.4cqw);
+  font-weight: var(--weight-black);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-align: end;
+  padding-inline-end: calc(5 * var(--u));
+  padding-bottom: calc(12 * var(--u));
+  transition: color 0.15s;
+}
+
+.topic__title span {
+  display: block;
+}
+
+.topic__header:hover .topic__title {
+  color: var(--color-orange);
+}
+
+.topic__art {
+  flex: none;
+  height: auto;
+}
+
+.topic--cream .topic__art {
+  width: calc(65 * var(--u));
+  margin-inline-start: calc(7 * var(--u));
+}
+
+.topic--lavender .topic__art {
+  width: min(calc(112 * var(--u)), 30cqw);
+}
+
+/* The divider cuts across the chair's legs, as if it stood on it. */
+.topic--dark .topic__art {
+  align-self: flex-start;
+  width: calc(83 * var(--u));
+  margin-top: calc(9 * var(--u));
+  margin-inline-start: calc(20 * var(--u));
+}
+
+.topic ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(calc(98 * var(--u)), auto));
+}
+
+.topic li + li {
+  border-top: 1px solid var(--line);
+}
+
+.topic li {
+  padding-block: calc(8 * var(--u));
+}
+
+/* Three-line headlines read as a lead line and a lighter deck. */
+.topic .article-row h3 span:first-child:nth-last-child(3) ~ span {
+  font-size: 0.92em;
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 639.98px) {
+  .topic .article-row {
+    gap: 10px;
+  }
+
+  .topic .article-row h3 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .topic {
+    height: calc(408 * var(--u));
+  }
+
+  .topic ul {
+    grid-template-rows: calc(104 * var(--u)) calc(93 * var(--u)) calc(94 * var(--u));
+  }
+
+  .topic li {
+    padding-block: 0;
+  }
+
+  .topic .article-row h3 span {
+    white-space: nowrap;
+  }
+
+  .topic .article-row {
+    gap: calc(10 * var(--u));
+  }
+
+  .topic .article-row h3 {
+    font-size: calc(17.2 * var(--u));
+    letter-spacing: -0.036em;
+  }
+
+  .topic--cream .article-row__text {
+    margin-inline-start: calc(16 * var(--u));
+  }
+
+  .topic--lavender .article-row__text,
+  .topic--dark .article-row__text {
+    margin-inline-start: calc(8 * var(--u));
+  }
+}
