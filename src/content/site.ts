@@ -1,6 +1,9 @@
 export const site = {
   name: 'הפריים האחרון',
   tagline: 'ביקורות קולנוע ישראלי ועולמי',
+  description: 'מגזין קולנוע עצמאי: ביקורות קולנוע ישראלי ועולמי, רשימות מומלצות, פסטיבלים ומאמרים.',
+  /** Used for link previews, which need full addresses. Change it when moving to a custom domain. */
+  origin: 'https://matoy7.github.io',
 }
 
 export interface PageMeta {
