@@ -1,4 +1,4 @@
-import type { Article } from './articles.ts'
+import type { Article, Section } from './articles.ts'
 import type { ReviewerId } from './reviewers.ts'
 
 const stills = import.meta.glob<string>('../assets/stills/*.webp', { eager: true, import: 'default', query: '?url' })
@@ -26,3 +26,19 @@ export function thumbUrl(article: Article): string | undefined {
 }
 
 export const reviewerUrl = (id: ReviewerId) => faces[`../assets/reviewers/${id}.webp`]
+
+/** Cinema photographs for articles that only have a thumbnail, which is too small for a hero. */
+const sectionPhoto: Record<Section, { photo: string; caption: string }> = {
+  reviews: { photo: 'theatre', caption: 'אולם קולנוע, רגע לפני שהסרט מתחיל' },
+  lists: { photo: 'archive', caption: 'גלילי פילם בארכיון' },
+  festivals: { photo: 'premiere', caption: 'הכניסה לקולנוע בערב בכורה' },
+  opinion: { photo: 'theatre', caption: 'אולם קולנוע, רגע לפני שהסרט מתחיל' },
+}
+
+export function heroPhoto(article: Article) {
+  const credit = 'הדמיה'
+  if (article.wide) return { ...featureSources(article.wide), caption: 'מקרנת פילם בפעולה', credit }
+  if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
+  const { photo, caption } = sectionPhoto[article.section]
+  return { ...featureSources(photo), caption, credit }
+}

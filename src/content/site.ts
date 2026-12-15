@@ -25,7 +25,7 @@ export const pages: PageMeta[] = [
 
 export const navItems = pages.filter((p): p is PageMeta & { nav: string } => Boolean(p.nav))
 
-const link = (path: string) => {
+export const link = (path: string) => {
   const page = pages.find((p) => p.path === path)
   if (!page) throw new Error(`Unknown page: ${path}`)
   return { path, label: page.nav ?? page.title }

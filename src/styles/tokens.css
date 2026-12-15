@@ -23,7 +23,8 @@
    */
   --font-family: 'Heebo Variable', 'Heebo', Arial, sans-serif;
   --text-page: clamp(2.5rem, 1.95rem + 2.35vw, 4rem); /* 40–64 inner page titles */
-  --text-article: clamp(2rem, 1.65rem + 1.5vw, 3rem); /* 32–48 article headline */
+  --text-headline: clamp(2.25rem, 1.81rem + 1.88vw, 3.5rem); /* 36–56 headline of an article page */
+  --text-article: clamp(2rem, 1.65rem + 1.5vw, 3rem); /* 32–48 homepage feature */
   --text-section: clamp(1.625rem, 1.5rem + 0.56vw, 2rem); /* 26–32 section headings */
   --text-feature: clamp(1.25rem, 10.3cqi, 1.75rem); /* 20–28 review titles, by card width */
   --text-topic: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem); /* 24–28 topic card headings */

@@ -60,7 +60,9 @@ svg {
 }
 
 /* The footer stays at the bottom on short pages. */
+/* Clip rather than hide, so a full-bleed picture never adds a sideways scroll. */
 #root {
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;

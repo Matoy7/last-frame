@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { articles, articleTitle } from '../content/articles.ts'
+import { articles, articleText, articleTitle } from '../content/articles.ts'
 import { reviewers } from '../content/reviewers.ts'
 import { ArticleRow } from './ArticleRow.tsx'
 import { CloseIcon, SearchIcon } from './Icons.tsx'
@@ -9,7 +9,7 @@ const normalize = (s: string) => s.replace(/["'״׳“”‘’–:,?]/g, '').re
 
 const index = articles.map((article) => ({
   article,
-  text: normalize([articleTitle(article), article.kicker, reviewers[article.reviewer].name, ...article.body].join(' ')),
+  text: normalize([articleTitle(article), article.kicker, reviewers[article.reviewer].name, article.deck, articleText(article)].join(' ')),
 }))
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {

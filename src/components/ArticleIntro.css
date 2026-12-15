@@ -1,0 +1,102 @@
+.article-intro {
+  max-width: var(--measure-intro);
+  margin-inline: auto;
+}
+
+.article-intro__trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-orange);
+  font-size: var(--text-ui);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-item);
+}
+
+.article-intro__trail li + li::before {
+  content: '›' / '';
+  margin-inline: var(--space-1);
+}
+
+.article-intro__trail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.article-intro__title {
+  margin-top: var(--space-2);
+  font-size: var(--text-headline);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.article-intro__deck {
+  margin-top: var(--space-3);
+  font-size: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.article-intro__stars {
+  --star: 24px;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+.article-intro__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* Portrait first, then the name, as in the article design. */
+.article-intro__meta .reviewer {
+  flex-direction: row-reverse;
+  width: 100%;
+}
+
+.article-intro__meta .reviewer__text {
+  text-align: start;
+}
+
+.article-intro__meta .reviewer__avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.article-intro__meta > p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-ui);
+  line-height: var(--leading-item);
+}
+
+.article-intro__meta > p svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 640px) {
+  .article-intro__meta {
+    gap: var(--space-5);
+  }
+
+  .article-intro__meta .reviewer {
+    width: auto;
+  }
+
+  .article-intro__meta > p {
+    padding-inline-start: var(--space-5);
+    border-inline-start: 1px solid var(--color-divider);
+  }
+}

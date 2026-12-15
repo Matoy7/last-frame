@@ -32,6 +32,15 @@ Components never set their own sizes; they use the tokens.
 - **Images**: review stills 2:3, thumbnails 4:3. Corners 16px on cards, 8px on thumbnails.
 - **Motion**: pictures push in slowly (1.2s), cards lift 8px (0.5s). Only for devices with a pointer, and off when the visitor prefers reduced motion.
 
+## Articles
+
+Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an entry to `src/content/articles.ts`.
+
+- `body` is a list: a plain string is a paragraph (links are written `[text](/path)`), and `{ type: 'heading' | 'quote' | 'image' }` blocks cover the rest. An image as the last block closes the article.
+- The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS.
+- New landscape pictures go in `src/assets/features` as `name-720.webp` and `name-1440.webp`.
+- Comments are samples from `src/content/comments.ts`. New comments and likes are kept in the visitor's browser only; a shared discussion needs a comments service.
+
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds, deploys to GitHub Pages and checks that the site answers.

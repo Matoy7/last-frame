@@ -154,3 +154,53 @@
     background: var(--color-orange);
   }
 }
+
+/* Articles carry the name in the bar: camera and logo on the right, search on the left. */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.header__brand svg:first-child {
+  --illustration-fill: var(--color-muted);
+  width: 40px;
+  height: auto;
+}
+
+.header__brand svg:last-child {
+  width: 144px;
+  height: auto;
+}
+
+.header--article .header__search {
+  margin-inline: auto -12px;
+}
+
+@media (min-width: 1024px) {
+  .header--article {
+    --header-height: 80px;
+    justify-content: space-between;
+  }
+
+  .header--article .header__nav {
+    position: relative;
+    margin: 0;
+  }
+
+  .header--article .header__nav ul {
+    gap: clamp(var(--space-3), 2.6vw, var(--space-5));
+  }
+
+  .header--article .header__search {
+    margin-inline-start: 0;
+  }
+
+  .header__brand svg:first-child {
+    width: 48px;
+  }
+
+  .header__brand svg:last-child {
+    width: clamp(144px, 15vw, 208px);
+  }
+}
