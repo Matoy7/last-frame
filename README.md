@@ -29,7 +29,7 @@ Components never set their own sizes; they use the tokens.
 - **Type** is named by role: page, article, section, feature, topic, item, prose, ui, meta. Nothing is smaller than 14px, and text stops growing at 1440px.
 - **Space** is an 8-point grid (`--space-N` = N x 8px, plus one 4px half step). It grows outwards: 8 between lines, 16-24 between groups, 24 inside cards, 32 between cards, 64 between sections.
 - **Page frame** is 1184px wide with fluid margins (20px on phones, 128px a side at 1440). Four equal review columns, three topic columns.
-- **Phones** (under 640px) have their own homepage: a compact header without the large masthead, the lead reviews one at a time (`FeaturedCarousel`, changes every 6 seconds), the new reviews as open rows (`LatestReviews`), then the feature and the remaining topic cards. `usePhone` switches between this and the review row of larger screens (`ReviewRail`). Phones use space instead of divider lines.
+- **Phones** (under 640px) have their own homepage: a compact header without the large masthead, the lead reviews one at a time (`FeaturedCarousel`, changes every 6 seconds), the new reviews, then the feature and the other topics, all in one layout (`TopicRows`). `usePhone` switches between this and the review row of larger screens (`ReviewRail`). Phones use space instead of divider lines.
 - **Images**: review stills 2:3, thumbnails 4:3. Corners 16px on cards, 8px on thumbnails.
 - **Motion**: pictures push in slowly (1.2s), review cards lift 8px (0.5s), topic cards stay still and only the row under the pointer reacts. Only for devices with a pointer, and off when the visitor prefers reduced motion.
 

@@ -30,7 +30,7 @@ export interface Article {
   lines: string[]
   /** Set in text type under the title, never joined to it with a dash. */
   subtitle?: string
-  /** Two-line version of the subtitle, for the new reviews on phones. */
+  /** Two-line text under the title in the topic rows on phones. */
   teaser?: string
   /** Publication day, YYYY-MM-DD. */
   date: string
@@ -196,7 +196,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'jerusalem-festival', date: '2026-07-26', section: 'events', kicker: 'סיכום', minutes: 5, reviewer: 'dana-sela',
-    thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026'], subtitle: 'הרגעים הגדולים',
+    thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026'], subtitle: 'הרגעים הגדולים', teaser: 'הסרטים, השיחות והרגעים הגדולים',
     deck: 'הסרטים, השיחות על המדרגות והוויכוחים שנמשכו עד ההקרנה הבאה.',
     body: [
       'פסטיבל טוב נמדד לא רק בסרטים, אלא במה שקורה ביניהם: בתור לקפה, בשיחה עם זרים על המדרגות, ובוויכוח שממשיך עד ההקרנה הבאה.',
@@ -207,7 +207,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'cannes', date: '2026-05-24', section: 'events', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'uri-gal',
-    thumb: 'cannes', lines: ['קאן 2026'], subtitle: 'הזוכים, ההפתעות והסיפורים מאחורי הקלעים',
+    thumb: 'cannes', lines: ['קאן 2026'], subtitle: 'הזוכים, ההפתעות והסיפורים מאחורי הקלעים', teaser: 'הזוכים, ההפתעות ומאחורי הקלעים',
     deck: 'מעבר לשטיח האדום ולרשימת הזוכים: הסרטים שעשויים ללוות אותנו גם בעוד כמה שנים.',
     body: [
       'מאחורי השטיח האדום מסתתר פסטיבל אחר לגמרי: של הקרנות בוקר מוקדמות, של ויכוחים לוהטים ביציאה מהאולם, ושל סרטים קטנים שמוצאים פתאום קהל.',
@@ -218,7 +218,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'haifa-festival-guide', date: '2026-09-13', section: 'events', kicker: 'מדריך', minutes: 4, reviewer: 'yael-bar-on',
-    thumb: 'haifa', lines: ['פסטיבל חיפה'], subtitle: 'מדריך לצופים',
+    thumb: 'haifa', lines: ['פסטיבל חיפה'], subtitle: 'מדריך לצופים', teaser: 'מדריך לצופים בפעם הראשונה',
     deck: 'פעם ראשונה בפסטיבל? כך בונים לוח צפייה, בוחרים מושב ונשארים סקרנים גם בסרט הרביעי.',
     body: [
       'פעם ראשונה בפסטיבל? הכלל החשוב ביותר הוא להשאיר רווחים. בין סרט לסרט צריך זמן לאכול, לנשום ולדבר על מה שראיתם.',
@@ -229,7 +229,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'sci-fi-must-see', date: '2026-10-18', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'uri-gal',
-    thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'],
+    thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'], teaser: 'קלאסיקות שקטות לצד אפקטים',
     deck: 'קלאסיקות שקטות לצד סרטים עמוסי אפקטים, ורעיון אחד גדול שמסרב להשתחרר.',
     body: [
       'מדע בדיוני טוב אף פעם לא עוסק באמת בעתיד. הוא לוקח פחד או תקווה של ההווה, שולח אותם לכוכב אחר, ונותן לנו להסתכל עליהם מרחוק.',
@@ -240,7 +240,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'charlie-chaplin', date: '2026-10-04', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 7, reviewer: 'dana-sela',
-    thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'],
+    thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'], teaser: 'סיבות להתחיל וסיבות לחזור',
     deck: 'נקודות כניסה למי שעוד לא צפה, וסיבות לחזור למי שבטוח שהוא כבר מכיר.',
     body: [
       'מה שמפתיע בצפייה בצ׳פלין היום הוא כמה מעט הזדקן. הבדיחות מדויקות, הקצב חד, והעצב שמתחת לחיוך עדיין חשוף לגמרי.',
@@ -251,7 +251,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'israeli-coming-of-age', date: '2026-09-27', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'yael-bar-on',
-    thumb: 'coming-of-age', lines: ['5 סרטי התבגרות ישראליים', 'שכדאי להכיר'],
+    thumb: 'coming-of-age', lines: ['5 סרטי התבגרות ישראליים', 'שכדאי להכיר'], teaser: 'קיץ ארוך וחברות שמשתנה',
     deck: 'קיץ ארוך, חברות שמשתנה ובית שפתאום נראה קטן מדי. חמישה סרטים שכדאי להכיר.',
     body: [
       'סרטי התבגרות הם המקום שבו הקולנוע הישראלי מרשה לעצמו להיות הכי פגיע: קיץ ארוך, חברות שמשתנה, ובית שפתאום נראה קטן מדי.',
@@ -297,12 +297,14 @@ export type TopicTone = 'cream' | 'lavender' | 'dark'
 export interface Topic {
   tone: TopicTone
   lines: string[]
+  /** Link to the whole section, on phones. */
+  all: string
   path: string
   items: Article[]
 }
 
 export const topics: Topic[] = [
-  { tone: 'cream', lines: ['ביקורות חדשות'], path: '/reviews', items: pick('small-things-like-these', 'black-notebooks', 'mission-impossible-8') },
-  { tone: 'lavender', lines: ['אירועים'], path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
-  { tone: 'dark', lines: ['דעות'], path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
+  { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('small-things-like-these', 'black-notebooks', 'mission-impossible-8') },
+  { tone: 'lavender', lines: ['אירועים'], all: 'לכל האירועים', path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
+  { tone: 'dark', lines: ['דעות'], all: 'לכל הדעות', path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
 ]

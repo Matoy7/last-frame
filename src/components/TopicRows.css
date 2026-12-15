@@ -1,22 +1,42 @@
-/* Phones only. The rows sit straight on the page, so they read as articles and not as more cards. */
-.latest {
+/* Phones only. New reviews sit straight on the page; the other topics keep the color of their card. */
+.rows--cream {
+  --illustration-fill: transparent;
   margin-block: var(--space-6) var(--space-7);
 }
 
-.latest__header {
-  --illustration-fill: transparent;
+.rows--lavender,
+.rows--dark {
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+}
+
+.rows--lavender {
+  background: var(--color-lavender);
+}
+
+.rows--dark {
+  --illustration-ink: var(--color-black-soft);
+  background: var(--color-black-soft);
+  color: var(--color-white);
+}
+
+.rows--dark h2 {
+  color: var(--color-orange);
+}
+
+.rows__header {
   display: flex;
   align-items: center;
   gap: var(--space-1);
 }
 
-.latest__art {
+.rows__art {
   flex: none;
   width: auto;
   height: 40px;
 }
 
-.latest h2 {
+.rows h2 {
   font-size: min(var(--text-topic), 6.4vw);
   font-weight: var(--weight-black);
   line-height: var(--leading-display);
@@ -24,7 +44,7 @@
   white-space: nowrap;
 }
 
-.latest__all {
+.rows__all {
   display: flex;
   align-items: center;
   gap: var(--space-half);
@@ -36,24 +56,24 @@
   white-space: nowrap;
 }
 
-.latest ul {
+.rows ul {
   display: grid;
   gap: var(--space-4);
   margin-top: var(--space-3);
 }
 
-.latest__row {
+.rows__row {
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
-.latest__text {
+.rows__text {
   flex: 1;
   min-width: 0;
 }
 
-.latest h3 {
+.rows h3 {
   font-size: 1.25rem;
   font-weight: var(--weight-extrabold);
   line-height: var(--leading-heading);
@@ -61,14 +81,14 @@
   text-wrap: balance;
 }
 
-.latest__row p {
+.rows__row p {
   margin-top: var(--space-1);
   font-size: var(--text-ui);
   line-height: var(--leading-meta);
   text-wrap: balance;
 }
 
-.latest__row img {
+.rows__row img {
   flex: none;
   width: min(48%, 216px);
   height: auto;
