@@ -11,7 +11,7 @@
 
 /* Phones: one word per line keeps the name as loud as it is on desktop. */
 .masthead__line--split + .masthead__line--split {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
 }
 
 @media (min-width: 640px) {

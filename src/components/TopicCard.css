@@ -1,10 +1,10 @@
 .topic {
   --line: color-mix(in srgb, var(--color-black) 24%, transparent);
-  --pad: 20px;
+  --pad: var(--space-2);
   direction: rtl;
   display: flex;
   flex-direction: column;
-  padding: var(--space-1) var(--pad) var(--space-3);
+  padding: var(--space-1) var(--pad);
   border-radius: var(--radius-card);
 }
 
@@ -28,8 +28,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  height: 104px;
+  gap: var(--space-2);
+  height: 112px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -59,18 +59,18 @@
 /* The chair stands on the divider. */
 .topic--dark .topic__art {
   align-self: flex-end;
-  height: 84px;
+  height: 88px;
 }
 
 .topic ul {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(106px, 1fr));
+  grid-template-rows: repeat(3, minmax(120px, 1fr));
 }
 
 .topic li {
-  padding-block: var(--space-4);
+  padding-block: var(--space-2);
 }
 
 .topic li + li {
@@ -85,41 +85,45 @@
 
 @media (max-width: 1199.98px) {
   .topic .article-row {
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 }
 
-/* Narrow columns: a smaller thumbnail, same 4:3, leaves the headline its width. */
-@media (max-width: 359.98px), (min-width: 1024px) {
+/* Narrow columns: a smaller thumbnail leaves the headline its width. */
+@media (max-width: 639.98px), (min-width: 1024px) {
   .topic .article-row {
-    gap: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .topic .article-row__arrow {
+    margin-inline-start: var(--space-1);
   }
 
   .topic .article-row__thumb {
     width: 72px;
-    height: 54px;
+    height: 56px;
   }
 }
 
 /* Tablet: the heading moves beside its list, so rows keep a readable width. */
 @media (min-width: 640px) and (max-width: 1023.98px) {
   .topic {
-    --pad: var(--space-5);
+    --pad: var(--space-3);
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: var(--space-5);
-    padding-block: var(--space-2);
+    column-gap: var(--space-3);
+    padding-block: var(--space-1);
   }
 
   .topic__header {
     flex-direction: column-reverse;
     align-items: flex-start;
     justify-content: center;
-    gap: var(--space-4);
+    gap: var(--space-2);
     height: auto;
     border-bottom: 0;
     border-inline-end: 1px solid var(--line);
-    margin-block: var(--space-4);
+    margin-block: var(--space-2);
   }
 
   .topic--dark .topic__art {
@@ -129,10 +133,6 @@
 
 @media (min-width: 1200px) {
   .topic {
-    --pad: 26px;
-  }
-
-  .topic .article-row {
-    gap: var(--space-3);
+    --pad: var(--space-3);
   }
 }

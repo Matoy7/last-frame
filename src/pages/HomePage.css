@@ -1,12 +1,12 @@
 .home-featured {
-  margin-top: var(--space-5);
+  margin-top: var(--hero-gap);
   margin-bottom: var(--section-gap);
 }
 
 /* Phones: a swipeable row that bleeds off the edge, so the next review is always visible. */
 .home-featured ul {
   display: flex;
-  gap: var(--grid-gap);
+  gap: var(--card-gap);
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
   overflow-x: auto;
@@ -34,10 +34,6 @@
 
 /* Desktop: four equal columns. */
 @media (min-width: 1024px) {
-  .home-featured {
-    margin-top: var(--space-6);
-  }
-
   .home-featured ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

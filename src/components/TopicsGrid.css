@@ -1,7 +1,7 @@
 .topics-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--grid-gap);
+  gap: var(--card-gap);
 }
 
 @media (min-width: 1024px) {

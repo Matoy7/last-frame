@@ -27,9 +27,8 @@ Articles, ratings and reviewers are sample content. Edit them in `src/content`.
 Components never set their own sizes; they use the tokens.
 
 - **Type** is named by role: page, article, section, feature, topic, item, prose, ui, meta. Nothing is smaller than 14px, and text stops growing at 1440px.
-- **Space** is a 4px scale: 4, 8, 12, 16, 24, 32, 48, 64.
+- **Space** is an 8-point grid (`--space-N` = N x 8px, plus one 4px half step). It grows outwards: 8 between lines, 16-24 between groups, 24 inside cards, 32 between cards, 64 between sections.
 - **Page frame** is 1184px wide with fluid margins (20px on phones, 128px a side at 1440). Four equal review columns, three topic columns.
-- **Rhythm**: 40px between homepage sections on desktop, 64px before the footer.
 - **Images**: review stills 2:3, thumbnails 4:3. Corners 16px on cards, 8px on thumbnails.
 
 ## Deployment
