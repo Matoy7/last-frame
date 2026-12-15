@@ -196,3 +196,29 @@
     }
   }
 }
+
+/* Phones: space separates the rows, not lines. */
+@media (max-width: 639.98px) {
+  .topic {
+    padding-block: var(--space-1) var(--pad);
+  }
+
+  .topic__header,
+  .topic li + li {
+    border: 0;
+  }
+
+  .topic--dark .topic__art {
+    align-self: center;
+  }
+
+  .topic ul {
+    grid-template-rows: none;
+    gap: var(--space-3);
+  }
+
+  .topic li,
+  .topic li + li {
+    padding-block: 0;
+  }
+}

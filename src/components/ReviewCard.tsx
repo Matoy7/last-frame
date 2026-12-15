@@ -5,10 +5,7 @@ import { ReviewerProfile } from './ReviewerProfile.tsx'
 import { StarRating } from './StarRating.tsx'
 import './ReviewCard.css'
 
-/**
- * The speech-bubble outlines shared by every review card: 285×479 with a deep tail that leaves room
- * for the reviewer, and 328×432 for phones, where the reviewer sits inside the card.
- */
+/** The speech-bubble outline shared by every review card, drawn on the 285×479 card of the design. */
 export function ReviewCardShape() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
@@ -16,12 +13,6 @@ export function ReviewCardShape() {
         <path
           transform={`scale(${1 / 285} ${1 / 479})`}
           d="M16 0H269Q285 0 285 16V471Q285 479 280 479Q277 479 274 475L247 444Q239 435 228 435H16Q0 435 0 419V16Q0 0 16 0Z"
-        />
-      </clipPath>
-      <clipPath id="review-card-shape-phone" clipPathUnits="objectBoundingBox">
-        <path
-          transform={`scale(${1 / 328} ${1 / 432})`}
-          d="M16 0H312Q328 0 328 16V424Q328 432 321 432Q318 432 313 429L294 415Q289 412 282 412H16Q0 412 0 396V16Q0 0 16 0Z"
         />
       </clipPath>
     </svg>
@@ -35,7 +26,7 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
         <img
           className="review-card__still"
           {...stillSources(article.still!)}
-          sizes="(min-width: 1344px) 302px, (min-width: 1024px) 23vw, (min-width: 640px) 28vw, 88vw"
+          sizes="(min-width: 1344px) 302px, (min-width: 1024px) 23vw, (min-width: 640px) 28vw, 76vw"
           width={1128}
           height={1728}
           alt=""

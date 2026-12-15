@@ -1,0 +1,37 @@
+.review-rail {
+  margin-top: var(--hero-gap);
+  margin-bottom: var(--section-gap);
+}
+
+/* Tablet: the row bleeds off the edge, with three reviews in view and the fourth peeking in. */
+.review-rail ul {
+  display: flex;
+  gap: var(--card-gap);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.review-rail li {
+  flex: none;
+  width: clamp(200px, 28vw, 260px);
+  scroll-snap-align: start;
+}
+
+/* Desktop: four equal columns. */
+@media (min-width: 1024px) {
+  .review-rail ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .review-rail li {
+    width: auto;
+  }
+}

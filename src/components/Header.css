@@ -121,6 +121,18 @@
   border-bottom-color: var(--color-orange);
 }
 
+/* Phones use space, not lines, to separate things, and the menu fills the screen. */
+@media (max-width: 639.98px) {
+  .header__nav {
+    min-height: calc(100dvh - var(--header-height));
+  }
+
+  .header__nav,
+  .header__nav a {
+    border-bottom: 0;
+  }
+}
+
 @media (min-width: 640px) {
   .header {
     --header-height: 80px;

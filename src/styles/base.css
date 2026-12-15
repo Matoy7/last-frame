@@ -95,23 +95,6 @@ main:focus {
   white-space: nowrap;
 }
 
-.skip-link {
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  z-index: 10;
-  padding: var(--space-1) var(--space-2);
-  border-radius: 999px;
-  background: var(--color-black);
-  color: var(--color-white);
-  font-weight: var(--weight-bold);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

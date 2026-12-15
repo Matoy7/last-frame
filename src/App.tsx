@@ -38,9 +38,6 @@ export function App() {
   return (
     <>
       <div className="page">
-        <a className="skip-link" href="#main">
-          דילוג לתוכן
-        </a>
         <ReviewCardShape />
         <Header />
         <main id="main" ref={main} tabIndex={-1}>
