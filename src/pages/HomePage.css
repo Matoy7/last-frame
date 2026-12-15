@@ -1,7 +1,6 @@
 .home-featured {
   margin-top: var(--space-4);
-  padding-bottom: var(--section-gap);
-  border-bottom: 1px solid var(--color-divider);
+  margin-bottom: var(--section-gap);
 }
 
 /* Phones: a swipeable row that bleeds off the edge, so the next review is always visible. */

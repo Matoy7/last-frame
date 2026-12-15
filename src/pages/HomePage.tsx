@@ -1,7 +1,8 @@
 import { Masthead } from '../components/Masthead.tsx'
 import { ReviewCard } from '../components/ReviewCard.tsx'
+import { Spotlight } from '../components/Spotlight.tsx'
 import { TopicsGrid } from '../components/TopicsGrid.tsx'
-import { featured } from '../content/articles.ts'
+import { featured, spotlight } from '../content/articles.ts'
 import './HomePage.css'
 
 export function HomePage() {
@@ -17,6 +18,7 @@ export function HomePage() {
           ))}
         </ul>
       </section>
+      <Spotlight article={spotlight} />
       <section className="home-topics" aria-label="נושאים מובילים">
         <TopicsGrid />
       </section>

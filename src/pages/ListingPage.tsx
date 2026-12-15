@@ -1,9 +1,11 @@
 import { ArticleRow } from '../components/ArticleRow.tsx'
-import { articles, type Section } from '../content/articles.ts'
+import { articles, type Category, type Section } from '../content/articles.ts'
 import './pages.css'
 
-export function ListingPage({ title, section }: { title: string; section?: Section }) {
-  const items = section ? articles.filter((a) => a.section === section) : articles
+export function ListingPage({ title, section, category }: { title: string; section?: Section; category?: Category }) {
+  const items = articles.filter(
+    (a) => (!section || a.section === section) && (!category || a.categories?.includes(category)),
+  )
   return (
     <div className="inner-page">
       <h1 className="page-title">{title}</h1>

@@ -3,7 +3,7 @@ import { ArticleRow } from '../components/ArticleRow.tsx'
 import { ReviewerProfile } from '../components/ReviewerProfile.tsx'
 import { StarRating } from '../components/StarRating.tsx'
 import { articles, findArticle, type Section } from '../content/articles.ts'
-import { stillSources, thumbUrl } from '../content/images.ts'
+import { featureSources, stillSources, thumbUrl } from '../content/images.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 import './pages.css'
 
@@ -18,7 +18,11 @@ export function ArticlePage() {
   const article = findArticle(useParams().slug)
   if (!article) return <NotFoundPage />
 
-  const image = article.still ? stillSources(article.still) : { src: thumbUrl(article) }
+  const image = article.still
+    ? stillSources(article.still)
+    : article.wide
+      ? featureSources(article.wide)
+      : { src: thumbUrl(article) }
   const related = articles.filter((a) => a.section === article.section && a !== article).slice(0, 3)
   const section = sectionLink[article.section]
 

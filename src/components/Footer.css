@@ -1,0 +1,119 @@
+.footer {
+  --line: color-mix(in srgb, var(--color-white) 30%, transparent);
+  background: var(--color-black-soft);
+  color: var(--color-white);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6) var(--space-5);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-6) var(--gutter);
+}
+
+.footer__brand {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: 240px;
+}
+
+/* Same drawing as the header, inverted, standing on the name again. */
+.footer__camera {
+  --illustration-ink: var(--color-white);
+  --illustration-fill: var(--color-black-soft);
+  width: 56px;
+  height: auto;
+}
+
+.footer__wordmark {
+  width: 100%;
+  height: auto;
+}
+
+.footer__tagline {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 1.1875rem;
+  line-height: var(--leading-meta);
+  white-space: nowrap;
+}
+
+.footer__brand::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: var(--space-4);
+  background: var(--color-orange);
+}
+
+.footer__column h2 {
+  font-size: var(--text-item);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-item);
+}
+
+.footer__column ul {
+  margin-top: var(--space-2);
+}
+
+.footer__column a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  transition: color 0.15s;
+}
+
+.footer__column a:hover,
+.footer__social a:hover {
+  color: var(--color-orange);
+}
+
+.footer__social {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: -10px;
+}
+
+.footer__social a,
+.footer__social span {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  transition: color 0.15s;
+}
+
+.footer__social svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (min-width: 1024px) {
+  .footer__inner {
+    grid-template-columns: 4fr 2.5fr 2.5fr 3fr;
+    gap: 0;
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer__column,
+  .footer__social {
+    padding-inline-start: var(--space-7);
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .footer__social {
+    grid-column: auto;
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+}

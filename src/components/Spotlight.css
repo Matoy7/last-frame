@@ -1,0 +1,98 @@
+.spotlight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-card);
+  background: var(--color-black-soft);
+  color: var(--color-white);
+}
+
+/* Lighten keeps the photo's blacks from going darker than the card, so only the light shows. */
+.spotlight__image {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+.spotlight__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.spotlight__kicker {
+  color: var(--color-orange);
+  font-size: var(--text-item);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-item);
+}
+
+.spotlight__title {
+  margin-top: var(--space-2);
+  font-size: var(--text-article);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.spotlight__deck {
+  max-width: 30em;
+  margin-top: var(--space-4);
+  font-size: var(--text-item);
+  line-height: 1.5;
+}
+
+.spotlight__button {
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.spotlight__button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.spotlight__button:hover {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-black);
+}
+
+@media (min-width: 640px) {
+  .spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: center;
+    min-height: 320px;
+  }
+
+  .spotlight__image {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 55%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 50%;
+    mask-image: linear-gradient(to right, #000 60%, transparent);
+  }
+
+  .spotlight__content {
+    padding: var(--space-6);
+    padding-inline-end: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .spotlight {
+    min-height: 384px;
+  }
+
+  .spotlight__content {
+    padding-inline-start: var(--space-7);
+  }
+}
