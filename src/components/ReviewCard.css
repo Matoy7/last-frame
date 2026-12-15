@@ -101,3 +101,40 @@
     letter-spacing: var(--tracking-item);
   }
 }
+
+/* Hover: the still pushes in while the card lifts. The strip keeps the pointer on a lifted card. */
+@media (prefers-reduced-motion: no-preference) {
+  .review-card {
+    position: relative;
+    transition: transform var(--motion-card);
+  }
+
+  .review-card__still {
+    transform-origin: 50% 30%;
+    transition: transform var(--motion-picture);
+  }
+
+  .review-card:has(.review-card__body:focus-visible) .review-card__still {
+    transform: scale(1.06);
+  }
+
+  @media (hover: hover) {
+    .review-card:hover .review-card__still {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Below this width the row scrolls sideways and would cut off a lifted card. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .review-card:hover {
+      transform: translateY(var(--lift));
+    }
+
+    .review-card:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(-1 * var(--lift));
+    }
+  }
+}

@@ -53,6 +53,12 @@
   width: 88px;
   height: 64px;
   border-radius: var(--radius-thumb);
+  overflow: hidden;
+}
+
+.article-row__thumb img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
 }
@@ -75,4 +81,20 @@
 .article-row__thumb--art svg {
   width: 80%;
   height: 78%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .article-row__thumb > * {
+    transition: transform var(--motion-picture);
+  }
+
+  .article-row:focus-visible .article-row__thumb > * {
+    transform: scale(1.08);
+  }
+
+  @media (hover: hover) {
+    .article-row:hover .article-row__thumb > * {
+      transform: scale(1.08);
+    }
+  }
 }

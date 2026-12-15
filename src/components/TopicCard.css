@@ -182,3 +182,33 @@
     --still-width: 128px;
   }
 }
+
+/* Hover: the card lifts, and the illustration answers when its heading is the target. */
+@media (prefers-reduced-motion: no-preference) {
+  .topic {
+    position: relative;
+    transition: transform var(--motion-card);
+  }
+
+  .topic__art {
+    transform-origin: 50% 100%;
+    transition: transform var(--motion-card);
+  }
+
+  @media (hover: hover) {
+    .topic:hover {
+      transform: translateY(var(--lift));
+    }
+
+    .topic:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      height: calc(-1 * var(--lift));
+    }
+
+    .topic__header:hover .topic__art {
+      transform: scale(1.06);
+    }
+  }
+}

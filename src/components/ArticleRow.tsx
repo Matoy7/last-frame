@@ -42,7 +42,9 @@ export function ArticleRow({ article, showMeta = true, showArrow = true, onNavig
         )}
       </div>
       {image ? (
-        <img className="article-row__thumb" src={image} alt="" width={348} height={280} loading="lazy" />
+        <span className="article-row__thumb">
+          <img src={image} alt="" width={348} height={280} loading="lazy" />
+        </span>
       ) : (
         <span className={`article-row__thumb article-row__thumb--art is-${article.section}`}>
           <Fallback />

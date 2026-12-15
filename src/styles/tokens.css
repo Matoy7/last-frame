@@ -83,6 +83,12 @@
   --radius-card: 16px;
   --radius-thumb: 8px;
   --control: 48px;
+
+  /* Motion: pictures push in slowly, like a camera move; cards settle quickly. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-card: 0.5s var(--ease-out);
+  --motion-picture: 1.2s var(--ease-out);
+  --lift: -8px;
 }
 
 @media (max-width: 359.98px) {

@@ -9,6 +9,8 @@
 
 /* Lighten keeps the photo's blacks from going darker than the card, so only the light shows. */
 .spotlight__image {
+  position: relative;
+  z-index: -1;
   width: 100%;
   height: auto;
   mix-blend-mode: lighten;
@@ -16,7 +18,6 @@
 }
 
 .spotlight__content {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -99,5 +100,37 @@
 
   .spotlight__content {
     padding-inline-start: var(--space-8);
+  }
+}
+
+/* The whole banner follows the link. */
+.spotlight__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight__image {
+    transform-origin: 30% 50%;
+    transition: transform var(--motion-picture);
+  }
+
+  .spotlight__button svg {
+    transition: transform var(--motion-card);
+  }
+
+  .spotlight:has(.spotlight__button:focus-visible) .spotlight__image {
+    transform: scale(1.04);
+  }
+
+  @media (hover: hover) {
+    .spotlight:hover .spotlight__image {
+      transform: scale(1.04);
+    }
+
+    .spotlight:hover .spotlight__button svg {
+      transform: translateX(-4px);
+    }
   }
 }
