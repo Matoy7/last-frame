@@ -1,0 +1,77 @@
+.featured-carousel {
+  container-type: inline-size;
+  margin-block: var(--space-1) calc(-1 * var(--space-2));
+}
+
+/* All reviews share one cell, so the card never changes size. */
+.featured-carousel__stage {
+  --arrow-x: var(--space-half);
+  --arrow-y: calc(100cqi * 7 / 16); /* The middle of the 8:7 picture. */
+  position: relative;
+  display: grid;
+  touch-action: pan-y pinch-zoom;
+}
+
+.featured-carousel__slide {
+  display: grid;
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0s 0.6s, visibility 0s 0.6s;
+}
+
+/* The new review fades in over the old one, which stays solid until it is covered. */
+.featured-carousel__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s;
+}
+
+/* Smaller circles with a full touch target around them. */
+.featured-carousel .carousel-arrow {
+  background: none;
+}
+
+.featured-carousel .carousel-arrow::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.featured-carousel .carousel-arrow svg {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+}
+
+.featured-carousel__dots {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-1);
+}
+
+/* 10px dots inside 32px touch targets. */
+.featured-carousel__dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+.featured-carousel__dots button::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-divider);
+  transition: background-color 0.3s;
+}
+
+.featured-carousel__dots button[aria-current='true']::before {
+  background: var(--color-orange);
+}

@@ -21,17 +21,34 @@
   scroll-snap-align: start;
 }
 
-/* Desktop: four equal columns. */
+/* Desktop: four equal columns. The first card waits one column past the right edge. */
 @media (min-width: 1024px) {
+  .review-rail {
+    /* One arrow on the rightmost picture and one on the leftmost, at the middle of the pictures. */
+    --arrow-x: var(--space-2);
+    --arrow-y: 34%;
+    position: relative;
+  }
+
+  /* Clips sideways only, so a card can still lift on hover. The 8px leave room for focus outlines. */
+  .review-rail--loop .review-rail__window {
+    margin-inline: calc(-1 * var(--space-1));
+    padding-inline: var(--space-1);
+    overflow-x: clip;
+  }
+
   .review-rail ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
     margin-inline: 0;
     padding: 0;
     overflow: visible;
   }
 
+  .review-rail--loop ul {
+    margin-inline-start: calc((100% + var(--card-gap)) / -4);
+  }
+
   .review-rail li {
-    width: auto;
+    width: calc((100% - 3 * var(--card-gap)) / 4);
   }
 }

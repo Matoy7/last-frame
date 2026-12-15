@@ -1,0 +1,40 @@
+/* --arrow-y is the center line, --arrow-x the distance of the circle from the side. */
+.carousel-arrow {
+  position: absolute;
+  z-index: 2;
+  top: var(--arrow-y, 50%);
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  margin-top: calc(var(--control) / -2);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-black);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.carousel-arrow--previous {
+  inset-inline-start: var(--arrow-x, 0px);
+}
+
+.carousel-arrow--next {
+  inset-inline-end: var(--arrow-x, 0px);
+}
+
+.carousel-arrow svg {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--motion-card);
+}
+
+.carousel-arrow--previous svg {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .carousel-arrow:hover {
+    background: var(--color-orange);
+    color: var(--color-white);
+  }
+}

@@ -3,7 +3,7 @@
   display: block;
   overflow: hidden;
   container-type: inline-size;
-  margin-top: var(--space-1);
+  height: 100%;
   border-radius: var(--radius-card);
   background: var(--color-card-shade);
   color: var(--color-white);

@@ -65,7 +65,7 @@
 
 .review-card__title span {
   display: block;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .review-card__subtitle {

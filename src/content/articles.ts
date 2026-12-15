@@ -165,7 +165,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'small-things-like-these', date: '2026-11-18', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'dana-sela', rating: 4,
-    thumb: 'small-things', lines: ['״עניינים קטנים כאלה״'], subtitle: 'סרט צנוע ומדויק', teaser: 'סרט צנוע ומדויק שמדבר בלחש',
+    focus: '50% 45%', still: 'small-things', thumb: 'small-things', lines: ['״עניינים קטנים כאלה״'], subtitle: 'סרט צנוע ומדויק', teaser: 'סרט צנוע ומדויק שמדבר בלחש',
     deck: 'אדם שקט רואה משהו שאסור היה לו לראות. סרט שמדבר בלחש על דברים שצריך לצעוק.',
     body: [
       'זה סרט שמדבר בלחש על דברים שצריך לצעוק. במרכזו אדם שקט שרואה משהו שאסור היה לו לראות, והשאלה מה עושים עם מה שיודעים.',
@@ -175,7 +175,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'black-notebooks', date: '2026-11-08', section: 'reviews', categories: ['israeli', 'documentary'], kicker: 'ביקורת', minutes: 9, reviewer: 'yael-bar-on', rating: 5,
-    thumb: 'black-notebooks', lines: ['״מחברות שחורות״'], subtitle: 'תיעוד מרגש ומשכנע', teaser: 'תיעוד מרגש ומשכנע שנערך כמו זיכרון',
+    focus: '50% 30%', still: 'black-notebooks', thumb: 'black-notebooks', lines: ['״מחברות שחורות״'], subtitle: 'תיעוד מרגש ומשכנע', teaser: 'תיעוד מרגש ומשכנע שנערך כמו זיכרון',
     deck: 'חומרים אישיים שנערכים כמו זיכרון: בקפיצות, בחזרות, ובמבטים שמקבלים משמעות רק בדיעבד.',
     body: [
       'התיעוד כאן אינו ניסיון לשחזר את מה שהיה, אלא להחזיק בו עוד רגע. החומרים האישיים נערכים כמו זיכרון: בקפיצות, בחזרות, ובמבטים שמקבלים משמעות רק בדיעבד.',
@@ -186,7 +186,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'mission-impossible-8', date: '2026-10-25', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'uri-gal', rating: 3,
-    thumb: 'mission-impossible', lines: ['״משימה בלתי אפשרית 8״'], subtitle: 'אקשן קלאסי שעובד', teaser: 'אקשן קלאסי שעובד על מסך גדול',
+    focus: '50% 30%', still: 'mission-impossible', thumb: 'mission-impossible', lines: ['״משימה בלתי אפשרית 8״'], subtitle: 'אקשן קלאסי שעובד', teaser: 'אקשן קלאסי שעובד על מסך גדול',
     deck: 'כשהסרט זז, הוא עובד. כשהוא עוצר להסביר, פחות. ועדיין, בידור של מסך גדול.',
     body: [
       'כשהסרט זז, הוא עובד. קטעי הפעולה בנויים בסבלנות, ברורים לעין ומותחים באמת, ומזכירים כמה נדיר לראות אקשן שמבינים איפה כל אחד עומד בו.',
