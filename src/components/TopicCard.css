@@ -161,6 +161,11 @@
   border-radius: 12px;
 }
 
+/* The divider counts as part of the 16px above the still. */
+.topic--dark li + li {
+  padding-top: calc(var(--space-2) - 1px);
+}
+
 .topic--dark .article-row h3 {
   transition: color 0.15s;
 }
