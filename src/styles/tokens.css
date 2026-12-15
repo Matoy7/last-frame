@@ -62,7 +62,7 @@
   --page-max: 1280px;
   --gutter: var(--space-4);
   --grid-gap: var(--space-4);
-  --section-gap: var(--space-6);
+  --section-gap: var(--space-5);
 
   /* Shape */
   --radius-card: 16px;
@@ -79,13 +79,12 @@
 @media (min-width: 640px) {
   :root {
     --gutter: var(--space-6);
-    --section-gap: 40px;
   }
 }
 
 @media (min-width: 1200px) {
   :root {
     --grid-gap: var(--space-5);
-    --section-gap: var(--space-7);
+    --section-gap: var(--space-6);
   }
 }

@@ -49,7 +49,7 @@
 .review-card__content {
   position: absolute;
   z-index: 1;
-  bottom: calc(var(--tail) + var(--space-5));
+  bottom: calc(var(--tail) + var(--space-4));
   inset-inline: var(--inset);
   display: flex;
   flex-direction: column;
@@ -82,31 +82,6 @@
   line-height: var(--leading-meta);
 }
 
-/* Spans exactly the rating and metadata lines beside it. */
-.review-card__play {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(var(--tail) + var(--space-5));
-  inset-inline-start: var(--inset);
-  display: grid;
-  place-items: center;
-  width: var(--control);
-  height: var(--control);
-  border-radius: 50%;
-  background: var(--color-orange);
-  transition: transform 0.2s;
-}
-
-.review-card__play svg {
-  width: 16px;
-  height: 16px;
-  transform: translateX(6%);
-}
-
-.review-card__body:hover .review-card__play {
-  transform: scale(1.08);
-}
-
 /* Tucked into the space the tail leaves free. */
 .review-card__reviewer {
   margin-top: calc(var(--space-3) - var(--tail));
@@ -118,14 +93,8 @@
     --inset: var(--space-4);
   }
 
-  .review-card__content,
-  .review-card__play {
+  .review-card__content {
     bottom: calc(var(--tail) + var(--space-4));
-  }
-
-  .review-card__play {
-    width: 36px;
-    height: 36px;
   }
 
   .review-card__meta {

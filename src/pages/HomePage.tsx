@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-import { ArrowIcon } from '../components/Icons.tsx'
 import { LatestSidebar } from '../components/LatestSidebar.tsx'
 import { Masthead } from '../components/Masthead.tsx'
 import { ReviewCard } from '../components/ReviewCard.tsx'
@@ -23,16 +21,7 @@ export function HomePage() {
         </section>
         <LatestSidebar articles={latest} />
       </div>
-      <section className="home-topics" aria-labelledby="topics-title">
-        <div className="home-topics__header">
-          <h2 id="topics-title" className="section-title">
-            נושאים מובילים
-          </h2>
-          <Link to="/topics" className="home-topics__all">
-            לכל הנושאים
-            <ArrowIcon />
-          </Link>
-        </div>
+      <section className="home-topics" aria-label="נושאים מובילים">
         <TopicsGrid />
       </section>
     </>

@@ -1,13 +1,10 @@
 .header {
   --header-height: 64px;
-  --camera-width: 72px;
-  /* How far the camera drops below the bar to stand on the masthead. */
-  --camera-drop: 28px;
+  --camera-width: 64px;
   position: relative;
   display: flex;
   align-items: center;
   height: var(--header-height);
-  margin-bottom: var(--camera-drop);
 }
 
 .header__button {
@@ -32,35 +29,18 @@
   margin-inline-start: -11px;
 }
 
-.header__logo {
-  width: 172px;
-  margin-inline-start: auto;
-}
-
-.header__logo svg {
-  width: 100%;
-  height: auto;
-}
-
-.header__logo span {
-  display: block;
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
-  white-space: nowrap;
-}
-
+/* The camera stands on whatever the header rests on: the masthead or the divider. */
 .header__camera {
   --illustration-fill: var(--color-muted);
   position: absolute;
   inset-inline-start: 80px;
-  bottom: calc(-1 * var(--camera-drop));
+  bottom: 0;
   width: var(--camera-width);
   height: auto;
   pointer-events: none;
 }
 
 .header--inner {
-  margin-bottom: 0;
   border-bottom: 1px solid var(--color-divider);
 }
 
@@ -97,14 +77,6 @@
   border-bottom-color: var(--color-orange);
 }
 
-/* Smallest phones: no room between the buttons and the logo, so the camera stands below them. */
-@media (max-width: 359.98px) {
-  .header {
-    --camera-width: 52px;
-    --camera-drop: 44px;
-  }
-}
-
 @media (max-width: 1023.98px) {
   .header--inner .header__camera,
   .header:has(.header__nav.is-open) .header__camera {
@@ -114,13 +86,8 @@
 
 @media (min-width: 640px) {
   .header {
-    --header-height: 88px;
-    --camera-width: 92px;
-    --camera-drop: 16px;
-  }
-
-  .header--inner {
-    margin-bottom: 0;
+    --header-height: 76px;
+    --camera-width: 76px;
   }
 
   .header__camera {
@@ -130,9 +97,8 @@
 
 @media (min-width: 1024px) {
   .header {
-    --header-height: 112px;
-    --camera-width: 96px;
-    --camera-drop: 0px;
+    --header-height: 88px;
+    --camera-width: 88px;
   }
 
   .header__menu {
@@ -151,7 +117,7 @@
     position: static;
     display: block;
     padding: 0;
-    margin-inline: 136px auto;
+    margin-inline-start: 124px;
     background: none;
     border: 0;
   }

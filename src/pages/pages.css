@@ -1,5 +1,5 @@
 .inner-page {
-  padding-block: var(--space-7) var(--space-8);
+  padding-block: var(--space-6) var(--space-7);
 }
 
 .page-title {
@@ -11,7 +11,7 @@
 }
 
 .inner-page__subtitle {
-  margin-block: var(--space-7) var(--space-4);
+  margin-block: var(--space-6) var(--space-4);
 }
 
 .inner-page__action {

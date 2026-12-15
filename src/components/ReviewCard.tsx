@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article } from '../content/articles.ts'
 import { stillSources } from '../content/images.ts'
-import { PlayIcon } from './Icons.tsx'
 import { ReviewerProfile } from './ReviewerProfile.tsx'
 import { StarRating } from './StarRating.tsx'
 import './ReviewCard.css'
@@ -46,9 +45,6 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
             <span>{article.minutes} דק׳ קריאה</span>
           </p>
         </div>
-        <span className="review-card__play">
-          <PlayIcon />
-        </span>
       </Link>
       <ReviewerProfile id={article.reviewer} className="review-card__reviewer" />
     </article>

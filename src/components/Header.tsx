@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { navItems, site } from '../content/site.ts'
+import { NavLink, useLocation } from 'react-router-dom'
+import { navItems } from '../content/site.ts'
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons.tsx'
 import { CameraIllustration } from './Illustrations.tsx'
 import { SearchDialog } from './SearchDialog.tsx'
-import { Wordmark } from './Wordmark.tsx'
 import './Header.css'
 
 export function Header() {
@@ -66,11 +65,6 @@ export function Header() {
           ))}
         </ul>
       </nav>
-
-      <Link to="/" className="header__logo" aria-label={`${site.name} – ${site.tagline}, לדף הבית`}>
-        <Wordmark />
-        <span aria-hidden="true">{site.tagline}</span>
-      </Link>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
