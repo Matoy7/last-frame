@@ -58,7 +58,7 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Grid: 12 columns. Reviews and sidebar take 3 each, topic cards 4 each. */
+  /* Grid: 12 columns. Review cards take 3 each, topic cards 4 each. */
   --page-max: 1280px;
   --gutter: var(--space-4);
   --grid-gap: var(--space-4);

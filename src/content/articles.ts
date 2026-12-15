@@ -22,6 +22,15 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'end-of-season', section: 'reviews', kicker: 'ביקורת', minutes: 6, reviewer: 'yael-bar-on', rating: 4,
+    still: 'end-of-season', lines: ['״סוף העונה״\u00A0–', 'פרידה שקטה', 'מול הים'],
+    body: [
+      'כיסא אחד נשאר על המזח אחרי שכולם הלכו. ״סוף העונה״ פותח בתמונה הזו וחוזר אליה שוב ושוב, ובכל פעם היא אומרת משהו אחר: המתנה, ויתור, ולפעמים גם הקלה.',
+      'העלילה פשוטה עד כדי עקשנות. עיירת חוף מתרוקנת לקראת החורף, ומי שנשאר בה צריך להחליט אם הוא נשאר מבחירה. הבמאי נותן לרוח ולים לדבר במקום הדמויות, ורוב הזמן זה עובד נפלא.',
+      'באמצע הסרט מאבד מעט גובה, וכמה שתיקות נמתחות יותר מדי. אבל הדקות האחרונות מחזירות הכול למקום, ומשאירות אותנו עם פריים שקשה להיפרד ממנו.',
+    ],
+  },
+  {
     slug: 'until-he-returns', section: 'reviews', kicker: 'ביקורת', minutes: 7, reviewer: 'dana-sela', rating: 4,
     still: 'until-he-returns', lines: ['״עד שיחזור״\u00A0–', 'סרט נוגע, בוגר', 'ומטלטל'],
     body: [
@@ -173,8 +182,7 @@ export const articleTitle = (a: Article) => a.lines.join(' ')
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
 /** Homepage curation. */
-export const featured = pick('until-he-returns', 'dune-part-two', 'close-to-me')
-export const latest = pick('best-israeli-films', 'haifa-what-to-see', 'how-barbie-changed-cinema', 'best-closing-scenes')
+export const featured = pick('end-of-season', 'until-he-returns', 'dune-part-two', 'close-to-me')
 
 export type TopicTone = 'cream' | 'lavender' | 'dark'
 export interface Topic {

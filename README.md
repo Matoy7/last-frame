@@ -28,7 +28,7 @@ Components never set their own sizes; they use the tokens.
 
 - **Type** is named by role: page, article, section, feature, topic, item, prose, ui, meta. Nothing is smaller than 14px, and text stops growing at 1440px.
 - **Space** is a 4px scale: 4, 8, 12, 16, 24, 32, 48, 64.
-- **Grid** is 1280px wide. The sidebar and three reviews are four equal columns; topic cards are three.
+- **Grid** is 1280px wide. The four reviews are equal columns; topic cards are three.
 - **Images**: review stills 2:3, thumbnails 4:3. Corners 16px on cards, 8px on thumbnails.
 
 ## Deployment

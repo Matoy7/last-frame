@@ -26,15 +26,3 @@
   background: var(--color-black);
   border-color: var(--color-black);
 }
-
-.button--outline {
-  border-color: var(--color-black);
-  background: none;
-  color: var(--color-black);
-}
-
-.button--outline:hover {
-  background: var(--color-orange);
-  border-color: var(--color-orange);
-  color: var(--color-white);
-}
