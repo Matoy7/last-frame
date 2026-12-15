@@ -1,4 +1,4 @@
-/* Content row: arrow, headline, 4:3 thumbnail. Same proportions in cards, listings and search. */
+/* Content row, right to left: headline, 4:3 thumbnail, arrow. Same proportions in cards, listings and search. */
 .article-row {
   display: flex;
   align-items: center;
@@ -15,7 +15,7 @@
 
 .article-row:hover .article-row__arrow {
   color: var(--color-orange);
-  transform: translateX(4px);
+  transform: translateX(-4px);
 }
 
 .article-row__text {

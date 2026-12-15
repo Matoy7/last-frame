@@ -42,18 +42,6 @@ export function Header() {
         {menuOpen ? <CloseIcon /> : <MenuIcon />}
       </button>
 
-      <button
-        type="button"
-        className="header__button header__search"
-        aria-label="חיפוש באתר"
-        aria-haspopup="dialog"
-        onClick={() => setSearchOpen(true)}
-      >
-        <SearchIcon />
-      </button>
-
-      <CameraIllustration className="header__camera" />
-
       <nav id="main-nav" className={`header__nav${menuOpen ? ' is-open' : ''}`} aria-label="ניווט ראשי">
         <ul>
           {navItems.map((item) => (
@@ -65,6 +53,18 @@ export function Header() {
           ))}
         </ul>
       </nav>
+
+      <CameraIllustration className="header__camera" />
+
+      <button
+        type="button"
+        className="header__button header__search"
+        aria-label="חיפוש באתר"
+        aria-haspopup="dialog"
+        onClick={() => setSearchOpen(true)}
+      >
+        <SearchIcon />
+      </button>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>

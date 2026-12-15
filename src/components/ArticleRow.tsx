@@ -20,13 +20,12 @@ interface Props {
   onNavigate?: () => void
 }
 
-/** Arrow, headline, thumbnail: the content item used in topic cards, listings and search. */
+/** Headline, thumbnail, arrow: the content item used in topic cards, listings and search. */
 export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
   const image = thumbUrl(article)
   const Fallback = fallbackArt[article.section]
   return (
     <Link to={articlePath(article)} className="article-row" onClick={onNavigate}>
-      <ArrowIcon className="article-row__arrow" />
       <div className="article-row__text">
         <h3>
           {article.lines.map((line) => (
@@ -47,6 +46,7 @@ export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
           <Fallback />
         </span>
       )}
+      <ArrowIcon className="article-row__arrow" />
     </Link>
   )
 }

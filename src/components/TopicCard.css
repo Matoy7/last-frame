@@ -38,7 +38,6 @@
   font-weight: var(--weight-black);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-heading);
-  text-align: end;
   transition: color 0.15s;
 }
 
@@ -113,7 +112,7 @@
   }
 
   .topic__header {
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: flex-start;
     justify-content: center;
     gap: var(--space-4);
@@ -121,10 +120,6 @@
     border-bottom: 0;
     border-inline-end: 1px solid var(--line);
     margin-block: var(--space-4);
-  }
-
-  .topic__title {
-    text-align: start;
   }
 
   .topic--dark .topic__art {

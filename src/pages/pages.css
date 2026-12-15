@@ -51,11 +51,6 @@
   gap: var(--space-5) var(--space-7);
 }
 
-.team .reviewer,
-.article__reviewer {
-  flex-direction: row-reverse;
-}
-
 .team .reviewer__text,
 .article__reviewer .reviewer__text {
   text-align: start;
@@ -120,7 +115,7 @@
 }
 
 .article__reviewer {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 @media (min-width: 640px) {

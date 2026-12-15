@@ -15,12 +15,12 @@ export function TopicCard({ topic }: { topic: Topic }) {
   return (
     <section className={`topic topic--${topic.tone}`}>
       <Link to={topic.path} className="topic__header">
-        <Illustration className="topic__art" />
         <h3 className="topic__title">
           {topic.lines.map((line) => (
             <span key={line}>{line} </span>
           ))}
         </h3>
+        <Illustration className="topic__art" />
       </Link>
       <ul>
         {topic.items.map((a) => (

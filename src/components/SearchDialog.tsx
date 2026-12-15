@@ -44,7 +44,6 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     >
       <div className="search__panel">
         <form className="search__form" role="search" onSubmit={(e) => e.preventDefault()}>
-          <SearchIcon className="search__icon" />
           <input
             type="search"
             autoFocus
@@ -53,6 +52,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             placeholder="סרט, פסטיבל, מבקר…"
             aria-label="מה לחפש?"
           />
+          <SearchIcon className="search__icon" />
           <button type="button" className="search__close" aria-label="סגירת החיפוש" onClick={onClose}>
             <CloseIcon />
           </button>
