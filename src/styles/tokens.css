@@ -25,7 +25,7 @@
   --text-page: clamp(2.5rem, 1.95rem + 2.35vw, 4rem); /* 40–64 inner page titles */
   --text-article: clamp(2rem, 1.65rem + 1.5vw, 3rem); /* 32–48 article headline */
   --text-section: clamp(1.625rem, 1.5rem + 0.56vw, 2rem); /* 26–32 section headings */
-  --text-feature: clamp(1.25rem, 9.2cqi, 1.75rem); /* 20–28 review titles, by card width */
+  --text-feature: clamp(1.25rem, 9.95cqi, 1.75rem); /* 20–28 review titles, by card width */
   --text-topic: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem); /* 24–28 topic card headings */
   --text-item: clamp(1rem, 0.95rem + 0.19vw, 1.125rem); /* 16–18 article titles, navigation */
   --text-prose: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem); /* 17–19 running text */
@@ -58,11 +58,17 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Grid: 12 columns. Review cards take 3 each, topic cards 4 each. */
-  --page-max: 1280px;
-  --gutter: var(--space-4);
+  /*
+   * Page frame. Content stops at 1184px and the margins take the rest: 128px a side at 1440.
+   * Review cards take 3 of 12 columns each, topic cards 4.
+   */
+  --page-max: 1184px;
+  --gutter: 20px;
   --grid-gap: var(--space-4);
-  --section-gap: var(--space-5);
+
+  /* Vertical rhythm: one gap between homepage sections, a larger one before the footer. */
+  --section-gap: var(--space-6);
+  --footer-gap: var(--space-7);
 
   /* Shape */
   --radius-card: 16px;
@@ -73,18 +79,22 @@
 @media (max-width: 359.98px) {
   :root {
     --text-section: 1.375rem;
+    --gutter: var(--space-4);
   }
 }
 
 @media (min-width: 640px) {
   :root {
-    --gutter: var(--space-6);
+    --gutter: 40px;
+    --section-gap: 36px;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   :root {
-    --grid-gap: var(--space-5);
-    --section-gap: var(--space-6);
+    --gutter: clamp(var(--space-7), 12vw - 72px, 96px);
+    --grid-gap: 20px;
+    --section-gap: 40px;
+    --footer-gap: var(--space-8);
   }
 }

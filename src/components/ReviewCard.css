@@ -40,16 +40,16 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    transparent 44%,
-    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 60%,
-    var(--color-card-shade) 80%
+    transparent 41%,
+    color-mix(in srgb, var(--color-card-shade) 55%, transparent) 57%,
+    var(--color-card-shade) 78%
   );
 }
 
 .review-card__content {
   position: absolute;
   z-index: 1;
-  bottom: calc(var(--tail) + var(--space-4));
+  bottom: calc(var(--tail) + var(--space-5));
   inset-inline: var(--inset);
   display: flex;
   flex-direction: column;
@@ -69,7 +69,7 @@
 }
 
 .review-card__content .stars {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .review-card__meta {
@@ -83,7 +83,7 @@
 
 /* Tucked into the space the tail leaves free. */
 .review-card__reviewer {
-  margin-top: calc(var(--space-3) - var(--tail));
+  margin-top: calc(var(--space-4) - var(--tail));
   margin-inline-end: var(--space-2);
 }
 

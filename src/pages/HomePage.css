@@ -1,5 +1,5 @@
 .home-featured {
-  margin-top: var(--space-4);
+  margin-top: var(--space-5);
   margin-bottom: var(--section-gap);
 }
 
@@ -22,7 +22,7 @@
 }
 
 .home-topics {
-  padding-block: var(--section-gap);
+  padding-block: var(--section-gap) var(--footer-gap);
 }
 
 /* Tablet: the same row, with three reviews in view and the fourth peeking in. */
@@ -35,7 +35,7 @@
 /* Desktop: four equal columns. */
 @media (min-width: 1024px) {
   .home-featured {
-    margin-top: var(--space-5);
+    margin-top: var(--space-6);
   }
 
   .home-featured ul {

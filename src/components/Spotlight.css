@@ -20,7 +20,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0 var(--space-5) var(--space-5);
+  padding: var(--space-2) var(--space-5) var(--space-6);
 }
 
 .spotlight__kicker {
@@ -31,7 +31,7 @@
 }
 
 .spotlight__title {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font-size: var(--text-article);
   font-weight: var(--weight-black);
   line-height: var(--leading-display);
@@ -41,14 +41,15 @@
 
 .spotlight__deck {
   max-width: 30em;
-  margin-top: var(--space-4);
+  text-wrap: pretty;
+  margin-top: 20px;
   font-size: var(--text-item);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .spotlight__button {
   gap: var(--space-3);
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .spotlight__button svg {
@@ -74,7 +75,7 @@
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
-    width: 55%;
+    width: 50%;
     height: 100%;
     object-fit: cover;
     object-position: 0 50%;
@@ -82,8 +83,8 @@
   }
 
   .spotlight__content {
-    padding: var(--space-6);
-    padding-inline-end: 0;
+    padding-block: var(--space-7);
+    padding-inline: 40px 0;
   }
 }
 
@@ -92,7 +93,11 @@
     min-height: 384px;
   }
 
+  .spotlight__image {
+    width: 55%;
+  }
+
   .spotlight__content {
-    padding-inline-start: var(--space-7);
+    padding-inline-start: 56px;
   }
 }

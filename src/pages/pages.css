@@ -1,5 +1,5 @@
 .inner-page {
-  padding-block: var(--space-6) var(--space-7);
+  padding-block: var(--section-gap) var(--footer-gap);
 }
 
 .page-title {
