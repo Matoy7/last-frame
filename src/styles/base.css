@@ -21,11 +21,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Reference for the cqw unit behind --u: unlike vw it excludes the scrollbar. */
-#root {
-  container-type: inline-size;
-}
-
 h1,
 h2,
 h3,
@@ -75,7 +70,7 @@ main:focus {
 }
 
 .page {
-  max-width: var(--page-max);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -94,7 +89,7 @@ main:focus {
   inset-block-start: 8px;
   inset-inline-start: 8px;
   z-index: 10;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-4);
   border-radius: 999px;
   background: var(--color-black);
   color: var(--color-white);

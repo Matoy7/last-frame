@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: calc(13 * var(--u));
+  gap: var(--space-3);
 }
 
 .reviewer__text {
@@ -10,20 +10,20 @@
 }
 
 .reviewer__name {
-  font-size: calc(17.5 * var(--u));
+  font-size: var(--text-ui);
   font-weight: var(--weight-bold);
-  line-height: calc(21 * var(--u));
+  line-height: var(--leading-item);
 }
 
 .reviewer__role {
   color: var(--color-text-secondary);
-  font-size: calc(16 * var(--u));
-  line-height: calc(21 * var(--u));
+  font-size: var(--text-meta);
+  line-height: var(--leading-item);
 }
 
 .reviewer__avatar {
-  width: calc(49 * var(--u));
-  height: calc(49 * var(--u));
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
 }

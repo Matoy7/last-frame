@@ -27,7 +27,7 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
         <img
           className="review-card__still"
           {...stillSources(article.still!)}
-          sizes="(min-width: 1640px) 404px, (min-width: 1024px) 25vw, (min-width: 640px) 32vw, 78vw"
+          sizes="(min-width: 1344px) 302px, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 76vw"
           width={1128}
           height={1728}
           alt=""

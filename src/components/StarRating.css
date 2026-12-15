@@ -1,15 +1,15 @@
 /* Filled stars start on the left, as in the design. */
 .stars {
-  --star: 16;
+  --star: 16px;
   direction: ltr;
   display: flex;
-  gap: calc(1.8 * var(--u));
+  gap: 2px;
   color: var(--color-muted);
 }
 
 .stars svg {
-  width: calc(var(--star) * var(--u));
-  height: calc(var(--star) * var(--u));
+  width: var(--star);
+  height: var(--star);
 }
 
 .stars .is-on {

@@ -1,18 +1,19 @@
 /*
- * The card is a fixed 285×495 composition. Its own --u follows --card-width,
- * so the speech-bubble tail and everything inside scale together.
+ * One rule set for every review card. The silhouette keeps its 285:479 proportion, which puts
+ * the still at 2:3, and the tail at the bottom is always --tail tall. Text is sized by role
+ * and anchored to the bottom, so a short or long title never moves the rating line.
  */
 .review-card {
-  --u: calc(var(--card-width) / 285);
-  position: relative;
-  width: var(--card-width);
-  height: calc(495 * var(--u));
+  --tail: calc(44 / 285 * 100cqi);
+  --inset: var(--space-5);
+  container-type: inline-size;
+  width: 100%;
 }
 
 .review-card__body {
   position: relative;
   display: block;
-  height: calc(479 * var(--u));
+  aspect-ratio: 285 / 479;
   background: var(--color-card-shade);
   color: var(--color-white);
   clip-path: url(#review-card-shape);
@@ -25,12 +26,12 @@
 .review-card:has(.review-card__body:focus-visible) {
   outline: 3px solid var(--color-orange);
   outline-offset: 3px;
-  border-radius: calc(16 * var(--u));
+  border-radius: var(--radius-card);
 }
 
 .review-card__still {
   width: 100%;
-  height: calc(436 * var(--u));
+  height: calc(100% - var(--tail) + 1px);
   object-fit: cover;
 }
 
@@ -39,27 +40,27 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    transparent 46%,
+    transparent 44%,
     color-mix(in srgb, var(--color-card-shade) 55%, transparent) 60%,
-    var(--color-card-shade) 78%
+    var(--color-card-shade) 80%
   );
 }
 
 .review-card__content {
   position: absolute;
   z-index: 1;
-  top: calc(264.5 * var(--u));
-  inset-inline: calc(20 * var(--u)) calc(25 * var(--u));
+  bottom: calc(var(--tail) + var(--space-5));
+  inset-inline: var(--inset);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
 
 .review-card__title {
-  font-size: calc(30.5 * var(--u));
+  font-size: var(--text-feature);
   font-weight: var(--weight-bold);
-  line-height: calc(31.3 * var(--u));
-  letter-spacing: -0.045em;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.03em;
   text-align: end;
 }
 
@@ -69,45 +70,66 @@
 }
 
 .review-card__content .stars {
-  --star: 18.5;
-  margin-top: calc(10 * var(--u));
+  margin-top: var(--space-3);
 }
 
 .review-card__meta {
   display: flex;
-  gap: calc(9 * var(--u));
-  margin-top: calc(6 * var(--u));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
   color: var(--color-muted);
-  font-size: calc(16.6 * var(--u));
-  line-height: calc(24 * var(--u));
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
 }
 
+/* Spans exactly the rating and metadata lines beside it. */
 .review-card__play {
   position: absolute;
   z-index: 1;
-  top: calc(350 * var(--u));
-  inset-inline-start: calc(17 * var(--u));
+  bottom: calc(var(--tail) + var(--space-5));
+  inset-inline-start: var(--inset);
   display: grid;
   place-items: center;
-  width: calc(46 * var(--u));
-  height: calc(46 * var(--u));
+  width: var(--control);
+  height: var(--control);
   border-radius: 50%;
   background: var(--color-orange);
   transition: transform 0.2s;
 }
 
 .review-card__play svg {
-  width: calc(17 * var(--u));
-  height: calc(17 * var(--u));
+  width: 16px;
+  height: 16px;
   transform: translateX(6%);
 }
 
 .review-card__body:hover .review-card__play {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
+/* Tucked into the space the tail leaves free. */
 .review-card__reviewer {
-  position: absolute;
-  bottom: 0;
-  inset-inline-end: calc(8 * var(--u));
+  margin-top: calc(var(--space-3) - var(--tail));
+  margin-inline-end: var(--space-2);
+}
+
+@container (max-width: 260px) {
+  .review-card__body {
+    --inset: var(--space-4);
+  }
+
+  .review-card__content,
+  .review-card__play {
+    bottom: calc(var(--tail) + var(--space-4));
+  }
+
+  .review-card__play {
+    width: 36px;
+    height: 36px;
+  }
+
+  .review-card__meta {
+    gap: 6px;
+    letter-spacing: var(--tracking-item);
+  }
 }

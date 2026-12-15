@@ -1,23 +1,18 @@
 .home-top {
   display: grid;
-  gap: 36px;
-  margin-top: 28px;
-  padding-bottom: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+  padding-bottom: var(--section-gap);
   border-bottom: 1px solid var(--color-divider);
 }
 
 /* Phones: a swipeable row that bleeds off the edge, so the next review is always visible. */
-.home-featured {
-  min-width: 0;
-}
-
 .home-featured ul {
-  --card-width: min(78cqw, 330px);
   display: flex;
-  gap: 14px;
+  gap: var(--grid-gap);
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
-  padding-block: 4px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);
@@ -26,28 +21,29 @@
 
 .home-featured li {
   flex: none;
+  width: min(76vw, 302px);
   scroll-snap-align: start;
 }
 
 .home-topics {
-  padding-block: 28px 40px;
+  padding-block: var(--section-gap) var(--space-8);
 }
 
 .home-topics__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-5);
   white-space: nowrap;
 }
 
 .home-topics__all {
   display: flex;
   align-items: center;
-  gap: calc(8 * var(--u));
-  font-size: min(calc(18 * var(--u)), 4.8cqw);
+  gap: var(--space-2);
+  font-size: var(--text-ui);
   font-weight: var(--weight-bold);
-  line-height: calc(28 * var(--u));
+  line-height: var(--leading-item);
   transition: color 0.15s;
 }
 
@@ -56,27 +52,30 @@
 }
 
 .home-topics__all svg {
-  width: calc(19 * var(--u));
-  height: calc(19 * var(--u));
+  width: 18px;
+  height: 18px;
 }
 
 @media (min-width: 640px) {
   .home-featured ul {
-    --card-width: calc((100cqw - 2 * var(--gutter) - 2 * 14px) / 3);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-inline: 0;
     padding: 0;
     overflow: visible;
   }
+
+  .home-featured li {
+    width: auto;
+  }
 }
 
 @media (min-width: 1024px) {
+  /* Four equal columns: the sidebar, then three reviews that split the rest. */
   .home-top {
-    grid-template-columns: calc(212 * var(--u)) auto;
-    justify-content: space-between;
-    gap: 0;
-    height: calc(510 * var(--u));
-    margin-top: calc(22.5 * var(--u));
-    padding: 0;
+    grid-template-columns: calc((100% - 3 * var(--grid-gap)) / 4) minmax(0, 1fr);
+    gap: var(--grid-gap);
+    margin-top: var(--space-6);
   }
 
   .home-top > .latest {
@@ -87,23 +86,8 @@
     grid-area: 1 / 2;
   }
 
-  .home-featured ul {
-    --card-width: calc(285 * var(--u));
-    gap: calc(14 * var(--u));
-  }
-
-  .home-topics {
-    padding-block: calc(33 * var(--u)) calc(18 * var(--u));
-  }
-
-  .home-topics__all {
-    gap: calc(14 * var(--u));
-  }
-
   /* The title sits on the left here, over the first topic card. */
   .home-topics__header {
     flex-direction: row-reverse;
-    margin-bottom: calc(18 * var(--u));
-    padding-inline-end: calc(4 * var(--u));
   }
 }

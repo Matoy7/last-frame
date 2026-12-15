@@ -1,17 +1,27 @@
-.latest .section-title {
-  padding-bottom: 6px;
+/* Heading, titles and metadata share one reading edge. */
+.latest {
+  display: flex;
+  flex-direction: column;
+}
+
+.latest ul {
+  margin-top: var(--space-2);
 }
 
 .latest__item {
-  display: block;
-  padding-block: calc(9 * var(--u)) calc(9 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-block: var(--space-3);
   border-bottom: 1px solid var(--color-divider);
 }
 
 .latest__item h3 {
-  font-size: calc(17.5 * var(--u));
+  font-size: var(--text-item);
   font-weight: var(--weight-bold);
-  line-height: calc(22 * var(--u));
+  line-height: var(--leading-item);
+  letter-spacing: var(--tracking-item);
   transition: color 0.15s;
 }
 
@@ -24,51 +34,39 @@
 }
 
 .latest__item p {
-  margin-top: calc(3 * var(--u));
+  margin-top: var(--space-1);
   color: var(--color-text-secondary);
-  font-size: calc(14 * var(--u));
-  line-height: calc(20 * var(--u));
-  text-align: end;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
 }
 
 .latest__all {
-  margin-top: calc(18 * var(--u));
+  margin-top: var(--space-5);
 }
 
 @media (min-width: 640px) and (max-width: 1023.98px) {
   .latest ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-  }
-
-  .latest__item {
-    height: 100%;
+    column-gap: var(--space-6);
   }
 
   .latest__all {
+    width: 100%;
     max-width: 320px;
     margin-inline: auto;
   }
 }
 
+/* Desktop: the four items share the height of the review cards beside them. */
 @media (min-width: 1024px) {
-  .latest .section-title {
-    padding-block: calc(0 * var(--u)) calc(7.5 * var(--u));
-    text-align: end;
+  .latest ul {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
   }
 
   .latest__item {
-    height: calc(85 * var(--u));
-    padding-block: calc(10.5 * var(--u)) 0;
-  }
-
-  .latest__item h3 {
-    font-size: calc(17 * var(--u));
-    letter-spacing: -0.035em;
-  }
-
-  .latest__item h3 span {
-    white-space: nowrap;
+    padding-block: var(--space-2);
   }
 }

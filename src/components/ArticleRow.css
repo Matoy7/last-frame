@@ -1,20 +1,21 @@
+/* Content row: arrow, headline, 4:3 thumbnail. Same proportions in cards, listings and search. */
 .article-row {
   display: flex;
   align-items: center;
-  gap: calc(14 * var(--u));
+  gap: var(--space-4);
   height: 100%;
 }
 
 .article-row__arrow {
   flex: none;
-  width: calc(19 * var(--u));
-  height: calc(19 * var(--u));
+  width: 18px;
+  height: 18px;
   transition: transform 0.2s, color 0.15s;
 }
 
 .article-row:hover .article-row__arrow {
   color: var(--color-orange);
-  transform: translateX(calc(4 * var(--u)));
+  transform: translateX(4px);
 }
 
 .article-row__text {
@@ -23,10 +24,10 @@
 }
 
 .article-row h3 {
-  font-size: calc(17.6 * var(--u));
+  font-size: var(--text-item);
   font-weight: var(--weight-bold);
-  line-height: calc(22.5 * var(--u));
-  letter-spacing: -0.015em;
+  line-height: var(--leading-item);
+  letter-spacing: var(--tracking-item);
 }
 
 .article-row h3 span {
@@ -35,21 +36,22 @@
 }
 
 .article-row .stars {
+  --star: 14px;
   justify-content: flex-end;
-  margin-top: calc(5 * var(--u));
+  margin-top: var(--space-1);
 }
 
 .article-row__text p {
-  margin-top: calc(4 * var(--u));
+  margin-top: var(--space-1);
   color: var(--color-text-secondary);
-  font-size: calc(14 * var(--u));
-  line-height: calc(20 * var(--u));
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
 }
 
 .article-row__thumb {
   flex: none;
-  width: calc(90 * var(--u));
-  height: calc(73 * var(--u));
+  width: 88px;
+  height: 66px;
   border-radius: var(--radius-thumb);
   object-fit: cover;
   object-position: 50% 20%;

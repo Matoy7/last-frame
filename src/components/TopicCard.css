@@ -1,7 +1,10 @@
 .topic {
-  --line: color-mix(in srgb, var(--color-black) 28%, transparent);
+  --line: color-mix(in srgb, var(--color-black) 24%, transparent);
+  --pad: var(--space-4);
   direction: rtl;
-  padding: 0 calc(20 * var(--u)) calc(6 * var(--u)) calc(19 * var(--u));
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad) var(--space-2);
   border-radius: var(--radius-card);
 }
 
@@ -15,35 +18,27 @@
 }
 
 .topic--dark {
-  --line: color-mix(in srgb, var(--color-white) 45%, transparent);
+  --line: color-mix(in srgb, var(--color-white) 35%, transparent);
   --illustration-ink: var(--color-black-soft);
   background: var(--color-black-soft);
   color: var(--color-white);
-}
-
-.topic--dark .article-row__thumb {
-  border: 1px solid var(--color-white);
 }
 
 .topic__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  overflow: hidden;
-  gap: calc(12 * var(--u));
-  height: calc(108 * var(--u));
-  padding-top: calc(7 * var(--u));
+  gap: var(--space-3);
+  height: 104px;
   border-bottom: 1px solid var(--line);
 }
 
 .topic__title {
-  font-size: min(calc(37.6 * var(--u)), 9.4cqw);
+  font-size: var(--text-topic);
   font-weight: var(--weight-black);
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-heading);
   text-align: end;
-  padding-inline-end: calc(5 * var(--u));
-  padding-bottom: calc(12 * var(--u));
   transition: color 0.15s;
 }
 
@@ -55,90 +50,90 @@
   color: var(--color-orange);
 }
 
+/* All illustrations share one optical height. */
 .topic__art {
   flex: none;
-  height: auto;
+  width: auto;
+  height: 72px;
 }
 
-.topic--cream .topic__art {
-  width: calc(65 * var(--u));
-  margin-inline-start: calc(7 * var(--u));
-}
-
-.topic--lavender .topic__art {
-  width: min(calc(112 * var(--u)), 30cqw);
-}
-
-/* The divider cuts across the chair's legs, as if it stood on it. */
+/* The chair stands on the divider. */
 .topic--dark .topic__art {
-  align-self: flex-start;
-  width: calc(83 * var(--u));
-  margin-top: calc(9 * var(--u));
-  margin-inline-start: calc(20 * var(--u));
+  align-self: flex-end;
+  height: 84px;
 }
 
 .topic ul {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(calc(98 * var(--u)), auto));
+  grid-template-rows: repeat(3, minmax(98px, 1fr));
+}
+
+.topic li {
+  padding-block: var(--space-3);
 }
 
 .topic li + li {
   border-top: 1px solid var(--line);
 }
 
-.topic li {
-  padding-block: calc(8 * var(--u));
-}
-
 /* Three-line headlines read as a lead line and a lighter deck. */
 .topic .article-row h3 span:first-child:nth-last-child(3) ~ span {
-  font-size: 0.92em;
+  font-size: 0.89em;
   font-weight: var(--weight-medium);
 }
 
-@media (max-width: 639.98px) {
+@media (max-width: 1199.98px) {
   .topic .article-row {
-    gap: 10px;
-  }
-
-  .topic .article-row h3 {
-    letter-spacing: -0.03em;
+    gap: var(--space-3);
   }
 }
 
-@media (min-width: 1024px) {
-  .topic {
-    height: calc(408 * var(--u));
-  }
-
-  .topic ul {
-    grid-template-rows: calc(104 * var(--u)) calc(93 * var(--u)) calc(94 * var(--u));
-  }
-
-  .topic li {
-    padding-block: 0;
-  }
-
-  .topic .article-row h3 span {
-    white-space: nowrap;
-  }
-
+/* Narrow columns: a smaller thumbnail, same 4:3, leaves the headline its width. */
+@media (max-width: 359.98px), (min-width: 1024px) and (max-width: 1199.98px) {
   .topic .article-row {
-    gap: calc(10 * var(--u));
+    gap: var(--space-2);
   }
 
-  .topic .article-row h3 {
-    font-size: calc(17.2 * var(--u));
-    letter-spacing: -0.036em;
+  .topic .article-row__thumb {
+    width: 72px;
+    height: 54px;
+  }
+}
+
+/* Tablet: the heading moves beside its list, so rows keep a readable width. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .topic {
+    --pad: var(--space-5);
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: var(--space-5);
+    padding-block: var(--space-2);
   }
 
-  .topic--cream .article-row__text {
-    margin-inline-start: calc(16 * var(--u));
+  .topic__header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    height: auto;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--line);
+    margin-block: var(--space-4);
   }
 
-  .topic--lavender .article-row__text,
-  .topic--dark .article-row__text {
-    margin-inline-start: calc(8 * var(--u));
+  .topic__title {
+    text-align: start;
+  }
+
+  .topic--dark .topic__art {
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .topic {
+    --pad: var(--space-5);
   }
 }

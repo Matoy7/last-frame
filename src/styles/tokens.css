@@ -1,3 +1,7 @@
+/*
+ * Last Frame design system.
+ * Components take every size from here: type by role, space from the 4px scale, one grid.
+ */
 :root {
   /* Color */
   --color-background: #fefdfb;
@@ -13,37 +17,75 @@
   /* Solid base the film stills fade into: halfway between the two brand blacks. */
   --color-card-shade: color-mix(in srgb, var(--color-black), var(--color-black-soft) 55%);
 
-  /* Type */
+  /*
+   * Type roles, largest to smallest. Ranges interpolate between a 375px and a 1440px
+   * viewport and then stop, so wide screens get more space, not bigger text.
+   */
   --font-family: 'Heebo Variable', 'Heebo', Arial, sans-serif;
+  --text-page: clamp(2.5rem, 1.95rem + 2.35vw, 4rem); /* 40–64 inner page titles */
+  --text-article: clamp(2rem, 1.65rem + 1.5vw, 3rem); /* 32–48 article headline */
+  --text-section: clamp(1.625rem, 1.5rem + 0.56vw, 2rem); /* 26–32 section headings */
+  --text-feature: clamp(1.25rem, 9.2cqi, 1.75rem); /* 20–28 review titles, by card width */
+  --text-topic: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem); /* 24–28 topic card headings */
+  --text-item: clamp(1rem, 0.95rem + 0.19vw, 1.125rem); /* 16–18 article titles, navigation */
+  --text-prose: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem); /* 17–19 running text */
+  --text-ui: 1rem; /* 16 names, buttons, links */
+  --text-meta: 0.875rem; /* 14 metadata, the smallest size in use */
+
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-bold: 700;
   --weight-extrabold: 800;
   --weight-black: 900;
 
-  /*
-   * --u is one pixel of the 1156px-wide design reference.
-   * Desktop scales it with the page, so the composition keeps its proportions at every width.
-   * Tablet and mobile fix it and re-flow the layout instead.
-   */
-  --u: 1px;
-  --page-max: 1640px;
-  --gutter: 16px;
+  --leading-display: 1.05;
+  --leading-heading: 1.15;
+  --leading-item: 1.3;
+  --leading-meta: 1.45;
+  --leading-prose: 1.7;
 
-  --radius-card: calc(16 * var(--u));
-  --radius-thumb: calc(10 * var(--u));
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-item: -0.01em;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Grid: 12 columns. Reviews and sidebar take 3 each, topic cards 4 each. */
+  --page-max: 1280px;
+  --gutter: var(--space-4);
+  --grid-gap: var(--space-4);
+  --section-gap: var(--space-6);
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-thumb: 8px;
+  --control: 44px;
+}
+
+@media (max-width: 359.98px) {
+  :root {
+    --text-section: 1.375rem;
+  }
 }
 
 @media (min-width: 640px) {
   :root {
-    --u: 1.06px;
-    --gutter: 28px;
+    --gutter: var(--space-6);
+    --section-gap: 40px;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   :root {
-    --u: calc(min(100cqw, var(--page-max)) / 1156);
-    --gutter: calc(18 * var(--u));
+    --grid-gap: var(--space-5);
+    --section-gap: var(--space-7);
   }
 }
