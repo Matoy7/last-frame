@@ -10,21 +10,21 @@
   margin-top: calc(var(--control) / -2);
   border-radius: 50%;
   background: var(--color-background);
-  color: var(--color-black);
+  color: var(--color-ink);
   transition: background-color 0.15s, color 0.15s;
 }
 
 .carousel-arrow--previous {
-  inset-inline-start: var(--arrow-x, 0px);
+  inset-inline-start: var(--arrow-x, var(--space-1));
 }
 
 .carousel-arrow--next {
-  inset-inline-end: var(--arrow-x, 0px);
+  inset-inline-end: var(--arrow-x, var(--space-1));
 }
 
 .carousel-arrow svg {
-  width: 20px;
-  height: 20px;
+  width: var(--icon);
+  height: var(--icon);
   transition: transform var(--motion-card);
 }
 

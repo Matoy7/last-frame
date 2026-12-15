@@ -17,9 +17,8 @@
 .article-page__sample {
   max-width: var(--measure-text);
   margin: var(--space-5) auto 0;
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  color: var(--color-grey);
+  font: var(--type-meta);
 }
 
 @media (min-width: 640px) {

@@ -36,8 +36,8 @@
 .featured-carousel .carousel-arrow::before {
   content: '';
   grid-area: 1 / 1;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--color-background);
 }
@@ -45,8 +45,8 @@
 .featured-carousel .carousel-arrow svg {
   position: relative;
   grid-area: 1 / 1;
-  width: 16px;
-  height: 16px;
+  width: var(--icon-small);
+  height: var(--icon-small);
 }
 
 .featured-carousel__dots {
@@ -55,7 +55,7 @@
   margin-top: var(--space-1);
 }
 
-/* 10px dots inside 32px touch targets. */
+/* 8px dots inside 32px touch targets. */
 .featured-carousel__dots button {
   display: grid;
   place-items: center;
@@ -65,10 +65,10 @@
 
 .featured-carousel__dots button::before {
   content: '';
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--color-divider);
+  background: var(--color-line);
   transition: background-color 0.3s;
 }
 

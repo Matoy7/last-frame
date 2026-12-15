@@ -4,8 +4,8 @@
   overflow: hidden;
   container-type: inline-size;
   height: 100%;
-  border-radius: var(--radius-card);
-  background: var(--color-card-shade);
+  border-radius: var(--radius-large);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -26,23 +26,17 @@
 
 .featured-review__label {
   color: var(--color-orange);
-  font-size: var(--text-item);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-item);
+  font: var(--type-label);
 }
 
 .featured-review h2 {
   margin-top: var(--space-1);
-  font-size: min(var(--text-article), 9cqi);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
+  font: var(--type-headline);
   text-wrap: balance;
 }
 
 .featured-review__subtitle {
   margin-top: var(--space-half);
-  font-size: 1.25rem;
-  line-height: var(--leading-item);
+  font: var(--type-lead);
   text-wrap: balance;
 }

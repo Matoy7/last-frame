@@ -1,4 +1,4 @@
-/* Content row, right to left: headline, 4:3 thumbnail. Same proportions in cards, listings and search. */
+/* Content row, right to left: headline, 5:4 picture. Same proportions in cards, listings and search. */
 .article-row {
   display: flex;
   align-items: center;
@@ -12,10 +12,7 @@
 }
 
 .article-row h3 {
-  font-size: var(--text-item);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-item);
-  letter-spacing: var(--tracking-item);
+  font: var(--type-title);
 }
 
 .article-row h3 span {
@@ -24,30 +21,27 @@
 }
 
 .article-row .stars {
-  --star: 14px;
   justify-content: flex-end;
   margin-top: var(--space-1);
 }
 
 .article-row__subtitle {
   margin-top: var(--space-half);
-  font-size: calc(var(--text-item) * 0.89);
-  line-height: var(--leading-item);
+  font: var(--type-text);
   text-wrap: balance;
 }
 
 .article-row__meta {
   margin-top: var(--space-1);
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  color: var(--color-grey);
+  font: var(--type-meta);
 }
 
 .article-row__thumb {
   flex: none;
-  width: 88px;
-  height: 64px;
-  border-radius: var(--radius-thumb);
+  width: 120px;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-large);
   overflow: hidden;
 }
 
@@ -69,8 +63,8 @@
 }
 
 .article-row__thumb--art.is-opinion {
-  --illustration-ink: var(--color-black-soft);
-  background: var(--color-black-soft);
+  --illustration-ink: var(--color-ink);
+  background: var(--color-ink);
 }
 
 .article-row__thumb--art svg {

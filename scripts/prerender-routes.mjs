@@ -12,9 +12,10 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 const root = site.origin + (process.env.BASE_PATH ?? '/last-frame/')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-function render({ path, title, description = site.description, type = 'website' }) {
+function render({ path, title, description = site.description, type = 'website', internal = false }) {
   const fullTitle = path === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`
   const tags = [
+    ...(internal ? [['name', 'robots', 'noindex']] : []),
     ['name', 'description', description],
     ['property', 'og:type', type],
     ['property', 'og:site_name', site.name],

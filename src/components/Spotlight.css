@@ -2,8 +2,8 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-radius: var(--radius-card);
-  background: var(--color-black-soft);
+  border-radius: var(--radius-large);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -26,26 +26,20 @@
 
 .spotlight__kicker {
   color: var(--color-orange);
-  font-size: var(--text-item);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-item);
+  font: var(--type-label);
 }
 
 .spotlight__title {
-  margin-top: var(--space-2);
-  font-size: var(--text-article);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
+  margin-top: var(--space-1);
+  font: var(--type-headline);
   text-wrap: balance;
 }
 
 .spotlight__deck {
-  max-width: 30em;
+  max-width: 560px;
   text-wrap: pretty;
-  margin-top: var(--space-3);
-  font-size: var(--text-item);
-  line-height: 1.6;
+  margin-top: var(--space-2);
+  font: var(--type-prose);
 }
 
 .spotlight__button {
@@ -55,7 +49,7 @@
 .spotlight__button:hover {
   background: var(--color-white);
   border-color: var(--color-white);
-  color: var(--color-black);
+  color: var(--color-ink);
 }
 
 @media (min-width: 640px) {

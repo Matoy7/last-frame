@@ -1,11 +1,11 @@
 .topic {
-  --line: color-mix(in srgb, var(--color-black) 24%, transparent);
+  --line: color-mix(in srgb, var(--color-ink) 24%, transparent);
   --pad: var(--space-2);
   direction: rtl;
   display: flex;
   flex-direction: column;
   padding: var(--space-1) var(--pad);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-large);
 }
 
 .topic--cream {
@@ -19,8 +19,8 @@
 
 .topic--dark {
   --line: color-mix(in srgb, var(--color-white) 35%, transparent);
-  --illustration-ink: var(--color-black-soft);
-  background: var(--color-black-soft);
+  --illustration-ink: var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -30,14 +30,11 @@
   justify-content: space-between;
   gap: var(--space-2);
   height: 112px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--border) solid var(--line);
 }
 
 .topic__title {
-  font-size: var(--text-topic);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-heading);
+  font: var(--type-heading);
   transition: color 0.15s;
 }
 
@@ -70,7 +67,7 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(120px, 1fr));
+  grid-template-rows: repeat(3, minmax(128px, 1fr));
 }
 
 .topic li {
@@ -78,7 +75,7 @@
 }
 
 .topic li + li {
-  border-top: 1px solid var(--line);
+  border-top: var(--border) solid var(--line);
 }
 
 /* Tablet: the heading moves beside its list, so rows keep a readable width. */
@@ -98,7 +95,7 @@
     gap: var(--space-2);
     height: auto;
     border-bottom: 0;
-    border-inline-end: 1px solid var(--line);
+    border-inline-end: var(--border) solid var(--line);
     margin-block: var(--space-2);
   }
 
@@ -113,62 +110,12 @@
   }
 }
 
-/*
- * Rows are picture-led: landscape stills on the left, text centered beside them.
- * At 128x88 with 16px above and below, a still fills a 120px row exactly; longer headlines make the whole set taller together.
- */
-.topic {
-  --still-width: 120px;
-}
-
-.topic .article-row {
-  gap: var(--space-2);
-}
-
-.topic .article-row .article-row__thumb {
-  width: var(--still-width);
-  height: auto;
-  aspect-ratio: 16 / 11;
-  border-radius: 12px;
-}
-
-/* The divider counts as part of the 16px above the still. */
-.topic li + li {
-  padding-top: calc(var(--space-2) - 1px);
-}
-
 .topic .article-row h3 {
   transition: color 0.15s;
 }
 
 .topic .article-row:hover h3 {
   color: var(--color-orange);
-}
-
-@media (min-width: 640px) {
-  .topic {
-    --still-width: 144px;
-  }
-
-  .topic .article-row {
-    gap: var(--space-3);
-  }
-}
-
-@media (min-width: 1024px) {
-  .topic {
-    --still-width: 112px;
-  }
-
-  .topic .article-row {
-    gap: var(--space-2);
-  }
-}
-
-@media (min-width: 1200px) {
-  .topic {
-    --still-width: 128px;
-  }
 }
 
 /* Hover answers only where the pointer is: one row, or the heading. The card itself stays still. */

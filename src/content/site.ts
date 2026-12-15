@@ -13,6 +13,8 @@ export interface PageMeta {
   /** Label in the main navigation; pages without one are reachable from links only. */
   nav?: string
   title: string
+  /** Working page: not linked from the site and kept out of search engines. */
+  internal?: boolean
 }
 
 export const pages: PageMeta[] = [
@@ -25,6 +27,7 @@ export const pages: PageMeta[] = [
   { path: '/israeli', title: 'קולנוע ישראלי' },
   { path: '/world', title: 'קולנוע עולמי' },
   { path: '/documentary', title: 'דוקומנטרי' },
+  { path: '/design-system', title: 'מערכת העיצוב', internal: true },
 ]
 
 /** Former addresses, kept so links shared before the sections were renamed still work. */

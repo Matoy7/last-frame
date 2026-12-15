@@ -4,10 +4,7 @@
 
 .page-title {
   margin-bottom: var(--space-3);
-  font-size: var(--text-page);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-display);
+  font: var(--type-display);
 }
 
 .inner-page__subtitle {
@@ -20,29 +17,26 @@
 }
 
 .listing {
-  border-top: 1.5px solid var(--color-black);
+  border-top: var(--border-strong) solid var(--color-ink);
 }
 
 .listing li,
 .search__results li {
   padding-block: var(--space-3);
-  border-bottom: 1px solid var(--color-divider);
+  border-bottom: var(--border) solid var(--color-line);
 }
 
 .prose {
-  max-width: 34em;
-  font-size: var(--text-prose);
-  line-height: var(--leading-prose);
+  max-width: 688px;
+  font: var(--type-prose);
 }
 
 .prose p + p {
-  margin-top: 1em;
+  margin-top: var(--space-3);
 }
 
 .prose .prose__lead {
-  font-size: var(--text-topic);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-item);
+  font: var(--type-heading);
 }
 
 .team {

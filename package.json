@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node scripts/prerender-routes.mjs",
+    "check:design": "node scripts/check-design.mjs",
+    "build": "npm run check:design && tsc --noEmit && vite build && node scripts/prerender-routes.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

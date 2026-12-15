@@ -1,0 +1,164 @@
+.ds__intro {
+  max-width: 688px;
+  font: var(--type-lead);
+}
+
+.ds > section {
+  margin-top: var(--section-gap);
+}
+
+.ds > section > h2 {
+  margin-bottom: var(--space-3);
+  font: var(--type-heading);
+}
+
+.ds > section > h3 {
+  margin-block: var(--space-5) var(--space-2);
+  font: var(--type-title);
+}
+
+.ds__note {
+  max-width: 688px;
+  margin-bottom: var(--space-3);
+}
+
+.ds__value {
+  color: var(--color-grey);
+  font: var(--type-meta);
+}
+
+.ds__colors,
+.ds__shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: var(--space-3);
+}
+
+.ds__colors h3,
+.ds__shapes h3 {
+  margin-top: var(--space-1);
+  font: var(--type-label);
+}
+
+.ds__swatch {
+  display: block;
+  height: 96px;
+  border: var(--border) solid var(--color-line);
+  border-radius: var(--radius-large);
+}
+
+.ds__type {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ds__type li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ds__spaces {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ds__spaces li {
+  display: grid;
+  grid-template-columns: 96px 32px 1fr;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds__spaces span {
+  height: var(--space-3);
+  background: var(--color-orange);
+}
+
+.ds__shapes span {
+  display: block;
+  height: 96px;
+  background: var(--color-lavender);
+}
+
+.ds__logo,
+.ds__art,
+.ds__icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds__logo {
+  --illustration-fill: var(--color-silver);
+  gap: var(--space-1);
+}
+
+.ds__logo svg {
+  width: 200px;
+  height: auto;
+}
+
+.ds__logo svg:first-child {
+  width: 40px;
+}
+
+.ds__art {
+  margin-top: var(--space-4);
+}
+
+.ds__art svg {
+  width: auto;
+  height: 72px;
+}
+
+.ds__icons {
+  margin-top: var(--space-4);
+}
+
+.ds__icons svg {
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.ds__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: var(--space-4);
+}
+
+.ds__parts h3 {
+  margin-bottom: var(--space-2);
+  font: var(--type-label);
+}
+
+.ds__parts .reviewer,
+.ds__parts .stars {
+  justify-content: flex-end;
+}
+
+.ds__arrows {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 96px;
+  border-radius: var(--radius-large);
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.ds__card {
+  max-width: 272px;
+}
+
+.ds__row {
+  max-width: 560px;
+}
+
+@media (min-width: 1024px) {
+  .ds__type li {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

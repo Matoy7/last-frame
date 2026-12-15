@@ -1,60 +1,44 @@
 /*
- * Last Frame design system.
- * Components take every size from here: type by role, space from the 4px scale, one grid.
+ * Last Frame design system. The whole site is built from the values in this file, on phones and
+ * on desktop alike. `npm run check:design` (part of the build) rejects anything else.
+ * Live catalogue: /design-system
  */
 :root {
-  /* Color */
-  --color-background: #fefdfb;
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-black-soft: #1d1e1d;
-  --color-orange: #ee4c1b;
-  --color-text-secondary: #858585;
-  --color-muted: #a7a7a7;
-  --color-divider: #d9d9d9;
-  --color-cream: #f9ebcd;
-  --color-lavender: #ebdef3;
-  /* Solid base the film stills fade into: halfway between the two brand blacks. */
-  --color-card-shade: color-mix(in srgb, var(--color-black), var(--color-black-soft) 55%);
+  /* Color: nine, each with one job. */
+  --color-background: #fefdfb; /* Page */
+  --color-white: #ffffff; /* Fields, comments, text on dark */
+  --color-ink: #1d1e1d; /* All text, dark surfaces */
+  --color-orange: #ee4c1b; /* Accent: links, buttons, labels, stars */
+  --color-cream: #f9ebcd; /* Reviews */
+  --color-lavender: #ebdef3; /* Events */
+  --color-grey: #737373; /* Secondary text */
+  --color-silver: #a7a7a7; /* Empty stars, camera body, field borders */
+  --color-line: #d9d9d9; /* Dividers */
 
   /*
-   * Type roles, largest to smallest. Ranges interpolate between a 375px and a 1440px
-   * viewport and then stop, so wide screens get more space, not bigger text.
+   * Type: one font, three weights, ten styles. Line heights are multiples of 8.
+   * Only the two largest styles change size, from phones and tablets to desktop.
    */
   --font-family: 'Heebo Variable', 'Heebo', Arial, sans-serif;
-  --text-page: clamp(2.5rem, 1.95rem + 2.35vw, 4rem); /* 40–64 inner page titles */
-  --text-headline: clamp(2.25rem, 1.81rem + 1.88vw, 3.5rem); /* 36–56 headline of an article page */
-  --text-article: clamp(2rem, 1.65rem + 1.5vw, 3rem); /* 32–48 homepage feature */
-  --text-section: clamp(1.625rem, 1.5rem + 0.56vw, 2rem); /* 26–32 section headings */
-  --text-feature: clamp(1.25rem, 10.3cqi, 1.75rem); /* 20–28 review titles, by card width */
-  --text-topic: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem); /* 24–28 topic card headings */
-  --text-item: clamp(1rem, 0.95rem + 0.19vw, 1.125rem); /* 16–18 article titles, navigation */
-  --text-prose: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem); /* 17–19 running text */
-  --text-ui: 1rem; /* 16 names, buttons, links */
-  --text-meta: 0.875rem; /* 14 metadata, the smallest size in use */
-
   --weight-regular: 400;
-  --weight-medium: 500;
   --weight-bold: 700;
-  --weight-extrabold: 800;
   --weight-black: 900;
+  --tracking-title: -0.02em; /* h1 to h3 */
 
-  --leading-display: 1.05;
-  --leading-heading: 1.2;
-  --leading-item: 1.35;
-  --leading-meta: 1.45;
-  --leading-prose: 1.7;
-
-  --tracking-display: -0.035em;
-  --tracking-heading: -0.02em;
-  --tracking-item: -0.01em;
+  --type-display: 900 2.5rem/3rem var(--font-family); /* 40/48: page and article titles */
+  --type-headline: 900 2rem/2.5rem var(--font-family); /* 32/40: lead cards */
+  --type-heading: 900 1.5rem/2rem var(--font-family); /* 24/32: section and review card titles */
+  --type-subheading: 400 1.5rem/2rem var(--font-family); /* 24/32: line under a page or article title */
+  --type-title: 700 1.25rem/1.5rem var(--font-family); /* 20/24: titles in rows */
+  --type-lead: 400 1.25rem/2rem var(--font-family); /* 20/32: introductions */
+  --type-prose: 400 1.125rem/2rem var(--font-family); /* 18/32: running text */
+  --type-text: 400 1rem/1.5rem var(--font-family); /* 16/24: subtitles in cards and rows, navigation */
+  --type-label: 700 1rem/1.5rem var(--font-family); /* 16/24: buttons, names, kickers */
+  --type-meta: 400 0.875rem/1.5rem var(--font-family); /* 14/24: roles, dates, captions */
 
   /*
-   * Space: an 8-point grid. --space-N is N x 8px; the 4px half step is only for text that
-   * belongs together, such as a name and its role.
-   *
-   * Space grows outwards: lines in a group 8, groups in a card 16-24, card padding 24,
-   * between cards 32, between sections 64. Outer space is never smaller than inner space.
+   * Space: the rule of 8. --space-N is N x 8px; the 4px half step is only for lines that belong
+   * together, such as a title and its subtitle.
    */
   --space-half: 4px;
   --space-1: 8px;
@@ -67,34 +51,37 @@
   --space-8: 64px;
   --space-12: 96px;
 
-  /*
-   * Page frame. Content stops at 1184px and the margins take the rest: 128px a side at 1440.
-   * Review cards take 3 of 12 columns each, topic cards 4.
-   */
+  /* Page: frame, margins, and the gaps between cards, between sections and before the footer. */
   --page-max: 1184px;
   --gutter: var(--space-3);
   --card-gap: var(--space-3);
-
-  /* Vertical rhythm: one gap between homepage sections, a larger one before the footer. */
-  --hero-gap: var(--space-3);
-  --section-gap: var(--space-5);
+  --hero-gap: var(--space-4);
+  --section-gap: var(--space-6);
   --footer-gap: var(--space-8);
 
-  /* Shape */
-  --radius-card: 16px;
-  --radius-thumb: 8px;
-  --control: 48px;
+  /* Shape and size */
+  --radius-large: 16px; /* Cards and pictures */
+  --radius-small: 8px; /* Fields */
+  --radius-round: 999px; /* Buttons, avatars, dots */
+  --border: 1px;
+  --border-strong: 2px;
+  --control: 48px; /* Buttons and touch targets */
+  --avatar: 48px;
+  --icon-small: 16px;
+  --icon: 24px;
+  --icon-large: 32px;
 
   /* Motion: pictures push in slowly, like a camera move; cards settle quickly. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-card: 0.5s var(--ease-out);
   --motion-picture: 1.2s var(--ease-out);
   --lift: -8px;
+
+  --illustration-ink: var(--color-ink);
 }
 
 @media (max-width: 359.98px) {
   :root {
-    --text-section: 1.375rem;
     --gutter: var(--space-2);
     --card-gap: var(--space-2);
   }
@@ -103,14 +90,14 @@
 @media (min-width: 640px) {
   :root {
     --gutter: var(--space-5);
-    --hero-gap: var(--space-4);
-    --section-gap: var(--space-6);
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: clamp(var(--space-6), 12vw - 72px, var(--space-12));
+    --type-display: 900 3.5rem/4rem var(--font-family); /* 56/64 */
+    --type-headline: 900 3rem/3.5rem var(--font-family); /* 48/56 */
+    --gutter: var(--space-6);
     --hero-gap: var(--space-5);
     --section-gap: var(--space-8);
     --footer-gap: var(--space-12);
@@ -119,6 +106,7 @@
 
 @media (min-width: 1200px) {
   :root {
+    --gutter: var(--space-8);
     --card-gap: var(--space-4);
   }
 }

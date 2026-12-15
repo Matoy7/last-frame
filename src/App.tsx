@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
@@ -11,6 +11,8 @@ import { HomePage } from './pages/HomePage.tsx'
 import { ListingPage } from './pages/ListingPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { TopicsPage } from './pages/TopicsPage.tsx'
+
+const DesignSystemPage = lazy(() => import('./pages/DesignSystemPage.tsx'))
 
 function documentTitle(pathname: string) {
   const path = pathname.replace(/(.)\/$/, '$1')
@@ -55,6 +57,14 @@ export function App() {
             <Route path="/documentary" element={<ListingPage title="דוקומנטרי" category="documentary" />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/article/:slug" element={<ArticlePage />} />
+            <Route
+              path="/design-system"
+              element={
+                <Suspense>
+                  <DesignSystemPage />
+                </Suspense>
+              }
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

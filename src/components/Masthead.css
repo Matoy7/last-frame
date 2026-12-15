@@ -17,14 +17,14 @@
   }
 
   .masthead__camera {
-    --illustration-fill: var(--color-muted);
+    --illustration-fill: var(--color-silver);
     flex: none;
     width: 56px;
     height: auto;
   }
 
   .masthead__wordmark {
-    width: max(36.4%, 280px);
+    width: 280px;
     height: auto;
     overflow: hidden;
   }
@@ -32,9 +32,8 @@
   .masthead p {
     display: block;
     margin-top: var(--space-1);
-    color: var(--color-black-soft);
-    font-size: 1.25rem;
-    line-height: var(--leading-meta);
+    color: var(--color-ink);
+    font: var(--type-subheading);
   }
 }
 
@@ -47,7 +46,7 @@
     width: 72px;
   }
 
-  .masthead p {
-    font-size: 1.5rem;
+  .masthead__wordmark {
+    width: 432px;
   }
 }

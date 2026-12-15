@@ -1,13 +1,13 @@
 /* Phones only. New reviews sit straight on the page; the other topics keep the color of their card. */
 .rows--cream {
   --illustration-fill: transparent;
-  margin-block: var(--space-6) var(--space-7);
+  margin-block: var(--section-gap);
 }
 
 .rows--lavender,
 .rows--dark {
   padding: var(--space-2) var(--space-2) var(--space-3);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-large);
 }
 
 .rows--lavender {
@@ -15,8 +15,8 @@
 }
 
 .rows--dark {
-  --illustration-ink: var(--color-black-soft);
-  background: var(--color-black-soft);
+  --illustration-ink: var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -37,10 +37,7 @@
 }
 
 .rows h2 {
-  font-size: min(var(--text-topic), 6.4vw);
-  font-weight: var(--weight-black);
-  line-height: var(--leading-display);
-  letter-spacing: var(--tracking-heading);
+  font: var(--type-heading);
   white-space: nowrap;
 }
 
@@ -51,7 +48,7 @@
   min-height: var(--control);
   margin-inline-start: auto;
   color: var(--color-orange);
-  font-size: var(--text-meta);
+  font: var(--type-meta);
   font-weight: var(--weight-bold);
   white-space: nowrap;
 }
@@ -74,17 +71,13 @@
 }
 
 .rows h3 {
-  font-size: 1.25rem;
-  font-weight: var(--weight-extrabold);
-  line-height: var(--leading-heading);
-  letter-spacing: var(--tracking-heading);
+  font: var(--type-title);
   text-wrap: balance;
 }
 
 .rows__row p {
-  margin-top: var(--space-1);
-  font-size: var(--text-ui);
-  line-height: var(--leading-meta);
+  margin-top: var(--space-half);
+  font: var(--type-text);
   text-wrap: balance;
 }
 
@@ -93,7 +86,7 @@
   width: min(48%, 216px);
   height: auto;
   aspect-ratio: 5 / 4;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-large);
   object-fit: cover;
   object-position: 50% 20%;
 }

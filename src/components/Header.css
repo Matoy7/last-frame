@@ -1,5 +1,8 @@
 .header {
   --header-height: 64px;
+  --header-icon: var(--icon);
+  /* Optical alignment: the icon, not its touch target, sits on the page edge. */
+  --header-inset: calc((var(--header-icon) - var(--control)) / 2);
   position: relative;
   display: flex;
   align-items: center;
@@ -19,25 +22,20 @@
 }
 
 .header__button svg {
-  width: 24px;
-  height: 24px;
+  width: var(--header-icon);
+  height: var(--header-icon);
 }
 
-/* Optical alignment: the icon, not its touch target, sits on the page edge. */
 .header__menu {
-  margin-inline-start: -12px;
+  margin-inline-start: var(--header-inset);
 }
 
-/* On the left edge, larger than the other controls. */
+/* On the left edge. */
 .header__search {
-  width: 56px;
-  height: 56px;
-  margin-inline: auto -12px;
+  margin-inline: auto var(--header-inset);
 }
 
 .header__search svg {
-  width: 32px;
-  height: 32px;
   transition: transform var(--motion-card);
 }
 
@@ -54,13 +52,13 @@
 }
 
 .header__camera {
-  --illustration-fill: var(--color-muted);
+  --illustration-fill: var(--color-silver);
   width: 32px;
   height: auto;
 }
 
 .header__wordmark {
-  width: 144px;
+  width: 152px;
   height: auto;
 }
 
@@ -73,19 +71,9 @@
 
   .header__search {
     justify-self: end;
-    width: var(--control);
-    height: var(--control);
     margin-inline-start: 0;
   }
 
-  .header__search svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .header__wordmark {
-    width: clamp(128px, 41vw, 176px);
-  }
 }
 
 /* Desktop only. */
@@ -101,7 +89,7 @@
   display: none;
   padding: 0 var(--gutter) var(--space-3);
   background: var(--color-background);
-  border-bottom: 1.5px solid var(--color-black);
+  border-bottom: var(--border-strong) solid var(--color-ink);
 }
 
 .header__nav.is-open {
@@ -111,10 +99,8 @@
 .header__nav a {
   display: block;
   padding-block: var(--space-2);
-  border-bottom: 1px solid var(--color-divider);
-  font-size: 1.25rem;
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-item);
+  border-bottom: var(--border) solid var(--color-line);
+  font: var(--type-title);
 }
 
 .header__nav a:hover,
@@ -145,7 +131,7 @@
   }
 
   .header--inner {
-    border-bottom: 1px solid var(--color-divider);
+    border-bottom: var(--border) solid var(--color-line);
   }
 
   /* The homepage carries the name in its masthead. */
@@ -178,17 +164,13 @@
 @media (min-width: 1024px) {
   .header {
     --header-height: 96px;
+    --header-icon: var(--icon-large);
     --camera-width: 64px;
   }
 
   .header__menu {
     position: relative;
     z-index: 1;
-  }
-
-  .header__menu svg {
-    width: 28px;
-    height: 28px;
   }
 
   .header__sections.is-open {
@@ -199,16 +181,14 @@
     display: flex;
     gap: var(--space-7);
     padding: var(--space-4);
-    border-radius: var(--radius-card);
-    background: var(--color-black-soft);
+    border-radius: var(--radius-large);
+    background: var(--color-ink);
     color: var(--color-white);
   }
 
   .header__sections h2 {
     color: var(--color-orange);
-    font-size: var(--text-ui);
-    font-weight: var(--weight-bold);
-    line-height: var(--leading-item);
+    font: var(--type-label);
   }
 
   .header__sections ul {
@@ -218,9 +198,7 @@
   .header__sections a {
     display: block;
     padding-block: var(--space-1);
-    font-size: var(--text-item);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-item);
+    font: var(--type-text);
     white-space: nowrap;
     transition: color 0.15s;
   }
@@ -245,16 +223,14 @@
 
   .header__nav ul {
     display: flex;
-    gap: clamp(var(--space-3), 3.2vw, var(--space-6));
+    gap: var(--space-5);
   }
 
   .header__nav a {
     position: relative;
     padding: 0;
     border: 0;
-    font-size: var(--text-item);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-item);
+    font: var(--type-text);
     white-space: nowrap;
     transition: color 0.15s;
   }
@@ -268,7 +244,7 @@
     position: absolute;
     inset-inline: 0;
     bottom: calc(-1 * var(--space-1));
-    height: 2px;
+    height: var(--border-strong);
     background: var(--color-orange);
   }
 }
@@ -288,10 +264,6 @@
     margin-inline: auto;
   }
 
-  .header--article .header__nav ul {
-    gap: clamp(var(--space-3), 2.6vw, var(--space-5));
-  }
-
   .header--article .header__search {
     margin-inline-start: 0;
   }
@@ -301,6 +273,6 @@
   }
 
   .header--article .header__wordmark {
-    width: clamp(144px, 15vw, 208px);
+    width: 200px;
   }
 }
