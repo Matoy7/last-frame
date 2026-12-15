@@ -33,9 +33,10 @@ export function ArticleRow({ article, showMeta = true, showArrow = true, onNavig
             <span key={line}>{line} </span>
           ))}
         </h3>
+        {article.subtitle && <p className="article-row__subtitle">{article.subtitle}</p>}
         {article.rating && <StarRating value={article.rating} />}
         {showMeta && (
-          <p>
+          <p className="article-row__meta">
             {article.kicker} • {article.minutes} דק׳ קריאה
           </p>
         )}

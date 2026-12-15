@@ -38,6 +38,7 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
               <span key={line}>{line} </span>
             ))}
           </h2>
+          {article.subtitle && <p className="review-card__subtitle">{article.subtitle}</p>}
           {article.rating && <StarRating value={article.rating} />}
           <p className="review-card__meta">
             <span>{article.kicker}</span>

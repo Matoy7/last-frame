@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <Link to="/" className="footer__brand" aria-label={`${site.name} – ${site.tagline}, לדף הבית`}>
+        <Link to="/" className="footer__brand" aria-label={`${site.name}, ${site.tagline}, לדף הבית`}>
           <CameraIllustration className="footer__camera" />
           <Wordmark className="footer__wordmark" />
           <span className="footer__tagline" aria-hidden="true">

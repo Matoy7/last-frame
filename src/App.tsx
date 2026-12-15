@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
 import { ReviewCardShape } from './components/ReviewCard.tsx'
-import { articleTitle, findArticle } from './content/articles.ts'
+import { articleFullTitle, findArticle } from './content/articles.ts'
 import { pages, redirects, site } from './content/site.ts'
 import { AboutPage } from './pages/AboutPage.tsx'
 import { ArticlePage } from './pages/ArticlePage.tsx'
@@ -14,9 +14,9 @@ import { TopicsPage } from './pages/TopicsPage.tsx'
 
 function documentTitle(pathname: string) {
   const path = pathname.replace(/(.)\/$/, '$1')
-  if (path === '/') return `${site.name} – ${site.tagline}`
+  if (path === '/') return `${site.name} | ${site.tagline}`
   const article = path.startsWith('/article/') ? findArticle(path.slice('/article/'.length)) : undefined
-  const title = article ? articleTitle(article) : pages.find((p) => p.path === path)?.title
+  const title = article ? articleFullTitle(article) : pages.find((p) => p.path === path)?.title
   return `${title ?? 'הדף לא נמצא'} | ${site.name}`
 }
 

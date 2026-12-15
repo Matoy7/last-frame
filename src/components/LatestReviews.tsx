@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { articlePath, type Article } from '../content/articles.ts'
+import { articlePath, articleTitle, type Article } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
 import { ArrowIcon } from './Icons.tsx'
 import { PopcornIllustration } from './Illustrations.tsx'
@@ -18,21 +18,17 @@ export function LatestReviews({ articles, path }: { articles: Article[]; path: s
         </Link>
       </div>
       <ul>
-        {articles.map((a) => {
-          // The first line names the film and ends with a dash; the rest is the verdict.
-          const [film, ...verdict] = a.lines
-          return (
-            <li key={a.slug}>
-              <Link to={articlePath(a)} className="latest__row">
-                <div className="latest__text">
-                  <h3>{film.replace(/\s*–$/, '')}</h3>
-                  <p>{verdict.join(' ')}</p>
-                </div>
-                <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
-              </Link>
-            </li>
-          )
-        })}
+        {articles.map((a) => (
+          <li key={a.slug}>
+            <Link to={articlePath(a)} className="latest__row">
+              <div className="latest__text">
+                <h3>{articleTitle(a)}</h3>
+                <p>{a.teaser ?? a.subtitle}</p>
+              </div>
+              <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   )

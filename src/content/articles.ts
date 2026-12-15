@@ -28,6 +28,10 @@ export interface Article {
   kicker: string
   /** Title broken into the lines used by the cards. */
   lines: string[]
+  /** Set in text type under the title, never joined to it with a dash. */
+  subtitle?: string
+  /** Two-line version of the subtitle, for the new reviews on phones. */
+  teaser?: string
   /** Publication day, YYYY-MM-DD. */
   date: string
   minutes: number
@@ -51,7 +55,7 @@ export const articles: Article[] = [
   {
     slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'דעה', minutes: 8, reviewer: 'uri-gal',
     wide: 'projector', lines: ['למה אנחנו עדיין הולכים', 'לקולנוע?'],
-    deck: 'בעידן של סטרימינג אינסופי, מסכים בכל מקום ותוכן זמין בלחיצת כפתור – הקולנוע עדיין מצליח לרגש, לאחד וליצור חוויה שאין לה תחליף.',
+    deck: 'בעידן של סטרימינג אינסופי, מסכים בכל מקום ותוכן זמין בלחיצת כפתור, הקולנוע עדיין מצליח לרגש, לאחד וליצור חוויה שאין לה תחליף.',
     body: [
       'על הנייר, ההחלטה לצאת מהבית, לקנות כרטיס ולשבת בחושך עם זרים נראית כמעט לא הגיונית. כל סרט כמעט יגיע אלינו הביתה ממילא, למסך גדול מספיק ולספה נוחה יותר. ובכל זאת, אנחנו ממשיכים לעשות את זה.',
       { type: 'heading', text: 'להישאר במקום' },
@@ -66,7 +70,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'end-of-season', date: '2026-12-10', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 6, reviewer: 'yael-bar-on', rating: 4,
-    focus: '50% 12%', still: 'end-of-season', lines: ['״סוף העונה״\u00A0–', 'פרידה שקטה', 'מול הים'],
+    focus: '50% 12%', still: 'end-of-season', lines: ['״סוף העונה״'], subtitle: 'פרידה שקטה מול הים',
     deck: 'עיירת חוף מתרוקנת לקראת החורף, וסרט אחד בוחר להישאר. דרמה שקטה על המתנה, ויתור והקלה.',
     body: [
       'כיסא אחד נשאר על המזח אחרי שכולם הלכו. ״סוף העונה״ פותח בתמונה הזו וחוזר אליה שוב ושוב, ובכל פעם היא אומרת משהו אחר: המתנה, ויתור, ולפעמים גם הקלה.',
@@ -78,7 +82,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'until-he-returns', date: '2026-12-06', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 7, reviewer: 'dana-sela', rating: 4,
-    focus: '50% 12%', still: 'until-he-returns', lines: ['״עד שיחזור״\u00A0–', 'סרט נוגע, בוגר', 'ומטלטל'],
+    focus: '50% 12%', still: 'until-he-returns', lines: ['״עד שיחזור״'], subtitle: 'סרט נוגע, בוגר ומטלטל',
     deck: 'דרמה ישראלית מאופקת שבוטחת בקהל שלה, ונותנת לשתיקות לעשות את העבודה.',
     body: [
       'אישה עומדת ליד חלון ומחכה. זה כמעט כל מה שקורה בדקות הראשונות של ״עד שיחזור״, וזה מספיק. המצלמה לא ממהרת להסביר למי היא מחכה או כמה זמן עבר, והשתיקה הזו הופכת מהר מאוד לדמות נוספת בבית.',
@@ -90,7 +94,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'dune-part-two', date: '2026-11-29', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 10, reviewer: 'uri-gal', rating: 5,
-    focus: '50% 12%', still: 'dune', lines: ['חולית: חלק שני\u00A0–', 'גדול, מרשים,', 'ובעיקר קולנוע'],
+    focus: '50% 12%', still: 'dune', lines: ['חולית: חלק שני'], subtitle: 'גדול, מרשים, ובעיקר קולנוע',
     deck: 'מתחת לקנה המידה העצום מסתתר סיפור אינטימי על אמונה, ועל המחיר שלה.',
     body: [
       'יש סרטים שרואים, ויש סרטים שנכנסים אליהם. החלק השני של ״חולית״ שייך לסוג השני. החול, הרוח והרעש העמוק שעולה מהאדמה הם לא תפאורה, אלא הדרך שבה הסרט מספר את הסיפור.',
@@ -103,7 +107,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'close-to-me', date: '2026-11-22', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 8, reviewer: 'yael-bar-on', rating: 4,
-    focus: '50% 12%', still: 'close-to-me', lines: ['״קרוב אליי״ – דרמה', 'ישראלית קטנה עם', 'לב גדול'],
+    focus: '50% 12%', still: 'close-to-me', lines: ['״קרוב אליי״'], subtitle: 'דרמה ישראלית קטנה עם לב גדול',
     deck: 'מעט דמויות, מעט לוקיישנים והרבה תשומת לב. סרט שמתבונן בגיבורה שלו בלי למהר ובלי לשפוט.',
     body: [
       '״קרוב אליי״ הוא סרט קטן במובן הטוב של המילה. מעט דמויות, מעט לוקיישנים, והרבה תשומת לב. הוא מתבונן בגיבורה שלו כמו שמתבוננים במישהו קרוב: בלי למהר ובלי לשפוט.',
@@ -126,7 +130,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'haifa-what-to-see', date: '2026-09-20', section: 'events', kicker: 'סקירה', minutes: 6, reviewer: 'dana-sela',
-    lines: ['פסטיבל חיפה 2026:', 'כל מה שכדאי לראות'],
+    lines: ['פסטיבל חיפה 2026'], subtitle: 'כל מה שכדאי לראות',
     deck: 'עשרות סרטים, מעט ימים. איך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
     body: [
       'תוכנייה של פסטיבל יכולה לשתק. עשרות סרטים, מעט ימים, ותמיד החשש שפספסתם את הסרט שכולם ידברו עליו. הסקירה הזו נועדה לעזור לכם לבחור בלי להילחץ.',
@@ -161,7 +165,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'small-things-like-these', date: '2026-11-18', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'dana-sela', rating: 4,
-    thumb: 'small-things', lines: ['״עניינים קטנים כאלה״\u00A0–', 'סרט צנוע ומדויק'],
+    thumb: 'small-things', lines: ['״עניינים קטנים כאלה״'], subtitle: 'סרט צנוע ומדויק', teaser: 'סרט צנוע ומדויק שמדבר בלחש',
     deck: 'אדם שקט רואה משהו שאסור היה לו לראות. סרט שמדבר בלחש על דברים שצריך לצעוק.',
     body: [
       'זה סרט שמדבר בלחש על דברים שצריך לצעוק. במרכזו אדם שקט שרואה משהו שאסור היה לו לראות, והשאלה מה עושים עם מה שיודעים.',
@@ -171,7 +175,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'black-notebooks', date: '2026-11-08', section: 'reviews', categories: ['israeli', 'documentary'], kicker: 'ביקורת', minutes: 9, reviewer: 'yael-bar-on', rating: 5,
-    thumb: 'black-notebooks', lines: ['״מחברות שחורות״\u00A0–', 'תיעוד מרגש ומשכנע'],
+    thumb: 'black-notebooks', lines: ['״מחברות שחורות״'], subtitle: 'תיעוד מרגש ומשכנע', teaser: 'תיעוד מרגש ומשכנע שנערך כמו זיכרון',
     deck: 'חומרים אישיים שנערכים כמו זיכרון: בקפיצות, בחזרות, ובמבטים שמקבלים משמעות רק בדיעבד.',
     body: [
       'התיעוד כאן אינו ניסיון לשחזר את מה שהיה, אלא להחזיק בו עוד רגע. החומרים האישיים נערכים כמו זיכרון: בקפיצות, בחזרות, ובמבטים שמקבלים משמעות רק בדיעבד.',
@@ -182,7 +186,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'mission-impossible-8', date: '2026-10-25', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'uri-gal', rating: 3,
-    thumb: 'mission-impossible', lines: ['״משימה בלתי אפשרית 8״\u00A0–', 'אקשן קלאסי שעובד'],
+    thumb: 'mission-impossible', lines: ['״משימה בלתי אפשרית 8״'], subtitle: 'אקשן קלאסי שעובד', teaser: 'אקשן קלאסי שעובד על מסך גדול',
     deck: 'כשהסרט זז, הוא עובד. כשהוא עוצר להסביר, פחות. ועדיין, בידור של מסך גדול.',
     body: [
       'כשהסרט זז, הוא עובד. קטעי הפעולה בנויים בסבלנות, ברורים לעין ומותחים באמת, ומזכירים כמה נדיר לראות אקשן שמבינים איפה כל אחד עומד בו.',
@@ -192,7 +196,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'jerusalem-festival', date: '2026-07-26', section: 'events', kicker: 'סיכום', minutes: 5, reviewer: 'dana-sela',
-    thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026:', 'הרגעים הגדולים'],
+    thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026'], subtitle: 'הרגעים הגדולים',
     deck: 'הסרטים, השיחות על המדרגות והוויכוחים שנמשכו עד ההקרנה הבאה.',
     body: [
       'פסטיבל טוב נמדד לא רק בסרטים, אלא במה שקורה ביניהם: בתור לקפה, בשיחה עם זרים על המדרגות, ובוויכוח שממשיך עד ההקרנה הבאה.',
@@ -203,7 +207,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'cannes', date: '2026-05-24', section: 'events', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'uri-gal',
-    thumb: 'cannes', lines: ['קאן 2026:', 'הזוכים, ההפתעות והסיפורים', 'מאחורי הקלעים'],
+    thumb: 'cannes', lines: ['קאן 2026'], subtitle: 'הזוכים, ההפתעות והסיפורים מאחורי הקלעים',
     deck: 'מעבר לשטיח האדום ולרשימת הזוכים: הסרטים שעשויים ללוות אותנו גם בעוד כמה שנים.',
     body: [
       'מאחורי השטיח האדום מסתתר פסטיבל אחר לגמרי: של הקרנות בוקר מוקדמות, של ויכוחים לוהטים ביציאה מהאולם, ושל סרטים קטנים שמוצאים פתאום קהל.',
@@ -214,7 +218,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'haifa-festival-guide', date: '2026-09-13', section: 'events', kicker: 'מדריך', minutes: 4, reviewer: 'yael-bar-on',
-    thumb: 'haifa', lines: ['פסטיבל חיפה:', 'מדריך לצופים'],
+    thumb: 'haifa', lines: ['פסטיבל חיפה'], subtitle: 'מדריך לצופים',
     deck: 'פעם ראשונה בפסטיבל? כך בונים לוח צפייה, בוחרים מושב ונשארים סקרנים גם בסרט הרביעי.',
     body: [
       'פעם ראשונה בפסטיבל? הכלל החשוב ביותר הוא להשאיר רווחים. בין סרט לסרט צריך זמן לאכול, לנשום ולדבר על מה שראיתם.',
@@ -273,6 +277,9 @@ function pick(...slugs: string[]): Article[] {
 }
 
 export const articleTitle = (a: Article) => a.lines.join(' ')
+/** Title and subtitle on one line, for browser tabs, link previews and search. */
+export const articleFullTitle = (a: Article) =>
+  a.subtitle ? `${articleTitle(a)}${articleTitle(a).includes(':') ? ',' : ':'} ${a.subtitle}` : articleTitle(a)
 /** Plain text of the running copy, for search. */
 export const articleText = (a: Article) =>
   a.body

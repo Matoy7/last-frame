@@ -35,7 +35,7 @@ Components never set their own sizes; they use the tokens.
 
 ## Articles
 
-Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an entry to `src/content/articles.ts`.
+Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an entry to `src/content/articles.ts`. The film or event name goes in `lines` and the line under it in `subtitle`: they are set in different type, so the copy never joins them with a dash.
 
 - `body` is a list: a plain string is a paragraph (links are written `[text](/path)`), and `{ type: 'heading' | 'quote' | 'image' }` blocks cover the rest. An image as the last block closes the article.
 - The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS.

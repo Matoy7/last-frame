@@ -81,12 +81,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Three-line headlines read as a lead line and a lighter deck. */
-.topic .article-row h3 span:first-child:nth-last-child(3) ~ span {
-  font-size: 0.89em;
-  font-weight: var(--weight-medium);
-}
-
 /* Tablet: the heading moves beside its list, so rows keep a readable width. */
 @media (min-width: 640px) and (max-width: 1023.98px) {
   .topic {

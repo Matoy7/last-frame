@@ -41,7 +41,14 @@
   margin-top: var(--space-1);
 }
 
-.article-row__text p {
+.article-row__subtitle {
+  margin-top: var(--space-half);
+  font-size: calc(var(--text-item) * 0.89);
+  line-height: var(--leading-item);
+  text-wrap: balance;
+}
+
+.article-row__meta {
   margin-top: var(--space-1);
   color: var(--color-text-secondary);
   font-size: var(--text-meta);

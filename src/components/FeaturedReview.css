@@ -24,7 +24,7 @@
   padding: 0 var(--space-3) var(--space-3);
 }
 
-.featured-review p {
+.featured-review__label {
   color: var(--color-orange);
   font-size: var(--text-item);
   font-weight: var(--weight-bold);
@@ -40,7 +40,9 @@
   text-wrap: balance;
 }
 
-/* The film on its own line, then the verdict. */
-.featured-review h2 span {
-  display: block;
+.featured-review__subtitle {
+  margin-top: var(--space-half);
+  font-size: 1.25rem;
+  line-height: var(--leading-item);
+  text-wrap: balance;
 }

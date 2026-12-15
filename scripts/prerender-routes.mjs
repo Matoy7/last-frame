@@ -4,7 +4,7 @@
 // so each page also gets its own description and share tags here.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { articles, articlePath, articleTitle } from '../src/content/articles.ts'
+import { articles, articlePath, articleFullTitle } from '../src/content/articles.ts'
 import { pages, redirects, site } from '../src/content/site.ts'
 
 const dist = new URL('../dist/', import.meta.url).pathname
@@ -13,7 +13,7 @@ const root = site.origin + (process.env.BASE_PATH ?? '/last-frame/')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function render({ path, title, description = site.description, type = 'website' }) {
-  const fullTitle = path === '/' ? `${site.name} – ${title}` : `${title} | ${site.name}`
+  const fullTitle = path === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`
   const tags = [
     ['name', 'description', description],
     ['property', 'og:type', type],
@@ -39,7 +39,7 @@ function render({ path, title, description = site.description, type = 'website' 
 const routes = [
   ...pages,
   ...Object.entries(redirects).map(([path, to]) => ({ ...pages.find((p) => p.path === to), path })),
-  ...articles.map((a) => ({ path: articlePath(a), title: articleTitle(a), description: a.deck, type: 'article' })),
+  ...articles.map((a) => ({ path: articlePath(a), title: articleFullTitle(a), description: a.deck, type: 'article' })),
 ]
 for (const route of routes) {
   await mkdir(join(dist, route.path), { recursive: true })

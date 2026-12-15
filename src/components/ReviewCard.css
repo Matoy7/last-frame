@@ -68,6 +68,13 @@
   white-space: nowrap;
 }
 
+.review-card__subtitle {
+  margin-top: var(--space-half);
+  font-size: var(--text-item);
+  line-height: var(--leading-item);
+  text-wrap: balance;
+}
+
 .review-card__content .stars {
   margin-top: var(--space-2);
 }

@@ -34,6 +34,14 @@
   text-wrap: balance;
 }
 
+.article-intro__subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--text-section);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
 .article-intro__deck {
   margin-top: var(--space-3);
   font-size: clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem);

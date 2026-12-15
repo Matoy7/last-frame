@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { articles, articleText, articleTitle } from '../content/articles.ts'
+import { articles, articleFullTitle, articleText } from '../content/articles.ts'
 import { reviewers } from '../content/reviewers.ts'
 import { ArticleRow } from './ArticleRow.tsx'
 import { CloseIcon, SearchIcon } from './Icons.tsx'
 import './SearchDialog.css'
 
-const normalize = (s: string) => s.replace(/["'״׳“”‘’–:,?]/g, '').replace(/\u00A0/g, ' ').toLowerCase()
+const normalize = (s: string) => s.replace(/["'״׳“”‘’:,?]/g, '').replace(/[-–־\u00A0]/g, ' ').toLowerCase()
 
 const index = articles.map((article) => ({
   article,
-  text: normalize([articleTitle(article), article.kicker, reviewers[article.reviewer].name, article.deck, articleText(article)].join(' ')),
+  text: normalize([articleFullTitle(article), article.kicker, reviewers[article.reviewer].name, article.deck, articleText(article)].join(' ')),
 }))
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
