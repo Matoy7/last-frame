@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, articleTitle, type Article } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
-import { ArrowIcon } from './Icons.tsx'
 import { PopcornIllustration } from './Illustrations.tsx'
 import './LatestReviews.css'
 
@@ -14,7 +13,6 @@ export function LatestReviews({ articles, path }: { articles: Article[]; path: s
         <h2 id="latest-title">ביקורות חדשות</h2>
         <Link to={path} className="latest__all">
           לכל הביקורות
-          <ArrowIcon />
         </Link>
       </div>
       <ul>

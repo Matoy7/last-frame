@@ -1,6 +1,6 @@
 export const site = {
   name: 'הפריים האחרון',
-  /** Under the name on the homepage. */
+  /** Under the name on the homepage and in the footer. */
   subtitle: 'ביקורות ושאר מחשבות על קולנוע',
   tagline: 'ביקורות קולנוע ישראלי ועולמי',
   description: 'מגזין קולנוע עצמאי: ביקורות קולנוע ישראלי ועולמי, דעות ואירועים.',
@@ -42,7 +42,8 @@ export const link = (path: string) => {
   return { path, label: page.nav ?? page.title }
 }
 
-export const footerColumns = [
+/** Every section of the site, for the desktop menu. */
+export const menuColumns = [
   { title: 'קטגוריות', links: ['/reviews', '/israeli', '/world', '/documentary'].map(link) },
   { title: 'עוד באתר', links: ['/opinions', '/events', '/about'].map(link) },
 ]

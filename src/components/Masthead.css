@@ -32,7 +32,7 @@
   .masthead p {
     display: block;
     margin-top: var(--space-1);
-    color: var(--color-text-secondary);
+    color: var(--color-black-soft);
     font-size: 1.25rem;
     line-height: var(--leading-meta);
   }

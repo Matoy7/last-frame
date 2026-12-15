@@ -16,7 +16,7 @@
 }
 
 .article-intro__trail li + li::before {
-  content: '›' / '';
+  content: '•' / '';
   margin-inline: var(--space-1);
 }
 

@@ -3,7 +3,7 @@ import type { Article } from '../content/articles.ts'
 import { sampleComments, type Comment } from '../content/comments.ts'
 import { reviewerUrl } from '../content/images.ts'
 import { reviewers } from '../content/reviewers.ts'
-import { CommentIcon, LikeIcon, PlusIcon, ReplyIcon } from './Icons.tsx'
+import { CommentIcon, LikeIcon, PlusIcon } from './Icons.tsx'
 import './Comments.css'
 
 interface Saved {
@@ -108,7 +108,6 @@ function CommentCard({ comment, liked, onLike, onReply }: { comment: Comment; li
             {likes}
           </button>
           <button type="button" className="comment__action" aria-label={`השיבו ל${author}`} onClick={onReply}>
-            <ReplyIcon />
             השב
           </button>
         </div>

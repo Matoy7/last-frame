@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article, type Section } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
-import { ArrowIcon } from './Icons.tsx'
 import { DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
 import { StarRating } from './StarRating.tsx'
 import './ArticleRow.css'
@@ -16,13 +15,11 @@ interface Props {
   article: Article
   /** Topic cards leave out the meta line. */
   showMeta?: boolean
-  /** Topic cards let their larger pictures lead instead. */
-  showArrow?: boolean
   onNavigate?: () => void
 }
 
-/** Headline, thumbnail, arrow: the content item used in topic cards, listings and search. */
-export function ArticleRow({ article, showMeta = true, showArrow = true, onNavigate }: Props) {
+/** Headline and thumbnail: the content item used in topic cards, listings and search. */
+export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
   const image = thumbUrl(article)
   const Fallback = fallbackArt[article.section]
   return (
@@ -50,7 +47,6 @@ export function ArticleRow({ article, showMeta = true, showArrow = true, onNavig
           <Fallback />
         </span>
       )}
-      {showArrow && <ArrowIcon className="article-row__arrow" />}
     </Link>
   )
 }

@@ -36,11 +36,6 @@
   white-space: nowrap;
 }
 
-.latest__all svg {
-  width: 14px;
-  height: 14px;
-}
-
 .latest ul {
   display: grid;
   gap: var(--space-4);

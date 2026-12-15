@@ -9,7 +9,6 @@ import InstagramSvg from '../assets/icons/instagram.svg?react'
 import LikeSvg from '../assets/icons/like.svg?react'
 import MenuSvg from '../assets/icons/menu.svg?react'
 import PlusSvg from '../assets/icons/plus.svg?react'
-import ReplySvg from '../assets/icons/reply.svg?react'
 import SearchSvg from '../assets/icons/search.svg?react'
 import StarSvg from '../assets/icons/star.svg?react'
 import YouTubeSvg from '../assets/icons/youtube.svg?react'
@@ -27,7 +26,6 @@ export const InstagramIcon = (p: Props) => <InstagramSvg {...decorative} {...p} 
 export const LikeIcon = (p: Props) => <LikeSvg {...decorative} {...p} />
 export const MenuIcon = (p: Props) => <MenuSvg {...decorative} {...p} />
 export const PlusIcon = (p: Props) => <PlusSvg {...decorative} {...p} />
-export const ReplyIcon = (p: Props) => <ReplySvg {...decorative} {...p} />
 export const SearchIcon = (p: Props) => <SearchSvg {...decorative} {...p} />
 export const StarIcon = (p: Props) => <StarSvg {...decorative} {...p} />
 export const YouTubeIcon = (p: Props) => <YouTubeSvg {...decorative} {...p} />

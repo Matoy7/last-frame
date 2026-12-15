@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { findArticle, sectionPath } from '../content/articles.ts'
-import { footerColumns, navItems, site } from '../content/site.ts'
+import { menuColumns, navItems, site } from '../content/site.ts'
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons.tsx'
 import { CameraIllustration } from './Illustrations.tsx'
 import { SearchDialog } from './SearchDialog.tsx'
@@ -60,7 +60,7 @@ export function Header() {
 
       {/* Desktop shows the main navigation in the bar, so there the button opens every section of the site. */}
       <nav ref={siteMenu} id="site-menu" className={`header__sections${menuOpen ? ' is-open' : ''}`} aria-label="כל המדורים">
-        {footerColumns.map((column) => (
+        {menuColumns.map((column) => (
           <div key={column.title}>
             <h2>{column.title}</h2>
             <ul>

@@ -114,7 +114,7 @@
 }
 
 /*
- * Rows are picture-led: no arrows, landscape stills on the left, text centered beside them.
+ * Rows are picture-led: landscape stills on the left, text centered beside them.
  * At 128x88 with 16px above and below, a still fills a 120px row exactly; longer headlines make the whole set taller together.
  */
 .topic {

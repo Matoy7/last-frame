@@ -49,13 +49,7 @@
 }
 
 .spotlight__button {
-  gap: var(--space-1);
   margin-top: var(--space-4);
-}
-
-.spotlight__button svg {
-  width: 16px;
-  height: 16px;
 }
 
 .spotlight__button:hover {
@@ -116,10 +110,6 @@
     transition: transform var(--motion-picture);
   }
 
-  .spotlight__button svg {
-    transition: transform var(--motion-card);
-  }
-
   .spotlight:has(.spotlight__button:focus-visible) .spotlight__image {
     transform: scale(1.04);
   }
@@ -127,10 +117,6 @@
   @media (hover: hover) {
     .spotlight:hover .spotlight__image {
       transform: scale(1.04);
-    }
-
-    .spotlight:hover .spotlight__button svg {
-      transform: translateX(-4px);
     }
   }
 }

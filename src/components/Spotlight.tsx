@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article } from '../content/articles.ts'
 import { featureSources } from '../content/images.ts'
-import { ArrowIcon } from './Icons.tsx'
 import './Spotlight.css'
 
 /** One essay across the full grid, between the reviews and the topic cards. */
@@ -26,8 +25,7 @@ export function Spotlight({ article }: { article: Article }) {
         </h2>
         <p className="spotlight__deck">{article.deck}</p>
         <Link to={articlePath(article)} className="button spotlight__button" aria-describedby="spotlight-title">
-          לקריאת המאמר
-          <ArrowIcon />
+          המשך קריאה
         </Link>
       </div>
     </section>
