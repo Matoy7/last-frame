@@ -30,6 +30,7 @@ All values live in `src/styles/tokens.css` and are the same on phones and deskto
 - **Type**: Heebo in three weights and ten styles, set with `font: var(--type-…)`: display, headline, heading, subheading, title, lead, prose, text, label, meta. Line heights are multiples of 8. Only display and headline are smaller below 1024px.
 - **Space**: the rule of 8. `--space-N` = N x 8px, plus one 4px half step for lines that belong together.
 - **Page frame** is 1184px wide. Four equal review columns, three topic columns.
+- **Browser icon**: the masthead camera redrawn for small sizes. `design/favicon.svg` is the master, made in VectorCraft. 48px and up show every detail, 24px and 32px drop the `detail-*` shapes, and `public/icon-16.png` is drawn pixel by pixel.
 - **Phones** (under 640px) have their own homepage: a compact header without the large masthead, the lead reviews one at a time (`FeaturedCarousel`, changes every 6 seconds), the new reviews, then the feature and the other topics, all in one layout (`TopicRows`). `usePhone` switches between this and the review row of larger screens (`ReviewRail`). Phones use space instead of divider lines.
 - **Images**: 5:4 in rows. Corners are 16px on cards and pictures, 8px on fields.
 - **Motion**: pictures push in slowly (1.2s), review cards lift 8px (0.5s), topic cards stay still and only the row under the pointer reacts. Only for devices with a pointer, and off when the visitor prefers reduced motion.
