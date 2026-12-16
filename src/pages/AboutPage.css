@@ -1,0 +1,140 @@
+/* The introduction and the team share one pair of columns, so the pictures line up down the page. */
+.about {
+  --about-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.about__intro {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.about__text {
+  font: var(--type-prose);
+  text-wrap: pretty;
+}
+
+.about__text h1 {
+  font: var(--type-display);
+}
+
+.about__statement {
+  margin-block: var(--space-3);
+  font: var(--type-heading);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+
+.about__statement ~ p + p {
+  margin-top: var(--space-3);
+}
+
+.about__picture {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-large);
+  object-fit: cover;
+  object-position: 20% 50%;
+}
+
+.about__team {
+  margin-top: var(--section-gap);
+  padding-top: var(--space-4);
+  border-top: var(--border-strong) solid var(--color-ink);
+}
+
+/* Phones: name beside the portrait, the bio below both. */
+.member {
+  display: grid;
+  grid-template:
+    'name portrait' auto
+    'bio bio' auto / minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding-block: var(--space-4);
+}
+
+.member + .member {
+  border-top: var(--border) solid var(--color-line);
+}
+
+.member__name {
+  grid-area: name;
+}
+
+.member h3 {
+  font: var(--type-heading);
+}
+
+.member__name p {
+  margin-top: var(--space-half);
+  color: var(--color-orange);
+  font: var(--type-label);
+}
+
+.member__bio {
+  grid-area: bio;
+  max-width: 560px;
+  text-wrap: pretty;
+}
+
+.member__portrait {
+  grid-area: portrait;
+  width: 128px;
+  height: auto;
+  aspect-ratio: 12 / 11;
+  border-radius: var(--radius-large);
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .about__statement {
+    font: var(--type-statement);
+  }
+
+  .member {
+    grid-template:
+      'name portrait' 1fr
+      'bio portrait' 1fr / var(--about-columns);
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .member__name {
+    align-self: end;
+  }
+
+  .member__bio {
+    align-self: start;
+  }
+
+  .member__portrait {
+    width: 192px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about__intro {
+    grid-template-columns: var(--about-columns);
+    column-gap: var(--space-8);
+  }
+
+  .about__statement {
+    margin-block: var(--space-4);
+  }
+
+  /* As tall as the text beside it. */
+  .about__picture {
+    height: 100%;
+    min-height: 400px;
+    aspect-ratio: auto;
+  }
+
+  .member h3 {
+    font: var(--type-statement);
+  }
+
+  .member {
+    column-gap: var(--space-8);
+    padding-block: var(--space-5);
+  }
+}

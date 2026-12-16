@@ -16,7 +16,7 @@
   --color-line: #d9d9d9; /* Dividers */
 
   /*
-   * Type: one font, three weights, ten styles. Line heights are multiples of 8.
+   * Type: one font, three weights, eleven styles. Line heights are multiples of 8.
    * Only the two largest styles change size, from phones and tablets to desktop.
    */
   --font-family: 'Heebo Variable', 'Heebo', Arial, sans-serif;
@@ -27,6 +27,7 @@
 
   --type-display: 900 2.5rem/3rem var(--font-family); /* 40/48: page and article titles */
   --type-headline: 900 2rem/2.5rem var(--font-family); /* 32/40: lead cards */
+  --type-statement: 900 2rem/2.5rem var(--font-family); /* 32/40: opening statement and names on the about page */
   --type-heading: 900 1.5rem/2rem var(--font-family); /* 24/32: section and review card titles */
   --type-subheading: 400 1.5rem/2rem var(--font-family); /* 24/32: line under a page or article title */
   --type-title: 700 1.25rem/1.5rem var(--font-family); /* 20/24: titles in rows */

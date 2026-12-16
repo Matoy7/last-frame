@@ -7,10 +7,6 @@
   font: var(--type-display);
 }
 
-.inner-page__subtitle {
-  margin-block: var(--space-4) var(--space-2);
-}
-
 .inner-page__action {
   width: fit-content;
   margin-top: var(--space-3);
@@ -33,20 +29,6 @@
 
 .prose p + p {
   margin-top: var(--space-3);
-}
-
-.prose .prose__lead {
-  font: var(--type-heading);
-}
-
-.team {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-}
-
-.team .reviewer__text {
-  text-align: start;
 }
 
 /* Two columns only where a summary still fits in about three lines. */

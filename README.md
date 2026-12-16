@@ -27,12 +27,13 @@ Articles, ratings and reviewers are sample content. Edit them in `src/content`.
 All values live in `src/styles/tokens.css` and are the same on phones and desktop. `npm run check:design`, part of the build, fails on any size, color or text style that is not from there. The live catalogue is at `/design-system`: it reads the tokens and shows the site's own components. It is not linked from the site and not indexed.
 
 - **Color**: nine colors, one job each. All text and dark surfaces use `--color-ink`.
-- **Type**: Heebo in three weights and ten styles, set with `font: var(--type-…)`: display, headline, heading, subheading, title, lead, prose, text, label, meta. Line heights are multiples of 8. Only display and headline are smaller below 1024px.
+- **Type**: Heebo in three weights and eleven styles, set with `font: var(--type-…)`: display, headline, statement, heading, subheading, title, lead, prose, text, label, meta. Line heights are multiples of 8. Only display and headline are smaller below 1024px.
 - **Space**: the rule of 8. `--space-N` = N x 8px, plus one 4px half step for lines that belong together.
 - **Page frame** is 1184px wide. Four equal review columns, three topic columns.
 - **Browser icon**: the masthead camera redrawn for small sizes. `design/favicon.svg` is the master, made in VectorCraft. 48px and up show every detail, 24px and 32px drop the `detail-*` shapes, and `public/icon-16.png` is drawn pixel by pixel.
 - **Small cards** use `cardTitle` and `teaser` from `articles.ts`: two words plus a number, and four words or more. Film and event names stay as they are. Listing pages and search show `summary` instead of `teaser`: 100 to 150 characters on what the piece is about. No ratings, reading times or labels in any list. The build checks the lengths.
 - **Listing pages** use `ListingItem`: the picture takes 42% of the item and is as tall as the text, 3:2 at least. Phones put it full width above the text. An article without a picture of its own names a cinema photograph in `photo`.
+- **About page**: the bios in `reviewers.ts` are placeholders that start with "טקסט זמני". Replace them before launch. Portraits are in `src/assets/portraits`.
 - **Phones** (under 640px) have their own homepage: a compact header without the large masthead, the lead reviews one at a time (`FeaturedCarousel`, changes every 6 seconds), the new reviews, then the feature and the other topics, all in one layout (`TopicRows`). `usePhone` switches between this and the review row of larger screens (`ReviewRail`). Phones use space instead of divider lines.
 - **Images**: 5:4 in rows. Corners are 16px on cards and pictures, 8px on fields.
 - **Motion**: pictures push in slowly (1.2s), review cards lift 8px (0.5s), topic cards stay still and only the row under the pointer reacts. Only for devices with a pointer, and off when the visitor prefers reduced motion.

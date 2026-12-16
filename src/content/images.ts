@@ -4,6 +4,7 @@ import type { ReviewerId } from './reviewers.ts'
 const stills = import.meta.glob<string>('../assets/stills/*.webp', { eager: true, import: 'default', query: '?url' })
 const thumbs = import.meta.glob<string>('../assets/thumbs/*.webp', { eager: true, import: 'default', query: '?url' })
 const features = import.meta.glob<string>('../assets/features/*.webp', { eager: true, import: 'default', query: '?url' })
+const portraits = import.meta.glob<string>('../assets/portraits/*.webp', { eager: true, import: 'default', query: '?url' })
 const faces = import.meta.glob<string>('../assets/reviewers/*.webp', { eager: true, import: 'default', query: '?url' })
 
 export function stillSources(name: string) {
@@ -33,6 +34,8 @@ export function listingPhoto(article: Article): { src: string; srcSet?: string }
   return featureSources(sectionPhoto[article.section].photo)
 }
 
+/** The large portrait of the about page. The small round one is reviewerUrl. */
+export const portraitUrl = (id: ReviewerId) => portraits[`../assets/portraits/${id}.webp`]
 export const reviewerUrl = (id: ReviewerId) => faces[`../assets/reviewers/${id}.webp`]
 
 /** Cinema photographs for articles that only have a thumbnail, which is too small for a hero. */
