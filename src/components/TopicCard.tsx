@@ -20,7 +20,7 @@ export function TopicCard({ topic }: { topic: Topic }) {
       <ul>
         {topic.items.map((a) => (
           <li key={a.slug}>
-            <ArticleRow article={a} showMeta={false} />
+            <ArticleRow article={a} />
           </li>
         ))}
       </ul>

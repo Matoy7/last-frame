@@ -16,21 +16,10 @@
   text-wrap: balance;
 }
 
-.article-row .stars {
-  justify-content: flex-end;
-  margin-top: var(--space-1);
-}
-
 .article-row__subtitle {
   margin-top: var(--space-half);
   font: var(--type-text);
   text-wrap: balance;
-}
-
-.article-row__meta {
-  margin-top: var(--space-1);
-  color: var(--color-grey);
-  font: var(--type-meta);
 }
 
 .article-row__thumb {

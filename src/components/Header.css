@@ -127,35 +127,14 @@
 @media (min-width: 640px) {
   .header {
     --header-height: 80px;
-    --camera-width: 56px;
   }
 
   .header--inner {
     border-bottom: var(--border) solid var(--color-line);
   }
 
-  /* The homepage carries the name in its masthead. */
-  .header--home .header__brand {
-    display: none;
-  }
-
-  /* On inner pages the camera stands alone, on the divider below the bar. */
-  .header--inner .header__brand {
-    position: absolute;
-    inset-inline-start: 56px;
-    bottom: 0;
-  }
-
-  .header--inner .header__camera {
-    width: var(--camera-width);
-  }
-
-  .header--inner .header__wordmark {
-    display: none;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023.98px) {
+  /* The homepage carries the name in its masthead, and the other pages open with their own title. */
+  .header--home .header__brand,
   .header--inner .header__brand {
     display: none;
   }
@@ -165,7 +144,6 @@
   .header {
     --header-height: 96px;
     --header-icon: var(--icon-large);
-    --camera-width: 64px;
   }
 
   .header__menu {
@@ -249,7 +227,7 @@
   }
 }
 
-/* Articles carry the name in the bar: camera and logo on the right, search on the left. */
+/* Articles carry the name in the bar: the logo on the right, without the camera beside the menu button, search on the left. */
 @media (min-width: 1024px) {
   .header--article {
     --header-height: 80px;
@@ -269,7 +247,7 @@
   }
 
   .header--article .header__camera {
-    width: 40px;
+    display: none;
   }
 
   .header--article .header__wordmark {
