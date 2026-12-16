@@ -440,8 +440,8 @@ export const isSample = (a: Article) => !a.scores && !a.final
 
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
-/** Homepage curation. */
-export const featured = pick('the-odyssey', 'you-can-see-everything', 'wild-horse-nine', 'project-hail-mary')
+/** Homepage curation. Reviews here are only of films from the current year, the newest first. */
+export const featured = pick('dune-part-three', 'wild-horse-nine', 'you-can-see-everything', 'the-odyssey')
 
 export const spotlight = pick('why-we-still-go-to-the-movies')[0]
 
@@ -456,7 +456,7 @@ export interface Topic {
 }
 
 export const topics: Topic[] = [
-  { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('sirat', 'paper-tiger', 'one-battle-after-another') },
+  { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('paper-tiger', 'the-invite', 'sirat') },
   { tone: 'lavender', lines: ['אירועים'], all: 'לכל האירועים', path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
   { tone: 'dark', lines: ['דעות'], all: 'לכל הדעות', path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'coming-of-age') },
 ]
