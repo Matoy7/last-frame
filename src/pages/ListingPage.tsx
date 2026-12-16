@@ -12,7 +12,7 @@ export function ListingPage({ title, section, category }: { title: string; secti
       <ul className="listing">
         {items.map((a) => (
           <li key={a.slug}>
-            <ArticleRow article={a} />
+            <ArticleRow article={a} summary />
           </li>
         ))}
       </ul>

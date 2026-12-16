@@ -7,6 +7,7 @@ const problems = articles.flatMap((a) => [
   ...(a.section === 'opinion' && !a.cardTitle ? [`${a.slug}: an opinion piece needs a cardTitle`] : []),
   ...(a.cardTitle && words(a.cardTitle).filter((w) => !/^\d+$/.test(w)).length > 2 ? [`${a.slug}: cardTitle is longer than two words and a number`] : []),
   ...(words(cardText(a)).length < 4 ? [`${a.slug}: the card description is under four words, set a teaser`] : []),
+  ...(a.summary.length < 100 || a.summary.length > 150 ? [`${a.slug}: the summary is ${a.summary.length} characters, keep it between 100 and 150`] : []),
 ])
 if (problems.length) {
   console.error(`Card texts:\n${problems.join('\n')}`)

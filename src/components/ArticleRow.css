@@ -22,6 +22,26 @@
   text-wrap: balance;
 }
 
+/* With a summary the picture starts level with the title, and every part gets more air. */
+.article-row--summary {
+  align-items: flex-start;
+}
+
+.article-row--summary .article-row__subtitle {
+  margin-top: var(--space-1);
+  text-wrap: pretty;
+}
+
+.article-row--summary .byline.byline {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 640px) {
+  .article-row--summary {
+    gap: var(--space-3);
+  }
+}
+
 .article-row__thumb {
   flex: none;
   width: 120px;

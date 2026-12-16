@@ -9,7 +9,7 @@ const normalize = (s: string) => s.replace(/["'״׳“”‘’:,?]/g, '').repla
 
 const index = articles.map((article) => ({
   article,
-  text: normalize([articleFullTitle(article), cardTitle(article), cardText(article), article.kicker, reviewers[article.reviewer].name, article.deck, articleText(article)].join(' ')),
+  text: normalize([articleFullTitle(article), cardTitle(article), cardText(article), article.summary, article.kicker, reviewers[article.reviewer].name, article.deck, articleText(article)].join(' ')),
 }))
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -64,7 +64,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           <ul className="search__results">
             {results.map((a) => (
               <li key={a.slug}>
-                <ArticleRow article={a} onNavigate={onClose} />
+                <ArticleRow article={a} summary onNavigate={onClose} />
               </li>
             ))}
           </ul>

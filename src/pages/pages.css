@@ -22,7 +22,7 @@
 
 .listing li,
 .search__results li {
-  padding-block: var(--space-3);
+  padding-block: var(--space-4);
   border-bottom: var(--border) solid var(--color-line);
 }
 
@@ -49,13 +49,13 @@
   text-align: start;
 }
 
-@media (min-width: 640px) {
+/* Two columns only where a summary still fits in about three lines. */
+@media (min-width: 1024px) {
   .listing {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: var(--space-4);
   }
-
 }
 
 @media (min-width: 1200px) {

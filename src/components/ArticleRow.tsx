@@ -13,18 +13,20 @@ const fallbackArt: Record<Section, typeof PopcornIllustration> = {
 
 interface Props {
   article: Article
+  /** Listing pages and search have room for the summary. The topic cards keep their short line. */
+  summary?: boolean
   onNavigate?: () => void
 }
 
 /** Headline and thumbnail: the content item used in topic cards, listings and search. */
-export function ArticleRow({ article, onNavigate }: Props) {
+export function ArticleRow({ article, summary = false, onNavigate }: Props) {
   const image = thumbUrl(article)
   const Fallback = fallbackArt[article.section]
   return (
-    <Link to={articlePath(article)} className="article-row" onClick={onNavigate}>
+    <Link to={articlePath(article)} className={`article-row${summary ? ' article-row--summary' : ''}`} onClick={onNavigate}>
       <div className="article-row__text">
         <h3>{cardTitle(article)}</h3>
-        <p className="article-row__subtitle">{cardText(article)}</p>
+        <p className="article-row__subtitle">{summary ? article.summary : cardText(article)}</p>
         <Byline id={article.reviewer} />
       </div>
       {image ? (
