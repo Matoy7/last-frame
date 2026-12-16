@@ -30,7 +30,12 @@ export interface Article {
   lines: string[]
   /** Set in text type under the title, never joined to it with a dash. */
   subtitle?: string
-  /** Two-line text under the title in the topic rows on phones. */
+  /**
+   * Title on the small cards (topics, listings, search): two words, plus a number if needed.
+   * Every opinion piece has one. Reviews and events go by the name of the film or the event.
+   */
+  cardTitle?: string
+  /** Description on the small cards, four words or more. The subtitle is used when it is long enough. */
   teaser?: string
   /** Publication day, YYYY-MM-DD. */
   date: string
@@ -54,7 +59,7 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'דעה', minutes: 8, reviewer: 'uri-gal',
-    wide: 'projector', lines: ['למה אנחנו עדיין הולכים', 'לקולנוע?'],
+    wide: 'projector', lines: ['למה אנחנו עדיין הולכים', 'לקולנוע?'], cardTitle: 'ללכת לקולנוע', teaser: 'למה אנחנו עדיין יוצאים מהבית',
     deck: 'בעידן של סטרימינג אינסופי, מסכים בכל מקום ותוכן זמין בלחיצת כפתור, הקולנוע עדיין מצליח לרגש, לאחד וליצור חוויה שאין לה תחליף.',
     body: [
       'על הנייר, ההחלטה לצאת מהבית, לקנות כרטיס ולשבת בחושך עם זרים נראית כמעט לא הגיונית. כל סרט כמעט יגיע אלינו הביתה ממילא, למסך גדול מספיק ולספה נוחה יותר. ובכל זאת, אנחנו ממשיכים לעשות את זה.',
@@ -119,7 +124,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'best-israeli-films', date: '2026-12-08', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'uri-gal',
-    lines: ['הסרטים הישראליים המצטיינים', 'של השנה'],
+    lines: ['הסרטים הישראליים המצטיינים', 'של השנה'], cardTitle: 'סרטי השנה', teaser: 'הסרטים הישראליים שנשארו איתנו',
     deck: 'הסרטים שנשארו איתנו שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
     body: [
       'כל סוף שנה אנחנו יושבים במערכת ומתווכחים. לא על הסרט הטוב ביותר, אלא על הסרטים שנשארו איתנו: אלה שחזרנו אליהם בשיחה, בדרך הביתה, שבועות אחרי ההקרנה.',
@@ -142,7 +147,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'דעה', minutes: 8, reviewer: 'yael-bar-on',
-    lines: ['איך ברבי שינה את', 'תעשיית הקולנוע?'],
+    lines: ['איך ברבי שינה את', 'תעשיית הקולנוע?'], cardTitle: 'מהפכת ברבי', teaser: 'איך סרט אחד שינה את התעשייה',
     deck: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי ומובחן של יוצרת, ואיזה לקח בחרו האולפנים ללמוד ממנו?',
     body: [
       'קל להיזכר בצבע הוורוד ולשכוח את השאלה המעניינת באמת: מה קורה כשסרט אולפנים גדול מקבל קול אישי ומובחן של יוצרת?',
@@ -154,7 +159,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'best-closing-scenes', date: '2026-12-01', section: 'opinion', kicker: 'רשימה', minutes: 7, reviewer: 'uri-gal',
-    lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'],
+    lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'], cardTitle: 'סצנות סיום', teaser: 'עשרה סיומים שאי אפשר לשכוח',
     deck: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשרה סיומים שמשנים את כל מה שבא לפניהם.',
     body: [
       'הפריים האחרון הוא הדבר שלוקחים הביתה. הוא יכול לסגור סיפור, לפתוח אותו מחדש, או להשאיר אותנו עם מבט אחד שלא נגמר. לא במקרה קראנו למגזין על שמו.',
@@ -229,7 +234,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'sci-fi-must-see', date: '2026-10-18', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'uri-gal',
-    thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'], teaser: 'קלאסיקות שקטות לצד אפקטים',
+    thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'], cardTitle: 'מדע בדיוני', teaser: 'עשרה סרטים שחייבים לראות',
     deck: 'קלאסיקות שקטות לצד סרטים עמוסי אפקטים, ורעיון אחד גדול שמסרב להשתחרר.',
     body: [
       'מדע בדיוני טוב אף פעם לא עוסק באמת בעתיד. הוא לוקח פחד או תקווה של ההווה, שולח אותם לכוכב אחר, ונותן לנו להסתכל עליהם מרחוק.',
@@ -240,7 +245,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'charlie-chaplin', date: '2026-10-04', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 7, reviewer: 'dana-sela',
-    thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'], teaser: 'סיבות להתחיל וסיבות לחזור',
+    thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'], cardTitle: 'צ׳רלי צ׳פלין', teaser: 'הסרטים שכדאי להתחיל מהם',
     deck: 'נקודות כניסה למי שעוד לא צפה, וסיבות לחזור למי שבטוח שהוא כבר מכיר.',
     body: [
       'מה שמפתיע בצפייה בצ׳פלין היום הוא כמה מעט הזדקן. הבדיחות מדויקות, הקצב חד, והעצב שמתחת לחיוך עדיין חשוף לגמרי.',
@@ -251,7 +256,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'israeli-coming-of-age', date: '2026-09-27', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'yael-bar-on',
-    thumb: 'coming-of-age', lines: ['5 סרטי התבגרות ישראליים', 'שכדאי להכיר'], teaser: 'קיץ ארוך וחברות שמשתנה',
+    thumb: 'coming-of-age', lines: ['5 סרטי התבגרות ישראליים', 'שכדאי להכיר'], cardTitle: 'סרטי התבגרות', teaser: 'חמישה סרטים ישראליים מומלצים',
     deck: 'קיץ ארוך, חברות שמשתנה ובית שפתאום נראה קטן מדי. חמישה סרטים שכדאי להכיר.',
     body: [
       'סרטי התבגרות הם המקום שבו הקולנוע הישראלי מרשה לעצמו להיות הכי פגיע: קיץ ארוך, חברות שמשתנה, ובית שפתאום נראה קטן מדי.',
@@ -277,6 +282,9 @@ function pick(...slugs: string[]): Article[] {
 }
 
 export const articleTitle = (a: Article) => a.lines.join(' ')
+/** The two texts of every small card, the same on phones and desktop. */
+export const cardTitle = (a: Article) => a.cardTitle ?? articleTitle(a)
+export const cardText = (a: Article) => a.teaser ?? a.subtitle ?? ''
 /** Title and subtitle on one line, for browser tabs, link previews and search. */
 export const articleFullTitle = (a: Article) =>
   a.subtitle ? `${articleTitle(a)}${articleTitle(a).includes(':') ? ',' : ':'} ${a.subtitle}` : articleTitle(a)

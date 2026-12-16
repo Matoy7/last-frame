@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { articlePath, type Article, type Section } from '../content/articles.ts'
+import { articlePath, cardText, cardTitle, type Article, type Section } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
 import { Byline } from './Byline.tsx'
 import { DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
@@ -26,12 +26,8 @@ export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
   return (
     <Link to={articlePath(article)} className="article-row" onClick={onNavigate}>
       <div className="article-row__text">
-        <h3>
-          {article.lines.map((line) => (
-            <span key={line}>{line} </span>
-          ))}
-        </h3>
-        {article.subtitle && <p className="article-row__subtitle">{article.subtitle}</p>}
+        <h3>{cardTitle(article)}</h3>
+        <p className="article-row__subtitle">{cardText(article)}</p>
         <Byline id={article.reviewer} />
         {article.rating && <StarRating value={article.rating} />}
         {showMeta && (

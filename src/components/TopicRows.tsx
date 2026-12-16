@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { articlePath, articleTitle, type Topic } from '../content/articles.ts'
+import { articlePath, cardText, cardTitle, type Topic } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
 import { Byline } from './Byline.tsx'
 import { topicArt } from './Illustrations.tsx'
@@ -23,8 +23,8 @@ export function TopicRows({ topic }: { topic: Topic }) {
           <li key={a.slug}>
             <Link to={articlePath(a)} className="rows__row">
               <div className="rows__text">
-                <h3>{articleTitle(a)}</h3>
-                <p>{a.teaser ?? a.subtitle}</p>
+                <h3>{cardTitle(a)}</h3>
+                <p>{cardText(a)}</p>
                 <Byline id={a.reviewer} />
               </div>
               <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />

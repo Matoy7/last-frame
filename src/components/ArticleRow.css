@@ -13,10 +13,6 @@
 
 .article-row h3 {
   font: var(--type-title);
-}
-
-.article-row h3 span {
-  display: block;
   text-wrap: balance;
 }
 
