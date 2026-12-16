@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article, type Section } from '../content/articles.ts'
 import { thumbUrl } from '../content/images.ts'
+import { Byline } from './Byline.tsx'
 import { DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from './Illustrations.tsx'
 import { StarRating } from './StarRating.tsx'
 import './ArticleRow.css'
@@ -31,6 +32,7 @@ export function ArticleRow({ article, showMeta = true, onNavigate }: Props) {
           ))}
         </h3>
         {article.subtitle && <p className="article-row__subtitle">{article.subtitle}</p>}
+        <Byline id={article.reviewer} />
         {article.rating && <StarRating value={article.rating} />}
         {showMeta && (
           <p className="article-row__meta">

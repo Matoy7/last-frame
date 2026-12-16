@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArticleRow } from '../components/ArticleRow.tsx'
+import { Byline } from '../components/Byline.tsx'
 import { CarouselArrows } from '../components/CarouselArrows.tsx'
 import { CalendarIcon, ClockIcon, CloseIcon, CommentIcon, LikeIcon, MenuIcon, PlusIcon, SearchIcon } from '../components/Icons.tsx'
 import { CameraIllustration, DirectorsChairIllustration, LaurelIllustration, PopcornIllustration } from '../components/Illustrations.tsx'
@@ -187,6 +188,7 @@ export default function DesignSystemPage() {
           <div>
             <h3>כותב</h3>
             <ReviewerProfile id="dana-sela" />
+            <Byline id="dana-sela" />
           </div>
           <div>
             <h3>חיצי קרוסלה</h3>

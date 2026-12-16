@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article } from '../content/articles.ts'
 import { featureSources } from '../content/images.ts'
+import { Byline } from './Byline.tsx'
 import './Spotlight.css'
 
 /** One essay across the full grid, between the reviews and the topic cards. */
@@ -26,6 +27,7 @@ export function Spotlight({ article }: { article: Article }) {
           </Link>
         </h2>
         <p className="spotlight__deck">{article.deck}</p>
+        <Byline id={article.reviewer} large />
       </div>
     </section>
   )

@@ -31,3 +31,16 @@
   color: var(--color-white);
   font: var(--type-label);
 }
+
+/* The writer's name on a card: one step quieter than the subtitle, on any background. */
+.byline.byline {
+  margin-top: var(--space-half);
+  color: color-mix(in srgb, currentColor 72%, transparent);
+  font: var(--type-meta);
+}
+
+/* On the lead cards, where the text around it is larger. */
+.byline.byline--large {
+  margin-top: var(--space-2);
+  font: var(--type-text);
+}
