@@ -305,6 +305,6 @@ export interface Topic {
 
 export const topics: Topic[] = [
   { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('small-things-like-these', 'black-notebooks', 'mission-impossible-8') },
-  { tone: 'dark', lines: ['דעות'], all: 'לכל הדעות', path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
   { tone: 'lavender', lines: ['אירועים'], all: 'לכל האירועים', path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
+  { tone: 'dark', lines: ['דעות'], all: 'לכל הדעות', path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'israeli-coming-of-age') },
 ]
