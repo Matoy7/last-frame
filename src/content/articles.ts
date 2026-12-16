@@ -441,7 +441,7 @@ export const isSample = (a: Article) => !a.scores && !a.final
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
 /** Homepage curation. */
-export const featured = pick('the-odyssey', 'you-can-see-everything', 'sirat', 'project-hail-mary')
+export const featured = pick('the-odyssey', 'you-can-see-everything', 'wild-horse-nine', 'project-hail-mary')
 
 export const spotlight = pick('why-we-still-go-to-the-movies')[0]
 
@@ -456,7 +456,7 @@ export interface Topic {
 }
 
 export const topics: Topic[] = [
-  { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('wild-horse-nine', 'paper-tiger', 'one-battle-after-another') },
+  { tone: 'cream', lines: ['ביקורות חדשות'], all: 'לכל הביקורות', path: '/reviews', items: pick('sirat', 'paper-tiger', 'one-battle-after-another') },
   { tone: 'lavender', lines: ['אירועים'], all: 'לכל האירועים', path: '/events', items: pick('jerusalem-festival', 'cannes', 'haifa-festival-guide') },
   { tone: 'dark', lines: ['דעות'], all: 'לכל הדעות', path: '/opinions', items: pick('sci-fi-must-see', 'charlie-chaplin', 'coming-of-age') },
 ]
