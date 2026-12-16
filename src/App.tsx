@@ -57,6 +57,7 @@ export function App() {
             <Route path="/documentary" element={<ListingPage title="דוקומנטרי" category="documentary" />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/article/israeli-coming-of-age" element={<Navigate to="/article/coming-of-age" replace />} />
+            <Route path="/article/haifa-festival-guide" element={<Navigate to="/article/haifa-what-to-see" replace />} />
             <Route path="/article/:slug" element={<ArticlePage />} />
             <Route
               path="/design-system"
