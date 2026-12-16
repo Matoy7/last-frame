@@ -8,7 +8,8 @@ import type { Article } from './articles.ts'
 export const reviews: Article[] = [
   {
     slug: 'the-odyssey', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
-    still: 'odyssey', wide: 'odyssey', focus: '22% 50%', lines: ['האודיסיאה'], subtitle: 'הדרך הביתה מעניינת בעיקר בזכות האדם שהולך בה',
+    still: 'the-odyssey', wide: 'the-odyssey', focus: '39% 20%',
+    lines: ['האודיסיאה'], subtitle: 'הדרך הביתה מעניינת בעיקר בזכות האדם שהולך בה',
     summary: 'כריסטופר נולאן הופך את המסע המיתולוגי למופע קולנועי עצום, אבל מזכיר שהדרך הביתה מעניינת בעיקר בזכות האדם שהולך בה.',
     deck: 'כריסטופר נולאן הופך את המסע המיתולוגי למופע קולנועי עצום, אבל מזכיר שהדרך הביתה מעניינת בעיקר בזכות האדם שהולך בה.',
     body: [
@@ -19,6 +20,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'wild-horse-nine', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 2, reviewer: 'anat-sade', final: true,
+    still: 'wild-horse-nine', wide: 'wild-horse-nine', focus: '38% 20%',
     lines: ['סוס פרא תשע'], subtitle: 'קומדיה שחורה על חברות, אשמה ומצפון',
     summary: 'שני סוכני CIA נשלחים לחופשה באי הפסחא, רגע לפני ההפיכה בצ׳ילה. מרטין מקדונה חוזר עם קומדיה שחורה על חברות, אשמה ומצפון, וג׳ון מלקוביץ׳ מספק את אחת ההופעות המרשימות בקריירה שלו.',
     deck: 'שני סוכני CIA נשלחים לחופשה באי הפסחא, רגע לפני ההפיכה בצ׳ילה. מרטין מקדונה חוזר עם קומדיה שחורה על חברות, אשמה ומצפון, וג׳ון מלקוביץ׳ מספק את אחת ההופעות המרשימות בקריירה שלו.',
@@ -35,6 +37,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'project-hail-mary', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: 'project-hail-mary', wide: 'project-hail-mary', focus: '50% 20%',
     lines: ['פרויקט הייל מרי'], subtitle: 'ריאן גוסלינג יוצא להציל את העולם בחלל',
     summary: 'ריאן גוסלינג יוצא להציל את העולם בחלל, ומגלה שהלב של הסרט נמצא דווקא בקשר הלא צפוי שנוצר בדרך.',
     deck: 'ריאן גוסלינג יוצא להציל את העולם בחלל, ומגלה שהלב של הסרט נמצא דווקא בקשר הלא צפוי שנוצר בדרך.',
@@ -46,6 +49,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'you-can-see-everything', date: '2026-12-16', section: 'reviews', categories: ['world', 'documentary'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'you-can-see-everything', wide: 'you-can-see-everything', focus: '52% 20%',
     lines: ['לראות את הכל'], subtitle: 'הגבול המתעתע בין אמת, הופעה ומניפולציה',
     summary: 'נתן פילדר מציב מצלמה מול אליזבת הולמס, ומייצר סרט תיעודי מטריד, מצחיק ומבריק על הגבול המתעתע בין אמת, הופעה ומניפולציה.',
     deck: 'נתן פילדר מציב מצלמה מול אליזבת הולמס, ומייצר סרט תיעודי מטריד, מצחיק ומבריק על הגבול המתעתע בין אמת, הופעה ומניפולציה.',
@@ -57,6 +61,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'blue-heron', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'blue-heron', wide: 'blue-heron', focus: '58% 20%',
     lines: ['בלו הרון'], subtitle: 'סרט קטן ושקט על משפחה, זיכרון ואובדן',
     summary: 'סרט קטן ושקט על משפחה, זיכרון ואובדן, שמשאיר אחריו הד גדול בהרבה מהסיפור שהוא מספר.',
     deck: 'סרט קטן ושקט על משפחה, זיכרון ואובדן, שמשאיר אחריו הד גדול בהרבה מהסיפור שהוא מספר.',
@@ -68,6 +73,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'sirat', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'sirat', wide: 'sirat', focus: '55% 20%',
     lines: ['סיראט'], subtitle: 'חוויה כמעט פיזית של חרדה, אובדן וחוסר ודאות',
     summary: 'מסע במדבר שהופך בהדרגה לחוויה כמעט פיזית של חרדה, אובדן וחוסר ודאות.',
     deck: 'מסע במדבר שהופך בהדרגה לחוויה כמעט פיזית של חרדה, אובדן וחוסר ודאות.',
@@ -79,6 +85,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-christophers', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'the-christophers', wide: 'the-christophers', focus: '50% 20%',
     lines: ['בני משפחת כריסטופר'], subtitle: 'סטיבן סודרברג מפגיש אמן מזדקן עם אמנית צעירה',
     summary: 'סטיבן סודרברג מפגיש אמן מזדקן עם אמנית צעירה, ומייצר קומדיה חכמה על אמנות, כסף והצורך שמישהו עדיין יראה אותנו.',
     deck: 'סטיבן סודרברג מפגיש אמן מזדקן עם אמנית צעירה, ומייצר קומדיה חכמה על אמנות, כסף והצורך שמישהו עדיין יראה אותנו.',
@@ -90,6 +97,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-invite', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'the-invite', wide: 'the-invite', focus: '48% 20%',
     lines: ['ההזמנה'], subtitle: 'ארוחת ערב אחת, שני זוגות',
     summary: 'ארוחת ערב אחת, שני זוגות והרבה יותר מדי דברים שאף אחד לא התכוון לומר בקול.',
     deck: 'ארוחת ערב אחת, שני זוגות והרבה יותר מדי דברים שאף אחד לא התכוון לומר בקול.',
@@ -101,6 +109,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-drama', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'the-drama', wide: 'the-drama', focus: '50% 20%',
     lines: ['הדרמה'], subtitle: 'סרט שמפרק את רעיון הזוגיות המושלמת',
     summary: 'זנדאיה ורוברט פטינסון מובילים סרט שמפרק את רעיון הזוגיות המושלמת, ומוכיח שלפעמים הסוד הגדול הוא רק תחילת הסיפור.',
     deck: 'זנדאיה ורוברט פטינסון מובילים סרט שמפרק את רעיון הזוגיות המושלמת, ומוכיח שלפעמים הסוד הגדול הוא רק תחילת הסיפור.',
@@ -112,6 +121,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'paper-tiger', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'paper-tiger', wide: 'paper-tiger', focus: '50% 20%',
     lines: ['נמר של נייר'], subtitle: 'החלטות קטנות הופכות לאסון גדול',
     summary: 'ג׳יימס גריי חוזר לניו יורק של שנות השמונים עם מותחן משפחתי מחוספס, שבו החלטות קטנות הופכות לאסון גדול.',
     deck: 'ג׳יימס גריי חוזר לניו יורק של שנות השמונים עם מותחן משפחתי מחוספס, שבו החלטות קטנות הופכות לאסון גדול.',
@@ -123,6 +133,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'two-prosecutors', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'two-prosecutors', wide: 'two-prosecutors', focus: '50% 20%',
     lines: ['שני תובעים'], subtitle: 'אדם שמנסה לעשות את הדבר הנכון',
     summary: 'דרמה היסטורית קפואה על אדם שמנסה לעשות את הדבר הנכון בתוך מערכת שנבנתה כדי למנוע זאת.',
     deck: 'דרמה היסטורית קפואה על אדם שמנסה לעשות את הדבר הנכון בתוך מערכת שנבנתה כדי למנוע זאת.',
@@ -134,6 +145,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'one-battle-after-another', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: 'one-battle-after-another', wide: 'one-battle-after-another', focus: '64% 20%',
     lines: ['קרב רודף קרב'], subtitle: 'מסע כאוטי, מצחיק ומסוכן בתוך אמריקה מפולגת',
     summary: 'פול תומאס אנדרסון יוצא למסע כאוטי, מצחיק ומסוכן בתוך אמריקה מפולגת, ומוכיח שגם סרט פעולה יכול להיות אישי מאוד.',
     deck: 'פול תומאס אנדרסון יוצא למסע כאוטי, מצחיק ומסוכן בתוך אמריקה מפולגת, ומוכיח שגם סרט פעולה יכול להיות אישי מאוד.',
@@ -145,6 +157,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'warfare', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: 'warfare', wide: 'warfare', focus: '48% 20%',
     lines: ['לוחמה'], subtitle: 'כאוס מלחמתי שבו הישרדות היא הסיפור כולו',
     summary: 'אלכס גרלנד וריי מנדוזה מוותרים על ההירואיות ומכניסים אותנו לכאוס מלחמתי שבו הישרדות היא הסיפור כולו.',
     deck: 'אלכס גרלנד וריי מנדוזה מוותרים על ההירואיות ומכניסים אותנו לכאוס מלחמתי שבו הישרדות היא הסיפור כולו.',
@@ -156,6 +169,7 @@ export const reviews: Article[] = [
   },
   {
     slug: '28-years-later', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: '28-years-later', wide: '28-years-later', focus: '50% 20%',
     lines: ['28 שנים אחרי'], subtitle: 'דני בויל חוזר לעולם הנגוע',
     summary: 'דני בויל חוזר לעולם הנגוע, אבל הפעם השאלה היא לא רק מי שרד, אלא איזה עולם בחרנו לבנות אחרי האסון.',
     deck: 'דני בויל חוזר לעולם הנגוע, אבל הפעם השאלה היא לא רק מי שרד, אלא איזה עולם בחרנו לבנות אחרי האסון.',
@@ -167,6 +181,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-mastermind', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'the-mastermind', wide: 'the-mastermind', focus: '48% 20%',
     lines: ['המוח'], subtitle: 'קלי רייכארדט לוקחת סיפור שוד אמנות',
     summary: 'קלי רייכארדט לוקחת סיפור שוד אמנות והופכת אותו לדיוקן שקט של אדם שמגלה שהוא פחות מוכשר מכפי שחשב.',
     deck: 'קלי רייכארדט לוקחת סיפור שוד אמנות והופכת אותו לדיוקן שקט של אדם שמגלה שהוא פחות מוכשר מכפי שחשב.',
@@ -178,6 +193,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-secret-agent', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: 'the-secret-agent', wide: 'the-secret-agent', focus: '50% 20%',
     lines: ['הסוכן החשאי'], subtitle: 'פסיפס על זיכרון, פחד וחיים תחת שלטון אלים',
     summary: 'מותחן פוליטי שמתחיל בסיפור של אדם במנוסה והופך לפסיפס על זיכרון, פחד וחיים תחת שלטון אלים.',
     deck: 'מותחן פוליטי שמתחיל בסיפור של אדם במנוסה והופך לפסיפס על זיכרון, פחד וחיים תחת שלטון אלים.',
@@ -189,6 +205,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'sound-of-falling', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'sound-of-falling', wide: 'sound-of-falling', focus: '56% 20%',
     lines: ['צליל הנפילה'], subtitle: 'ארבעה דורות של נשים, בית אחד',
     summary: 'ארבעה דורות של נשים, בית אחד וזיכרונות שמסרבים להישאר בעבר. סרט תובעני, מהפנט ולא תמיד קל לפענוח.',
     deck: 'ארבעה דורות של נשים, בית אחד וזיכרונות שמסרבים להישאר בעבר. סרט תובעני, מהפנט ולא תמיד קל לפענוח.',
@@ -200,6 +217,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'marty-supreme', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'yotam-eliraz', final: true,
+    still: 'marty-supreme', wide: 'marty-supreme', focus: '66% 20%',
     lines: ['מרטי סופרים'], subtitle: 'טימותי שאלאמה מוביל סרט אנרגטי על שאפתנות',
     summary: 'טימותי שאלאמה מוביל סרט אנרגטי על שאפתנות, אגו והמרחק שבין הרצון להיות מישהו לבין היכולת להיות אדם.',
     deck: 'טימותי שאלאמה מוביל סרט אנרגטי על שאפתנות, אגו והמרחק שבין הרצון להיות מישהו לבין היכולת להיות אדם.',
@@ -211,6 +229,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'sorry-baby', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
+    still: 'sorry-baby', wide: 'sorry-baby', focus: '46% 20%',
     lines: ['סליחה, בייבי'], subtitle: 'סרט בכורה מצחיק, כואב ומדויק',
     summary: 'אווה ויקטור יוצרת סרט בכורה מצחיק, כואב ומדויק על הדרך שבה ממשיכים לחיות אחרי שמשהו בחיים משתנה ללא תקנה.',
     deck: 'אווה ויקטור יוצרת סרט בכורה מצחיק, כואב ומדויק על הדרך שבה ממשיכים לחיות אחרי שמשהו בחיים משתנה ללא תקנה.',
@@ -222,6 +241,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'sentimental-value', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'sentimental-value', wide: 'sentimental-value', focus: '50% 20%',
     lines: ['ערך סנטימנטלי'], subtitle: 'יואכים טרייר חוזר אל המשפחה',
     summary: 'יואכים טרייר חוזר אל המשפחה, הזיכרון והפצעים הישנים, ומגיש דרמה אינטימית על אמנות ועל הדברים שאיננו מצליחים לומר.',
     deck: 'יואכים טרייר חוזר אל המשפחה, הזיכרון והפצעים הישנים, ומגיש דרמה אינטימית על אמנות ועל הדברים שאיננו מצליחים לומר.',
@@ -233,6 +253,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'train-dreams', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
+    still: 'train-dreams', wide: 'train-dreams', focus: '52% 20%',
     lines: ['חלומות רכבת'], subtitle: 'דיוקן שקט של אדם פשוט בעולם שמשתנה',
     summary: 'דיוקן שקט של אדם פשוט בעולם שמשתנה במהירות, שמוצא יופי דווקא במה שנראה בתחילה חסר חשיבות.',
     deck: 'דיוקן שקט של אדם פשוט בעולם שמשתנה במהירות, שמוצא יופי דווקא במה שנראה בתחילה חסר חשיבות.',

@@ -61,15 +61,14 @@ interface PictureNote {
   color?: boolean
 }
 
-/** Caption and credit of every `wide` picture. New ones need an entry here. */
+/** Caption and credit of the `wide` pictures. Without an entry the picture is a still of the film, in color. */
 const pictureNotes: Record<string, PictureNote> = {
   projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה' },
-  odyssey: { caption: 'ספינה מפליגה מול הר געש ומערבולת', credit: 'הדמיה', creditLabel: 'איור', color: true },
 }
 
 export function heroPhoto(article: Article) {
   const credit = 'הדמיה'
-  if (article.wide) return { ...featureSources(article.wide), ...pictureNotes[article.wide] }
+  if (article.wide) return { ...featureSources(article.wide), ...(pictureNotes[article.wide] ?? { caption: `מתוך ${article.lines.join(' ')}`, color: true }) }
   if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
   const { photo, caption } = sectionPhoto[article.section]
   return { ...featureSources(photo), caption, credit }

@@ -9,7 +9,8 @@ import { pages, redirects, site } from '../src/content/site.ts'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(join(dist, 'index.html'), 'utf8')
-const root = site.origin + (process.env.BASE_PATH ?? '/last-frame/')
+// On GitHub the address comes from the Pages settings, so it follows a change of domain.
+const root = (process.env.SITE_ORIGIN || site.origin) + (process.env.BASE_PATH ?? '/last-frame/')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function render({ path, title, description = site.description, type = 'website', internal = false }) {

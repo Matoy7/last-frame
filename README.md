@@ -46,10 +46,10 @@ Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an
 - The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS, unless their note in `pictureNotes` has `color`.
 - New landscape pictures go in `src/assets/features` as `name-720.webp` and `name-1440.webp`.
 - Reviews are in `src/content/reviews.ts`. `deck` is the subtitle, the closing quote is the highlighted sentence. A review without pictures shows empty areas; to fill them add `still` (portrait, `stills/name-564` and `-1128`) and `wide` (landscape, `features/name-720`, `-1440` and optionally `-2400`). Stars appear only when a review has `scores` (`src/content/rating.ts`). Finished articles are marked `final`. The rest are sample copy and say so.
-- Every `wide` picture needs a caption and credit in `pictureNotes` (`src/content/images.ts`). An optional `name-2400.webp` keeps it sharp on large screens.
+- A `wide` picture of a review is captioned as a still of the film. Others need a caption and credit in `pictureNotes` (`src/content/images.ts`). An optional `name-2400.webp` keeps it sharp on large screens.
 - Comments are samples from `src/content/comments.ts`. New comments and likes are kept in the visitor's browser only; a shared discussion needs a comments service. Real reviews never show sample comments.
 
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds, deploys to GitHub Pages and checks that the site answers.
-The repository needs **Settings → Pages → Source: GitHub Actions**. The base path is taken from the Pages settings, so a custom domain only needs `origin` in `src/content/site.ts` updated, for link previews.
+The repository needs **Settings → Pages → Source: GitHub Actions**. The base path is taken from the Pages settings, and so is the address in link previews. `origin` in `src/content/site.ts` is used for local builds only.
