@@ -44,13 +44,10 @@ export function AboutPage() {
         </h2>
         <ul>
           {(Object.keys(reviewers) as ReviewerId[]).map((id) => {
-            const { name, role, bio } = reviewers[id]
+            const { name, bio } = reviewers[id]
             return (
               <li key={id} className="member">
-                <div className="member__name">
-                  <h3>{name}</h3>
-                  <p>{role}</p>
-                </div>
+                <h3 className="member__name">{name}</h3>
                 <p className="member__bio">{bio}</p>
                 <img className="member__portrait" src={portraitUrl(id)} width={384} height={352} alt="" loading="lazy" />
               </li>

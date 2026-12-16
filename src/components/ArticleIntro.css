@@ -57,10 +57,6 @@
   width: 100%;
 }
 
-.article-intro__meta .reviewer__text {
-  text-align: start;
-}
-
 .article-intro__meta > p {
   display: flex;
   align-items: center;

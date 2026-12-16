@@ -66,12 +66,6 @@
   font: var(--type-heading);
 }
 
-.member__name p {
-  margin-top: var(--space-half);
-  color: var(--color-orange);
-  font: var(--type-label);
-}
-
 .member__bio {
   grid-area: bio;
   max-width: 560px;
