@@ -5,9 +5,7 @@
 }
 
 @media (min-width: 1024px) {
-  /* New reviews on the left, opinions on the right, as in the design. */
   .topics-grid {
-    direction: ltr;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

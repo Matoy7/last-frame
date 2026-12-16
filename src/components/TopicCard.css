@@ -1,7 +1,6 @@
 .topic {
   --line: color-mix(in srgb, var(--color-ink) 24%, transparent);
   --pad: var(--space-2);
-  direction: rtl;
   display: flex;
   flex-direction: column;
   padding: var(--space-1) var(--pad);
