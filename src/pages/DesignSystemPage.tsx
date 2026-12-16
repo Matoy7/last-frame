@@ -173,8 +173,12 @@ export default function DesignSystemPage() {
           <div>
             <h3>כפתור</h3>
             <button type="button" className="button">
-              המשך קריאה
+              הוסיפו תגובה
             </button>
+          </div>
+          <div>
+            <h3>תגית</h3>
+            <p className="tag">דעה</p>
           </div>
           <div>
             <h3>דירוג</h3>

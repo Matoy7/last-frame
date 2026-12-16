@@ -19,14 +19,13 @@ export function Spotlight({ article }: { article: Article }) {
         />
       )}
       <div className="spotlight__content">
-        <p className="spotlight__kicker">{article.kicker}</p>
+        <p className="tag">{article.kicker}</p>
         <h2 id="spotlight-title" className="spotlight__title">
-          {article.lines.join(' ')}
+          <Link to={articlePath(article)} className="spotlight__link">
+            {article.lines.join(' ')}
+          </Link>
         </h2>
         <p className="spotlight__deck">{article.deck}</p>
-        <Link to={articlePath(article)} className="button spotlight__button" aria-describedby="spotlight-title">
-          המשך קריאה
-        </Link>
       </div>
     </section>
   )

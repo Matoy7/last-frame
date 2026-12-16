@@ -21,3 +21,13 @@
   background: var(--color-ink);
   border-color: var(--color-ink);
 }
+
+/* Names the kind of piece on a picture card. */
+.tag {
+  width: fit-content;
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--color-orange);
+  color: var(--color-white);
+  font: var(--type-label);
+}
