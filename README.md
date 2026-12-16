@@ -45,7 +45,7 @@ Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an
 - `body` is a list: a plain string is a paragraph (links are written `[text](/path)`), and `{ type: 'heading' | 'quote' | 'image' }` blocks cover the rest. An image as the last block closes the article.
 - The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS.
 - New landscape pictures go in `src/assets/features` as `name-720.webp` and `name-1440.webp`.
-- Reviews of real films are in `src/content/reviews.ts`. They need `scores`, `checked` and `sources`: the stars are the plain average of the scores (`src/content/rating.ts`), and the page lists both under the review. Every other article is sample copy and says so.
+- Reviews of real films are in `src/content/reviews.ts`. They need `scores`, `checked` and `sources`: the stars are the plain average of the scores (`src/content/rating.ts`), and both stay in the code, not on the page. Every other article is sample copy and says so.
 - Photographs from outside need a caption, photographer, licence and link in `photoCredits` (`src/content/images.ts`).
 - Comments are samples from `src/content/comments.ts`. New comments and likes are kept in the visitor's browser only; a shared discussion needs a comments service. Real reviews never show sample comments.
 
