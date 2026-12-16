@@ -7,11 +7,6 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--color-line);
-  filter: grayscale(1);
-}
-
-.article-photo--color img {
-  filter: none;
 }
 
 .article-photo figcaption {

@@ -43,7 +43,7 @@ All values live in `src/styles/tokens.css` and are the same on phones and deskto
 Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an entry to `src/content/articles.ts`. The film or event name goes in `lines` and the line that describes it on the cards in `subtitle`. The article page itself shows only the title and the `deck`.
 
 - `body` is a list: a plain string is a paragraph (links are written `[text](/path)`, bold `**text**`), and `{ type: 'heading' | 'quote' | 'image' }` blocks cover the rest. An image as the last block closes the article.
-- The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS, unless their note in `pictureNotes` has `color`.
+- The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section.
 - New landscape pictures go in `src/assets/features` as `name-720.webp` and `name-1440.webp`.
 - Reviews are in `src/content/reviews.ts`. `deck` is the subtitle, the closing quote is the highlighted sentence. A review without pictures shows empty areas; to fill them add `still` (portrait, `stills/name-564` and `-1128`) and `wide` (landscape, `features/name-720`, `-1440` and optionally `-2400`). Stars appear only when a review has `scores` (`src/content/rating.ts`). Finished articles are marked `final`. The rest are sample copy and say so.
 - A `wide` picture of a review is captioned as a still of the film. Others need a caption and credit in `pictureNotes` (`src/content/images.ts`). An optional `name-2400.webp` keeps it sharp on large screens.

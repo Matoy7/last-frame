@@ -13,14 +13,12 @@ interface Props {
   /** Full-bleed picture that opens the article. */
   hero?: boolean
   focus?: string
-  /** Keeps the picture's own colours. */
-  color?: boolean
 }
 
-/** Picture with its caption and credit, in black and white unless `color` is set. */
-export function ArticlePhoto({ caption, credit, creditLabel = 'צילום', creditUrl, hero = false, focus, color = false, ...image }: Props) {
+/** Picture with its caption and credit. */
+export function ArticlePhoto({ caption, credit, creditLabel = 'צילום', creditUrl, hero = false, focus, ...image }: Props) {
   return (
-    <figure className={`article-photo${hero ? ' article-photo--hero' : ''}${color ? ' article-photo--color' : ''}`}>
+    <figure className={`article-photo${hero ? ' article-photo--hero' : ''}`}>
       <img
         {...image}
         alt={caption}

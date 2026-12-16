@@ -57,18 +57,21 @@ interface PictureNote {
   creditUrl?: string
   /** Replaces the word before the credit, for pictures that are not photographs. */
   creditLabel?: string
-  /** Shown in its own colours at the top of the article, not in black and white. */
-  color?: boolean
 }
 
-/** Caption and credit of the `wide` pictures. Without an entry the picture is a still of the film, in color. */
+/** Caption and credit of the `wide` pictures. Without an entry the picture is a still of the film. */
 const pictureNotes: Record<string, PictureNote> = {
   projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה' },
+  haifa: { caption: 'הקרנה תחת כיפת השמיים על הכרמל', credit: 'הדמיה' },
+  jerusalem: { caption: 'ערב פתיחה למרגלות חומות העיר העתיקה', credit: 'הדמיה' },
+  cannes: { caption: 'השטיח האדום מול מפרץ קאן', credit: 'הדמיה' },
+  'sci-fi': { caption: 'אסטרונאוט על כוכב לכת מדברי', credit: 'הדמיה' },
+  'coming-of-age': { caption: 'סוף הקיץ, על הגבעה שמעל העיירה', credit: 'הדמיה' },
 }
 
 export function heroPhoto(article: Article) {
   const credit = 'הדמיה'
-  if (article.wide) return { ...featureSources(article.wide), ...(pictureNotes[article.wide] ?? { caption: `מתוך ${article.lines.join(' ')}`, color: true }) }
+  if (article.wide) return { ...featureSources(article.wide), ...(pictureNotes[article.wide] ?? { caption: `מתוך ${article.lines.join(' ')}` }) }
   if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
   const { photo, caption } = sectionPhoto[article.section]
   return { ...featureSources(photo), caption, credit }
