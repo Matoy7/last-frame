@@ -9,7 +9,8 @@
   color: var(--color-white);
 }
 
-.featured-review img {
+.featured-review img,
+.featured-review__empty {
   display: block;
   width: 100%;
   height: auto;

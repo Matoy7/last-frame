@@ -81,7 +81,8 @@
   text-wrap: balance;
 }
 
-.rows__row img {
+.rows__row img,
+.rows__empty {
   flex: none;
   width: min(48%, 216px);
   height: auto;

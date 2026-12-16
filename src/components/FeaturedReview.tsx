@@ -9,15 +9,19 @@ export function FeaturedReview({ article, priority }: { article: Article; priori
   return (
     <article>
       <Link to={articlePath(article)} className="featured-review">
-        <img
-          {...stillSources(article.still!)}
-          sizes="100vw"
-          width={1128}
-          height={1728}
-          alt=""
-          fetchPriority={priority ? 'high' : 'low'}
-          style={{ objectPosition: article.focus }}
-        />
+        {article.still ? (
+          <img
+            {...stillSources(article.still)}
+            sizes="100vw"
+            width={1128}
+            height={1728}
+            alt=""
+            fetchPriority={priority ? 'high' : 'low'}
+            style={{ objectPosition: article.focus }}
+          />
+        ) : (
+          <div className="featured-review__empty empty-picture" />
+        )}
         <div className="featured-review__content">
           <p className="featured-review__label">{article.kicker}</p>
           <h2>{articleTitle(article)}</h2>

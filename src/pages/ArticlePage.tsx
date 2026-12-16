@@ -4,7 +4,7 @@ import { ArticleIntro } from '../components/ArticleIntro.tsx'
 import { ArticlePhoto } from '../components/ArticlePhoto.tsx'
 import { Comments } from '../components/Comments.tsx'
 import { findArticle, isSample } from '../content/articles.ts'
-import { heroPhoto } from '../content/images.ts'
+import { awaitsPicture, heroPhoto } from '../content/images.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 import './ArticlePage.css'
 
@@ -16,7 +16,13 @@ export function ArticlePage() {
   return (
     <div className="article-page">
       <article>
-        <ArticlePhoto hero {...heroPhoto(article)} focus={article.focus} sizes="100vw" />
+        {awaitsPicture(article) ? (
+          <div className="article-photo article-photo--hero">
+            <div className="article-photo__empty empty-picture" />
+          </div>
+        ) : (
+          <ArticlePhoto hero {...heroPhoto(article)} focus={article.focus} sizes="100vw" />
+        )}
         <ArticleIntro article={article} />
         <ArticleBody blocks={article.body} />
         {isSample(article) && (

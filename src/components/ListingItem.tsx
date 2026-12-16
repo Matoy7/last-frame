@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, cardTitle, type Article } from '../content/articles.ts'
-import { listingPhoto } from '../content/images.ts'
+import { awaitsPicture, listingPhoto } from '../content/images.ts'
 import { Byline } from './Byline.tsx'
 import './ListingItem.css'
 
@@ -13,14 +13,16 @@ export function ListingItem({ article, priority = false }: { article: Article; p
         <p className="listing-item__summary">{article.summary}</p>
         <Byline id={article.reviewer} />
       </div>
-      <div className="listing-item__picture">
-        <img
-          {...listingPhoto(article)}
-          sizes="(min-width: 1344px) 240px, (min-width: 1024px) 20vw, (min-width: 640px) 40vw, 100vw"
-          alt=""
-          loading={priority ? undefined : 'lazy'}
-          style={{ objectPosition: article.focus }}
-        />
+      <div className={`listing-item__picture${awaitsPicture(article) ? ' empty-picture' : ''}`}>
+        {!awaitsPicture(article) && (
+          <img
+            {...listingPhoto(article)}
+            sizes="(min-width: 1344px) 240px, (min-width: 1024px) 20vw, (min-width: 640px) 40vw, 100vw"
+            alt=""
+            loading={priority ? undefined : 'lazy'}
+            style={{ objectPosition: article.focus }}
+          />
+        )}
       </div>
     </Link>
   )

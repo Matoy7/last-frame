@@ -21,6 +21,9 @@ export function featureSources(name: string) {
   return { src: large, srcSet: `${small} 720w, ${large} 1440w${huge ? `, ${huge} 2400w` : ''}` }
 }
 
+/** Reviews wait for their own picture: nothing stands in for it. */
+export const awaitsPicture = (a: Article) => a.section === 'reviews' && !a.still && !a.wide && !a.thumb
+
 export function thumbUrl(article: Article): string | undefined {
   if (article.thumb) return thumbs[`../assets/thumbs/${article.thumb}.webp`]
   if (article.wide) return features[`../assets/features/${article.wide}-720.webp`]
@@ -62,8 +65,6 @@ interface PictureNote {
 const pictureNotes: Record<string, PictureNote> = {
   projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה' },
   odyssey: { caption: 'ספינה מפליגה מול הר געש ומערבולת', credit: 'הדמיה', creditLabel: 'איור', color: true },
-  backrooms: { caption: 'המסדרונות הצהובים שלא נגמרים', credit: 'הדמיה', creditLabel: 'איור', color: true },
-  'toy-story': { caption: 'ג׳סי ואמילי', credit: 'פיקסאר', creditLabel: 'תמונה', color: true },
 }
 
 export function heroPhoto(article: Article) {

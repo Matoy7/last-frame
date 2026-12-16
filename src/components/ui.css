@@ -44,3 +44,8 @@
   margin-top: var(--space-2);
   font: var(--type-text);
 }
+
+/* The area of a picture that has not arrived yet, in the size of the picture. */
+.empty-picture {
+  background: var(--color-line);
+}

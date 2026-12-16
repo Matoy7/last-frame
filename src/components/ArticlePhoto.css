@@ -25,7 +25,8 @@
   margin-inline: calc(50% - 50vw);
 }
 
-.article-photo--hero img {
+.article-photo--hero img,
+.article-photo__empty {
   aspect-ratio: 5 / 4;
 }
 
@@ -37,7 +38,8 @@
 }
 
 @media (min-width: 640px) {
-  .article-photo--hero img {
+  .article-photo--hero img,
+  .article-photo__empty {
     aspect-ratio: 2 / 1;
     /* Leaves the caption and the start of the headline in view on laptop screens. */
     max-height: max(480px, 100svh - 200px);

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, cardText, cardTitle, type Topic } from '../content/articles.ts'
-import { thumbUrl } from '../content/images.ts'
+import { awaitsPicture, thumbUrl } from '../content/images.ts'
 import { Byline } from './Byline.tsx'
 import { topicArt } from './Illustrations.tsx'
 import './TopicRows.css'
@@ -27,7 +27,11 @@ export function TopicRows({ topic }: { topic: Topic }) {
                 <p>{cardText(a)}</p>
                 <Byline id={a.reviewer} />
               </div>
-              <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
+              {awaitsPicture(a) ? (
+                <span className="rows__empty empty-picture" />
+              ) : (
+                <img src={thumbUrl(a)} alt="" width={348} height={280} loading="lazy" />
+              )}
             </Link>
           </li>
         ))}

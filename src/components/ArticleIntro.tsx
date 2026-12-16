@@ -35,7 +35,7 @@ export function ArticleIntro({ article }: { article: Article }) {
         </p>
         <p>
           <ClockIcon />
-          {article.minutes} דקות קריאה
+          {article.minutes === 1 ? 'דקת קריאה' : `${article.minutes} דקות קריאה`}
         </p>
       </div>
     </header>
