@@ -30,7 +30,7 @@ export const reviews: Article[] = [
     ],
   },
   {
-    slug: 'backrooms', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'dana-sela',
+    slug: 'backrooms', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'dana-ben-horin',
     still: 'backrooms', wide: 'backrooms', lines: ['באקרומס'], subtitle: 'אדריכל כושל בתוך מבנה שאיש לא תכנן',
     summary: 'סרט הביכורים של קיין פרסונס הופך תמונת אינטרנט למבוך של ממש. החלל מדויק להפליא, והתסריט ממהר להסביר את מה שהקירות כבר אמרו.',
     deck: 'קיין פרסונס בונה את המבוך המטריד של השנה ממסדרונות, טפטים ונורות פלורסנט. הבעיה מתחילה כשהדמויות מפרשות אותו בקול.',
@@ -54,7 +54,7 @@ export const reviews: Article[] = [
     ],
   },
   {
-    slug: 'toy-story-5', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'yael-bar-on',
+    slug: 'toy-story-5', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'anat-sade',
     focus: '66% 50%', still: 'toy-story', wide: 'toy-story', lines: ['צעצוע של סיפור 5'], subtitle: 'ג׳סי כבר יודעת איך זה נגמר',
     summary: 'בובה שכבר נשכחה פעם אחת רואה את זה קורה שוב, הפעם מול מסך. סרט עמוס מדי, עם לב אחד ברור ועם בוקרת שמחזיקה את כולו.',
     deck: 'טאבלט בצורת צפרדע נכנס לחדר של בוני, והצעצועים מרגישים את הקור. מי שמבינה ראשונה מה עומד לקרות היא ג׳סי, כי לה זה כבר קרה.',

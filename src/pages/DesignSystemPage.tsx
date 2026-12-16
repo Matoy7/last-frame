@@ -188,8 +188,8 @@ export default function DesignSystemPage() {
           </div>
           <div>
             <h3>כותב</h3>
-            <ReviewerProfile id="dana-sela" />
-            <Byline id="dana-sela" />
+            <ReviewerProfile id="dana-ben-horin" />
+            <Byline id="dana-ben-horin" />
           </div>
           <div>
             <h3>חיצי קרוסלה</h3>

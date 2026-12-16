@@ -87,7 +87,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'end-of-season', date: '2026-12-10', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 6, reviewer: 'yael-bar-on', rating: 4,
+    slug: 'end-of-season', date: '2026-12-10', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 6, reviewer: 'anat-sade', rating: 4,
     focus: '50% 12%', still: 'end-of-season', lines: ['סוף העונה'], subtitle: 'פרידה שקטה מול הים',
     summary: 'עיירת חוף מתרוקנת לקראת החורף, ומי שנשאר צריך להחליט אם הוא נשאר מבחירה. דרמה על המתנה וויתור, שבה הרוח והים מדברים במקום הדמויות.',
     deck: 'עיירת חוף מתרוקנת לקראת החורף, וסרט אחד בוחר להישאר. דרמה שקטה על המתנה, ויתור והקלה.',
@@ -100,7 +100,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'until-he-returns', date: '2026-12-06', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 7, reviewer: 'dana-sela', rating: 4,
+    slug: 'until-he-returns', date: '2026-12-06', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 7, reviewer: 'dana-ben-horin', rating: 4,
     focus: '50% 12%', still: 'until-he-returns', lines: ['עד שיחזור'], subtitle: 'סרט נוגע, בוגר ומטלטל',
     summary: 'אישה עומדת ליד חלון ומחכה, והשתיקה הופכת לדמות נוספת בבית. דרמה ישראלית מאופקת שבוטחת בקהל שלה ובכוחן של מחוות קטנות.',
     deck: 'דרמה ישראלית מאופקת שבוטחת בקהל שלה, ונותנת לשתיקות לעשות את העבודה.',
@@ -127,7 +127,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'close-to-me', date: '2026-11-22', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 8, reviewer: 'yael-bar-on', rating: 4,
+    slug: 'close-to-me', date: '2026-11-22', section: 'reviews', categories: ['israeli'], kicker: 'ביקורת', minutes: 8, reviewer: 'anat-sade', rating: 4,
     focus: '50% 12%', still: 'close-to-me', lines: ['קרוב אליי'], subtitle: 'דרמה ישראלית קטנה עם לב גדול',
     summary: 'מעט דמויות, מעט לוקיישנים והרבה תשומת לב. הצילום נצמד לפנים ולאור הטבעי, והסרט מתבונן בגיבורה שלו בלי למהר ובלי לשפוט.',
     deck: 'מעט דמויות, מעט לוקיישנים והרבה תשומת לב. סרט שמתבונן בגיבורה שלו בלי למהר ובלי לשפוט.',
@@ -152,7 +152,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'haifa-what-to-see', date: '2026-09-20', section: 'events', kicker: 'סקירה', minutes: 6, reviewer: 'dana-sela',
+    slug: 'haifa-what-to-see', date: '2026-09-20', section: 'events', kicker: 'סקירה', minutes: 6, reviewer: 'dana-ben-horin',
     photo: 'premiere', lines: ['פסטיבל חיפה 2026'], subtitle: 'כל מה שכדאי לראות',
     summary: 'עשרות סרטים, מעט ימים, והחשש לפספס את הסרט שכולם ידברו עליו. כך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
     deck: 'עשרות סרטים, מעט ימים. איך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
@@ -165,7 +165,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'דעה', minutes: 8, reviewer: 'yael-bar-on',
+    slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'דעה', minutes: 8, reviewer: 'anat-sade',
     photo: 'premiere', lines: ['איך ברבי שינה את', 'תעשיית הקולנוע?'], cardTitle: 'מהפכת ברבי', teaser: 'איך סרט אחד שינה את התעשייה',
     summary: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי של יוצרת? על קהל שמגיע בשביל רעיון ולא רק בשביל מותג, ועל הלקח שהאולפנים בחרו ללמוד.',
     deck: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי ומובחן של יוצרת, ואיזה לקח בחרו האולפנים ללמוד ממנו?',
@@ -190,7 +190,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'small-things-like-these', date: '2026-11-18', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'dana-sela', rating: 4,
+    slug: 'small-things-like-these', date: '2026-11-18', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'dana-ben-horin', rating: 4,
     focus: '50% 45%', still: 'small-things', thumb: 'small-things', lines: ['עניינים קטנים כאלה'], subtitle: 'סרט צנוע ומדויק', teaser: 'סרט צנוע ומדויק שמדבר בלחש',
     summary: 'אדם שקט רואה משהו שאסור היה לו לראות, וצריך להחליט מה לעשות עם מה שהוא יודע. סרט מאופק שמצטבר לאט, עד שאי אפשר להסיט את המבט.',
     deck: 'אדם שקט רואה משהו שאסור היה לו לראות. סרט שמדבר בלחש על דברים שצריך לצעוק.',
@@ -201,7 +201,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'black-notebooks', date: '2026-11-08', section: 'reviews', categories: ['israeli', 'documentary'], kicker: 'ביקורת', minutes: 9, reviewer: 'yael-bar-on', rating: 5,
+    slug: 'black-notebooks', date: '2026-11-08', section: 'reviews', categories: ['israeli', 'documentary'], kicker: 'ביקורת', minutes: 9, reviewer: 'anat-sade', rating: 5,
     focus: '50% 30%', still: 'black-notebooks', thumb: 'black-notebooks', lines: ['מחברות שחורות'], subtitle: 'תיעוד מרגש ומשכנע', teaser: 'תיעוד מרגש ומשכנע שנערך כמו זיכרון',
     summary: 'חומרים אישיים שנערכים כמו זיכרון, בקפיצות ובחזרות. סרט תיעודי על קולנוע ועל משפחה, ועל הרגע שבו כבר אי אפשר להפריד ביניהם.',
     deck: 'חומרים אישיים שנערכים כמו זיכרון: בקפיצות, בחזרות, ובמבטים שמקבלים משמעות רק בדיעבד.',
@@ -225,7 +225,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'jerusalem-festival', date: '2026-07-26', section: 'events', kicker: 'סיכום', minutes: 5, reviewer: 'dana-sela',
+    slug: 'jerusalem-festival', date: '2026-07-26', section: 'events', kicker: 'סיכום', minutes: 5, reviewer: 'dana-ben-horin',
     thumb: 'jerusalem', lines: ['פסטיבל ירושלים 2026'], subtitle: 'הרגעים הגדולים', teaser: 'הסרטים, השיחות והרגעים הגדולים',
     summary: 'השיחות עם זרים על המדרגות, הוויכוחים שנמשכו עד ההקרנה הבאה והקולות החדשים של הקולנוע הישראלי. הרגעים שנשארו איתנו מהפסטיבל.',
     deck: 'הסרטים, השיחות על המדרגות והוויכוחים שנמשכו עד ההקרנה הבאה.',
@@ -249,7 +249,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'haifa-festival-guide', date: '2026-09-13', section: 'events', kicker: 'מדריך', minutes: 4, reviewer: 'yael-bar-on',
+    slug: 'haifa-festival-guide', date: '2026-09-13', section: 'events', kicker: 'מדריך', minutes: 4, reviewer: 'anat-sade',
     thumb: 'haifa', lines: ['פסטיבל חיפה'], subtitle: 'מדריך לצופים', teaser: 'מדריך לצופים בפעם הראשונה',
     summary: 'איך בונים לוח צפייה, איך בוחרים מושב ולמה חשוב להשאיר רווחים בין הסרטים. כל מה שעוזר להישאר סקרנים גם בסרט הרביעי של היום.',
     deck: 'פעם ראשונה בפסטיבל? כך בונים לוח צפייה, בוחרים מושב ונשארים סקרנים גם בסרט הרביעי.',
@@ -273,7 +273,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'charlie-chaplin', date: '2026-10-04', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 6, reviewer: 'dana-sela', final: true,
+    slug: 'charlie-chaplin', date: '2026-10-04', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 6, reviewer: 'dana-ben-horin', final: true,
     thumb: 'chaplin', lines: ['הסרטים הבולטים של', 'צ׳רלי צ׳פלין'], cardTitle: 'צ׳רלי צ׳פלין', teaser: 'הסרטים שכדאי להתחיל מהם',
     summary: 'מאחורי הנפילות והמצבים המגוחכים מסתתרים סיפורים על עוני, בדידות ואהבה. שבעה סרטים, מהילד ועד אורות הבמה, והמלצה מאיפה להתחיל.',
     deck: 'נקודות כניסה למי שעוד לא צפה, וסיבות לחזור למי שבטוח שהוא כבר מכיר.',
@@ -330,7 +330,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'coming-of-age', date: '2026-09-27', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 5, reviewer: 'yael-bar-on', final: true,
+    slug: 'coming-of-age', date: '2026-09-27', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 5, reviewer: 'anat-sade', final: true,
     thumb: 'coming-of-age', lines: ['5 סרטי התבגרות', 'שכדאי להכיר'], cardTitle: 'סרטי התבגרות', teaser: 'חמישה סרטים שכדאי להכיר',
     summary: 'הרצון להשתייך, אהבה ראשונה וחברויות שמתפרקות. חמישה סרטים, ממועדון ארוחת הבוקר ועד 400 המלקות, וחמש זוויות שונות על גיל ההתבגרות.',
     deck: 'מחוויות ראשונות, דרך אהבות נעורים ועד לרגע שבו מבינים שהילדות כבר מאחורינו.',
