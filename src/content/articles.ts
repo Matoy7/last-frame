@@ -13,7 +13,7 @@ export const sectionPath: Record<Section, string> = {
   events: '/events',
 }
 
-/** A paragraph is a plain string. Links are written [text](/path). */
+/** A paragraph is a plain string. Links are written [text](/path), bold text **like this**. */
 export type Block =
   | string
   | { type: 'heading'; text: string }
@@ -28,7 +28,7 @@ export interface Article {
   kicker: string
   /** Title broken into the lines used by the cards. */
   lines: string[]
-  /** Set in text type under the title, never joined to it with a dash. */
+  /** Line under the title on the cards, and in link previews. The article page shows the deck only. */
   subtitle?: string
   /**
    * Title on the small cards (topics, listings, search): two words, plus a number if needed.
@@ -319,7 +319,7 @@ export const articleFullTitle = (a: Article) =>
 /** Plain text of the running copy, for search. */
 export const articleText = (a: Article) =>
   a.body
-    .map((b) => (typeof b === 'string' ? b.replace(/\[(.+?)\]\(.+?\)/g, '$1') : b.type === 'image' ? b.caption : b.text))
+    .map((b) => (typeof b === 'string' ? b.replace(/\[(.+?)\]\(.+?\)/g, '$1').replaceAll('**', '') : b.type === 'image' ? b.caption : b.text))
     .join(' ')
 
 export const articlePath = (a: Article) => `/article/${a.slug}`

@@ -29,14 +29,8 @@
   text-wrap: balance;
 }
 
-.article-intro__subtitle {
-  margin-top: var(--space-1);
-  font: var(--type-subheading);
-  text-wrap: balance;
-}
-
 .article-intro__deck {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   font: var(--type-lead);
   text-wrap: pretty;
 }

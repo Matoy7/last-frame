@@ -1,13 +1,17 @@
+import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import type { Block } from '../content/articles.ts'
 import { featureSources } from '../content/images.ts'
 import { ArticlePhoto } from './ArticlePhoto.tsx'
 import './ArticleBody.css'
 
+/** **Bold** openings. */
+const withBold = (text: string) => text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+
 /** Turns [text](/path) into links. Splitting on two groups yields text, label, path, text… */
 function withLinks(text: string) {
   return text.split(/\[(.+?)\]\((.+?)\)/).map((part, i, parts) => {
-    if (i % 3 === 0) return part
+    if (i % 3 === 0) return <Fragment key={i}>{withBold(part)}</Fragment>
     if (i % 3 === 2) return null
     const to = parts[i + 1]
     return to.startsWith('/') ? (

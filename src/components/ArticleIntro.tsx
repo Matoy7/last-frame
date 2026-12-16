@@ -25,7 +25,6 @@ export function ArticleIntro({ article }: { article: Article }) {
         </ol>
       </nav>
       <h1 className="article-intro__title">{articleTitle(article)}</h1>
-      {article.subtitle && <p className="article-intro__subtitle">{article.subtitle}</p>}
       <p className="article-intro__deck">{article.deck}</p>
       {rating && <StarRating value={rating} className="article-intro__stars" />}
       <div className="article-intro__meta">
