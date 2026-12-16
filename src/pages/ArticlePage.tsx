@@ -3,7 +3,7 @@ import { ArticleBody } from '../components/ArticleBody.tsx'
 import { ArticleIntro } from '../components/ArticleIntro.tsx'
 import { ArticlePhoto } from '../components/ArticlePhoto.tsx'
 import { Comments } from '../components/Comments.tsx'
-import { findArticle } from '../content/articles.ts'
+import { findArticle, isSample } from '../content/articles.ts'
 import { heroPhoto } from '../content/images.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 import './ArticlePage.css'
@@ -19,7 +19,7 @@ export function ArticlePage() {
         <ArticlePhoto hero {...heroPhoto(article)} focus={article.focus} sizes="100vw" />
         <ArticleIntro article={article} />
         <ArticleBody blocks={article.body} />
-        {!article.scores && (
+        {isSample(article) && (
           <p className="article-page__sample">תוכן לדוגמה: הטקסט, הדירוג ושם הכותב נכתבו להמחשת העיצוב.</p>
         )}
       </article>

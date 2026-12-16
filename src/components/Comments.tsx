@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import type { Article } from '../content/articles.ts'
+import { isSample, type Article } from '../content/articles.ts'
 import { sampleComments, type Comment } from '../content/comments.ts'
 import { reviewerUrl } from '../content/images.ts'
 import { reviewers } from '../content/reviewers.ts'
@@ -123,7 +123,7 @@ export function Comments({ article }: { article: Article }) {
   const [writing, setWriting] = useState<string | null>(null)
 
   /** Invented readers never appear under a real review. */
-  const samples = article.scores ? [] : sampleComments(article)
+  const samples = isSample(article) ? sampleComments(article) : []
   const comments = [...samples, ...saved.added]
   const threads = comments.filter((c) => !c.parent)
 

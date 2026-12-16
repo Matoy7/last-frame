@@ -7,7 +7,7 @@ import type { Article } from './articles.ts'
 export const reviews: Article[] = [
   {
     slug: 'the-odyssey', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'yotam-eliraz',
-    still: 'odyssey', wide: 'odyssey', lines: ['האודיסאה'], subtitle: 'נולאן לוקח את הדרך הארוכה הביתה',
+    focus: '22% 50%', still: 'odyssey', wide: 'odyssey', lines: ['האודיסאה'], subtitle: 'נולאן לוקח את הדרך הארוכה הביתה',
     summary: 'נולאן לוקח את אחד הסיפורים העתיקים בעולם ומצלם אותו כאילו קרה באמת. סרט ענק וכבד ראש, שעובד הכי טוב כשהגיבור שלו מפסיק להיות גיבור.',
     deck: 'כמעט שלוש שעות, קיקלופ שנבנה ביד וגיבור עם מצפון לא נקי. זה קר במקומות הלא נכונים, וזה עדיין אחד הסרטים הגדולים של השנה.',
     body: [
@@ -55,7 +55,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'toy-story-5', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'yael-bar-on',
-    still: 'toy-story', wide: 'toy-story', lines: ['צעצוע של סיפור 5'], subtitle: 'ג׳סי כבר יודעת איך זה נגמר',
+    focus: '66% 50%', still: 'toy-story', wide: 'toy-story', lines: ['צעצוע של סיפור 5'], subtitle: 'ג׳סי כבר יודעת איך זה נגמר',
     summary: 'בובה שכבר נשכחה פעם אחת רואה את זה קורה שוב, הפעם מול מסך. סרט עמוס מדי, עם לב אחד ברור ועם בוקרת שמחזיקה את כולו.',
     deck: 'טאבלט בצורת צפרדע נכנס לחדר של בוני, והצעצועים מרגישים את הקור. מי שמבינה ראשונה מה עומד לקרות היא ג׳סי, כי לה זה כבר קרה.',
     body: [

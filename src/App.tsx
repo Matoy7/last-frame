@@ -56,6 +56,7 @@ export function App() {
             <Route path="/world" element={<ListingPage title="קולנוע עולמי" category="world" />} />
             <Route path="/documentary" element={<ListingPage title="דוקומנטרי" category="documentary" />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/article/israeli-coming-of-age" element={<Navigate to="/article/coming-of-age" replace />} />
             <Route path="/article/:slug" element={<ArticlePage />} />
             <Route
               path="/design-system"

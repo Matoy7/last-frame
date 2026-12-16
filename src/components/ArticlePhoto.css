@@ -10,6 +10,10 @@
   filter: grayscale(1);
 }
 
+.article-photo--color img {
+  filter: none;
+}
+
 .article-photo figcaption {
   margin-top: var(--space-1);
   color: var(--color-grey);

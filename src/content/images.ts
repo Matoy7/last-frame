@@ -16,7 +16,9 @@ export function stillSources(name: string) {
 export function featureSources(name: string) {
   const small = features[`../assets/features/${name}-720.webp`]
   const large = features[`../assets/features/${name}-1440.webp`]
-  return { src: large, srcSet: `${small} 720w, ${large} 1440w` }
+  // Optional, for pictures sharp enough to fill a large or dense screen.
+  const huge = features[`../assets/features/${name}-2400.webp`]
+  return { src: large, srcSet: `${small} 720w, ${large} 1440w${huge ? `, ${huge} 2400w` : ''}` }
 }
 
 export function thumbUrl(article: Article): string | undefined {
@@ -46,20 +48,27 @@ const sectionPhoto: Record<Section, { photo: string; caption: string }> = {
   opinion: { photo: 'archive', caption: 'גלילי פילם בארכיון' },
 }
 
-/**
- * Photographs from outside, toned and cropped for the site: subject, photographer and licence.
- * They show the world of the film, not the film. New ones need an entry here.
- */
-const photoCredits: Record<string, { caption: string; credit: string; creditUrl: string }> = {
-  projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה', creditUrl: '' },
-  odyssey: { caption: 'ים סוער מול חוף סלעי', credit: 'George Hiles, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Rough_ocean_crashing_on_rocks_(Unsplash).jpg' },
-  backrooms: { caption: 'מסדרון ריק ואור בקצה', credit: 'Daniel Tseng, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Daniel_Tseng_2016_(Unsplash).jpg' },
-  'toy-story': { caption: 'דובי שנשאר בשדה', credit: 'Alex Blăjan, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Caracal,_Romania_(Unsplash_Um5EqWth3JQ).jpg' },
+interface PictureNote {
+  caption: string
+  credit?: string
+  creditUrl?: string
+  /** Replaces the word before the credit, for pictures that are not photographs. */
+  creditLabel?: string
+  /** Shown in its own colours at the top of the article, not in black and white. */
+  color?: boolean
+}
+
+/** Caption and credit of every `wide` picture. New ones need an entry here. */
+const pictureNotes: Record<string, PictureNote> = {
+  projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה' },
+  odyssey: { caption: 'ספינה מפליגה מול הר געש ומערבולת', credit: 'הדמיה', creditLabel: 'איור', color: true },
+  backrooms: { caption: 'המסדרונות הצהובים שלא נגמרים', credit: 'הדמיה', creditLabel: 'איור', color: true },
+  'toy-story': { caption: 'ג׳סי ואמילי', credit: 'פיקסאר', creditLabel: 'תמונה', color: true },
 }
 
 export function heroPhoto(article: Article) {
   const credit = 'הדמיה'
-  if (article.wide) return { ...featureSources(article.wide), ...photoCredits[article.wide] }
+  if (article.wide) return { ...featureSources(article.wide), ...pictureNotes[article.wide] }
   if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
   const { photo, caption } = sectionPhoto[article.section]
   return { ...featureSources(photo), caption, credit }

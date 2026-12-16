@@ -43,10 +43,10 @@ All values live in `src/styles/tokens.css` and are the same on phones and deskto
 Every article uses one template, `src/pages/ArticlePage.tsx`. To add one, add an entry to `src/content/articles.ts`. The film or event name goes in `lines` and the line that describes it on the cards in `subtitle`. The article page itself shows only the title and the `deck`.
 
 - `body` is a list: a plain string is a paragraph (links are written `[text](/path)`, bold `**text**`), and `{ type: 'heading' | 'quote' | 'image' }` blocks cover the rest. An image as the last block closes the article.
-- The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS.
+- The hero is the article's `wide` picture, else its `still` (aim it with `focus`), else a cinema photo for its section. Article pictures are shown in black and white by CSS, unless their note in `pictureNotes` has `color`.
 - New landscape pictures go in `src/assets/features` as `name-720.webp` and `name-1440.webp`.
-- Reviews of real films are in `src/content/reviews.ts`. They need `scores`, `checked` and `sources`: the stars are the plain average of the scores (`src/content/rating.ts`), and both stay in the code, not on the page. Every other article is sample copy and says so.
-- Photographs from outside need a caption, photographer, licence and link in `photoCredits` (`src/content/images.ts`).
+- Reviews of real films are in `src/content/reviews.ts`. They need `scores`, `checked` and `sources`: the stars are the plain average of the scores (`src/content/rating.ts`), and both stay in the code, not on the page. Other finished articles are marked `final`. The rest are sample copy and say so.
+- Every `wide` picture needs a caption and credit in `pictureNotes` (`src/content/images.ts`). An optional `name-2400.webp` keeps it sharp on large screens.
 - Comments are samples from `src/content/comments.ts`. New comments and likes are kept in the visitor's browser only; a shared discussion needs a comments service. Real reviews never show sample comments.
 
 ## Deployment
