@@ -5,13 +5,17 @@ import { featureSources } from '../content/images.ts'
 import { ArticlePhoto } from './ArticlePhoto.tsx'
 import './ArticleBody.css'
 
-/** **Bold** openings. */
-const withBold = (text: string) => text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+/** **Bold** and *italics*. Splitting on two groups yields text, bold, italics, text… */
+const withEmphasis = (text: string) =>
+  text.split(/\*\*(.+?)\*\*|\*(.+?)\*/).map((part, i) => {
+    if (i % 3 === 0 || !part) return part
+    return i % 3 === 1 ? <strong key={i}>{part}</strong> : <em key={i}>{part}</em>
+  })
 
 /** Turns [text](/path) into links. Splitting on two groups yields text, label, path, text… */
 function withLinks(text: string) {
   return text.split(/\[(.+?)\]\((.+?)\)/).map((part, i, parts) => {
-    if (i % 3 === 0) return <Fragment key={i}>{withBold(part)}</Fragment>
+    if (i % 3 === 0) return <Fragment key={i}>{withEmphasis(part)}</Fragment>
     if (i % 3 === 2) return null
     const to = parts[i + 1]
     return to.startsWith('/') ? (
