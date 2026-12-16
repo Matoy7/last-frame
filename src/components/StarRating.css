@@ -7,11 +7,20 @@
   color: var(--color-silver);
 }
 
+.stars span {
+  display: grid;
+}
+
 .stars svg {
+  grid-area: 1 / 1;
   width: var(--star);
   height: var(--star);
 }
 
 .stars .is-on {
   color: var(--color-orange);
+}
+
+.stars .is-half {
+  clip-path: inset(0 50% 0 0);
 }

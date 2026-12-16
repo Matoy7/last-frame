@@ -1,4 +1,6 @@
+import type { Rating, Scores } from './rating.ts'
 import type { ReviewerId } from './reviewers.ts'
+import { reviews } from './reviews.ts'
 
 export type Section = 'reviews' | 'opinion' | 'events'
 /** Cross-section categories listed in the footer. */
@@ -10,8 +12,6 @@ export const sectionPath: Record<Section, string> = {
   opinion: '/opinions',
   events: '/events',
 }
-
-export type Rating = 1 | 2 | 3 | 4 | 5
 
 /** A paragraph is a plain string. Links are written [text](/path). */
 export type Block =
@@ -41,7 +41,12 @@ export interface Article {
   date: string
   minutes: number
   reviewer: ReviewerId
+  /** Stars of a sample review. A real one has `scores` instead. */
   rating?: Rating
+  /** Outside scores as published, the day they were collected, and what the writer read. Set together, on real reviews only. */
+  scores?: Scores
+  checked?: string
+  sources?: { title: string; url: string }[]
   /** File name in src/assets/stills or src/assets/thumbs. */
   still?: string
   thumb?: string
@@ -61,8 +66,9 @@ export interface Article {
 }
 
 export const articles: Article[] = [
+  ...reviews,
   {
-    slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'דעה', minutes: 8, reviewer: 'uri-gal',
+    slug: 'why-we-still-go-to-the-movies', date: '2026-12-13', section: 'opinion', kicker: 'דעה', minutes: 8, reviewer: 'yotam-eliraz',
     wide: 'projector', lines: ['למה אנחנו עדיין הולכים', 'לקולנוע?'], cardTitle: 'ללכת לקולנוע', teaser: 'למה אנחנו עדיין יוצאים מהבית',
     summary: 'באולם אי אפשר לעצור או להעביר קדימה, והטלפון נשאר בכיס. מחשבות על הוויתור הקטן שהופך סרט לחוויה, ועל הצחוק שמתפשט בין זרים.',
     deck: 'בעידן של סטרימינג אינסופי, מסכים בכל מקום ותוכן זמין בלחיצת כפתור, הקולנוע עדיין מצליח לרגש, לאחד וליצור חוויה שאין לה תחליף.',
@@ -105,7 +111,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'dune-part-two', date: '2026-11-29', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 10, reviewer: 'uri-gal', rating: 5,
+    slug: 'dune-part-two', date: '2026-11-29', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 10, reviewer: 'yotam-eliraz', rating: 5,
     focus: '50% 12%', still: 'dune', lines: ['חולית: חלק שני'], subtitle: 'גדול, מרשים, ובעיקר קולנוע',
     summary: 'מתחת לקנה המידה העצום מסתתר סיפור אינטימי על אמונה ועל המחיר שלה. סרט שחושד בגיבורים שלו, וצריך מסך גדול וקהל שנושם יחד.',
     deck: 'מתחת לקנה המידה העצום מסתתר סיפור אינטימי על אמונה, ועל המחיר שלה.',
@@ -132,7 +138,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'best-israeli-films', date: '2026-12-08', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'uri-gal',
+    slug: 'best-israeli-films', date: '2026-12-08', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'yotam-eliraz',
     photo: 'theatre', lines: ['הסרטים הישראליים המצטיינים', 'של השנה'], cardTitle: 'סרטי השנה', teaser: 'הסרטים הישראליים שנשארו איתנו',
     summary: 'לא רשימה של הסרטים הטובים ביותר, אלא של אלה שחזרנו אליהם בשיחות שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
     deck: 'הסרטים שנשארו איתנו שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
@@ -170,7 +176,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'best-closing-scenes', date: '2026-12-01', section: 'opinion', kicker: 'רשימה', minutes: 7, reviewer: 'uri-gal',
+    slug: 'best-closing-scenes', date: '2026-12-01', section: 'opinion', kicker: 'רשימה', minutes: 7, reviewer: 'yotam-eliraz',
     photo: 'archive', lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'], cardTitle: 'סצנות סיום', teaser: 'עשרה סיומים שאי אפשר לשכוח',
     summary: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשר סצנות שסוגרות סיפור, פותחות אותו מחדש או משנות את כל מה שבא לפניהן. כולל ספוילרים.',
     deck: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשרה סיומים שמשנים את כל מה שבא לפניהם.',
@@ -205,7 +211,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'mission-impossible-8', date: '2026-10-25', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'uri-gal', rating: 3,
+    slug: 'mission-impossible-8', date: '2026-10-25', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 6, reviewer: 'yotam-eliraz', rating: 3,
     focus: '50% 30%', still: 'mission-impossible', thumb: 'mission-impossible', lines: ['משימה בלתי אפשרית 8'], subtitle: 'אקשן קלאסי שעובד', teaser: 'אקשן קלאסי שעובד על מסך גדול',
     summary: 'קטעי הפעולה בנויים בסבלנות, ברורים לעין ומותחים באמת. כשהסרט עוצר להסביר הוא מאבד גובה, ועדיין מספק בידור של מסך גדול.',
     deck: 'כשהסרט זז, הוא עובד. כשהוא עוצר להסביר, פחות. ועדיין, בידור של מסך גדול.',
@@ -228,7 +234,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'cannes', date: '2026-05-24', section: 'events', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'uri-gal',
+    slug: 'cannes', date: '2026-05-24', section: 'events', categories: ['world'], kicker: 'סקירה', minutes: 9, reviewer: 'yotam-eliraz',
     thumb: 'cannes', lines: ['קאן 2026'], subtitle: 'הזוכים, ההפתעות והסיפורים מאחורי הקלעים', teaser: 'הזוכים, ההפתעות ומאחורי הקלעים',
     summary: 'הקרנות בוקר מוקדמות, ויכוחים לוהטים ביציאה מהאולם וסרטים קטנים שמצאו פתאום קהל. מבט על מה שיישאר איתנו גם אחרי רשימת הזוכים.',
     deck: 'מעבר לשטיח האדום ולרשימת הזוכים: הסרטים שעשויים ללוות אותנו גם בעוד כמה שנים.',
@@ -252,7 +258,7 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'sci-fi-must-see', date: '2026-10-18', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'uri-gal',
+    slug: 'sci-fi-must-see', date: '2026-10-18', section: 'opinion', categories: ['world'], kicker: 'רשימה', minutes: 8, reviewer: 'yotam-eliraz',
     thumb: 'sci-fi', lines: ['10 סרטי המדע הבדיוני', 'שחייבים לראות'], cardTitle: 'מדע בדיוני', teaser: 'עשרה סרטים שחייבים לראות',
     summary: 'מדע בדיוני טוב לוקח פחד או תקווה של ההווה ושולח אותם לכוכב אחר. קלאסיקות שקטות לצד סרטים עמוסי אפקטים, עם רעיון אחד גדול.',
     deck: 'קלאסיקות שקטות לצד סרטים עמוסי אפקטים, ורעיון אחד גדול שמסרב להשתחרר.',
@@ -319,7 +325,7 @@ export const articleText = (a: Article) =>
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
 /** Homepage curation. */
-export const featured = pick('end-of-season', 'until-he-returns', 'dune-part-two', 'close-to-me')
+export const featured = pick('the-odyssey', 'backrooms', 'toy-story-5', 'until-he-returns')
 
 export const spotlight = pick('why-we-still-go-to-the-movies')[0]
 

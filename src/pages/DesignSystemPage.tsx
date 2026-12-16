@@ -184,7 +184,7 @@ export default function DesignSystemPage() {
           </div>
           <div>
             <h3>דירוג</h3>
-            <StarRating value={4} />
+            <StarRating value={3.5} />
           </div>
           <div>
             <h3>כותב</h3>

@@ -122,7 +122,9 @@ export function Comments({ article }: { article: Article }) {
   /** 'new' for a top-level comment, otherwise the id of the comment being answered. */
   const [writing, setWriting] = useState<string | null>(null)
 
-  const comments = [...sampleComments(article), ...saved.added]
+  /** Invented readers never appear under a real review. */
+  const samples = article.scores ? [] : sampleComments(article)
+  const comments = [...samples, ...saved.added]
   const threads = comments.filter((c) => !c.parent)
 
   const toggleLike = (id: string) =>
@@ -179,7 +181,7 @@ export function Comments({ article }: { article: Article }) {
           הוסיפו תגובה
         </button>
       )}
-      <p className="comments__note">התגובות המוצגות הן לדוגמה. תגובה שתוסיפו תישמר בדפדפן שלכם בלבד.</p>
+      <p className="comments__note">{samples.length > 0 && 'התגובות המוצגות הן לדוגמה. '}תגובה שתוסיפו תישמר בדפדפן שלכם בלבד.</p>
     </section>
   )
 }

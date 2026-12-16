@@ -6,13 +6,15 @@ interface Props {
   sizes: string
   caption: string
   credit: string
+  /** Where the picture came from. */
+  creditUrl?: string
   /** Full-bleed picture that opens the article. */
   hero?: boolean
   focus?: string
 }
 
 /** Black-and-white picture with its caption and credit. */
-export function ArticlePhoto({ caption, credit, hero = false, focus, ...image }: Props) {
+export function ArticlePhoto({ caption, credit, creditUrl, hero = false, focus, ...image }: Props) {
   return (
     <figure className={`article-photo${hero ? ' article-photo--hero' : ''}`}>
       <img
@@ -23,7 +25,7 @@ export function ArticlePhoto({ caption, credit, hero = false, focus, ...image }:
         fetchPriority={hero ? 'high' : undefined}
       />
       <figcaption>
-        {caption} <span aria-hidden="true">|</span> צילום: {credit}
+        {caption} <span aria-hidden="true">|</span> צילום: {creditUrl ? <a href={creditUrl}>{credit}</a> : credit}
       </figcaption>
     </figure>
   )

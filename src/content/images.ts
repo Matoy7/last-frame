@@ -21,16 +21,17 @@ export function featureSources(name: string) {
 
 export function thumbUrl(article: Article): string | undefined {
   if (article.thumb) return thumbs[`../assets/thumbs/${article.thumb}.webp`]
-  if (article.still) return stills[`../assets/stills/${article.still}-564.webp`]
   if (article.wide) return features[`../assets/features/${article.wide}-720.webp`]
+  if (article.still) return stills[`../assets/stills/${article.still}-564.webp`]
   return undefined
 }
 
 /** The large picture of a listing page: the same subject as on the cards, or a cinema photograph when the article has none. */
 export function listingPhoto(article: Article): { src: string; srcSet?: string } {
   if (article.thumb) return { src: thumbUrl(article)! }
+  if (article.wide) return featureSources(article.wide)
   if (article.still) return stillSources(article.still)
-  if (article.wide ?? article.photo) return featureSources((article.wide ?? article.photo)!)
+  if (article.photo) return featureSources(article.photo)
   return featureSources(sectionPhoto[article.section].photo)
 }
 
@@ -45,9 +46,20 @@ const sectionPhoto: Record<Section, { photo: string; caption: string }> = {
   opinion: { photo: 'archive', caption: 'גלילי פילם בארכיון' },
 }
 
+/**
+ * Photographs from outside, toned and cropped for the site: subject, photographer and licence.
+ * They show the world of the film, not the film. New ones need an entry here.
+ */
+const photoCredits: Record<string, { caption: string; credit: string; creditUrl: string }> = {
+  projector: { caption: 'מקרנת פילם בפעולה', credit: 'הדמיה', creditUrl: '' },
+  odyssey: { caption: 'ים סוער מול חוף סלעי', credit: 'George Hiles, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Rough_ocean_crashing_on_rocks_(Unsplash).jpg' },
+  backrooms: { caption: 'מסדרון ריק ואור בקצה', credit: 'Daniel Tseng, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Daniel_Tseng_2016_(Unsplash).jpg' },
+  'toy-story': { caption: 'דובי שנשאר בשדה', credit: 'Alex Blăjan, CC0', creditUrl: 'https://commons.wikimedia.org/wiki/File:Caracal,_Romania_(Unsplash_Um5EqWth3JQ).jpg' },
+}
+
 export function heroPhoto(article: Article) {
   const credit = 'הדמיה'
-  if (article.wide) return { ...featureSources(article.wide), caption: 'מקרנת פילם בפעולה', credit }
+  if (article.wide) return { ...featureSources(article.wide), ...photoCredits[article.wide] }
   if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
   const { photo, caption } = sectionPhoto[article.section]
   return { ...featureSources(photo), caption, credit }
