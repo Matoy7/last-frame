@@ -25,6 +25,14 @@ export function thumbUrl(article: Article): string | undefined {
   return undefined
 }
 
+/** The large picture of a listing page: the same subject as on the cards, or a cinema photograph when the article has none. */
+export function listingPhoto(article: Article): { src: string; srcSet?: string } {
+  if (article.thumb) return { src: thumbUrl(article)! }
+  if (article.still) return stillSources(article.still)
+  if (article.wide ?? article.photo) return featureSources((article.wide ?? article.photo)!)
+  return featureSources(sectionPhoto[article.section].photo)
+}
+
 export const reviewerUrl = (id: ReviewerId) => faces[`../assets/reviewers/${id}.webp`]
 
 /** Cinema photographs for articles that only have a thumbnail, which is too small for a hero. */

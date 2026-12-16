@@ -62,4 +62,8 @@
   .listing {
     column-gap: var(--space-6);
   }
+
+  .listing li {
+    padding-block: var(--space-5);
+  }
 }

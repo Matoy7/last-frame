@@ -13,12 +13,12 @@ const fallbackArt: Record<Section, typeof PopcornIllustration> = {
 
 interface Props {
   article: Article
-  /** Listing pages and search have room for the summary. The topic cards keep their short line. */
+  /** Search has room for the summary. The topic cards keep their short line. */
   summary?: boolean
   onNavigate?: () => void
 }
 
-/** Headline and thumbnail: the content item used in topic cards, listings and search. */
+/** Headline and thumbnail: the content item used in topic cards and search. */
 export function ArticleRow({ article, summary = false, onNavigate }: Props) {
   const image = thumbUrl(article)
   const Fallback = fallbackArt[article.section]

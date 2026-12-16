@@ -1,0 +1,78 @@
+/* Phones: the picture runs the full width, above the text. */
+.listing-item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+}
+
+.listing-item h2 {
+  font: var(--type-heading);
+  text-wrap: balance;
+}
+
+.listing-item__summary {
+  margin-top: var(--space-1);
+  text-wrap: pretty;
+}
+
+.listing-item .byline.byline {
+  margin-top: var(--space-1);
+}
+
+.listing-item__picture {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+.listing-item__picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* Text on the right, picture on the left. The picture is as tall as the text, and never shallower than 3:2. */
+@media (min-width: 640px) {
+  .listing-item {
+    flex-direction: row;
+    gap: var(--space-3);
+    height: 100%;
+  }
+
+  .listing-item__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .listing-item__picture {
+    flex: 0 0 42%;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
+  .listing-item__picture::before {
+    content: '';
+    display: block;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .listing-item__picture img {
+    transition: transform var(--motion-picture);
+  }
+
+  .listing-item:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  @media (hover: hover) {
+    .listing-item:hover img {
+      transform: scale(1.04);
+    }
+  }
+}

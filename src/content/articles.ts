@@ -47,6 +47,8 @@ export interface Article {
   thumb?: string
   /** Landscape picture in src/assets/features. */
   wide?: string
+  /** Cinema photograph from src/assets/features, for listing pages, when the article has no picture of its own. */
+  photo?: string
   /** Focal point of the hero picture, as a CSS object-position. */
   focus?: string
   categories?: Category[]
@@ -131,7 +133,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'best-israeli-films', date: '2026-12-08', section: 'opinion', categories: ['israeli'], kicker: 'רשימה', minutes: 5, reviewer: 'uri-gal',
-    lines: ['הסרטים הישראליים המצטיינים', 'של השנה'], cardTitle: 'סרטי השנה', teaser: 'הסרטים הישראליים שנשארו איתנו',
+    photo: 'theatre', lines: ['הסרטים הישראליים המצטיינים', 'של השנה'], cardTitle: 'סרטי השנה', teaser: 'הסרטים הישראליים שנשארו איתנו',
     summary: 'לא רשימה של הסרטים הטובים ביותר, אלא של אלה שחזרנו אליהם בשיחות שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
     deck: 'הסרטים שנשארו איתנו שבועות אחרי ההקרנה, עם מקום מיוחד להפקות העצמאיות.',
     body: [
@@ -143,7 +145,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'haifa-what-to-see', date: '2026-09-20', section: 'events', kicker: 'סקירה', minutes: 6, reviewer: 'dana-sela',
-    lines: ['פסטיבל חיפה 2026'], subtitle: 'כל מה שכדאי לראות',
+    photo: 'premiere', lines: ['פסטיבל חיפה 2026'], subtitle: 'כל מה שכדאי לראות',
     summary: 'עשרות סרטים, מעט ימים, והחשש לפספס את הסרט שכולם ידברו עליו. כך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
     deck: 'עשרות סרטים, מעט ימים. איך בוחרים בלי להילחץ, ולמה כדאי להשאיר מקום להפתעה.',
     body: [
@@ -156,7 +158,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'how-barbie-changed-cinema', date: '2026-11-15', section: 'opinion', categories: ['world'], kicker: 'דעה', minutes: 8, reviewer: 'yael-bar-on',
-    lines: ['איך ברבי שינה את', 'תעשיית הקולנוע?'], cardTitle: 'מהפכת ברבי', teaser: 'איך סרט אחד שינה את התעשייה',
+    photo: 'premiere', lines: ['איך ברבי שינה את', 'תעשיית הקולנוע?'], cardTitle: 'מהפכת ברבי', teaser: 'איך סרט אחד שינה את התעשייה',
     summary: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי של יוצרת? על קהל שמגיע בשביל רעיון ולא רק בשביל מותג, ועל הלקח שהאולפנים בחרו ללמוד.',
     deck: 'מה קורה כשסרט אולפנים גדול מקבל קול אישי ומובחן של יוצרת, ואיזה לקח בחרו האולפנים ללמוד ממנו?',
     body: [
@@ -169,7 +171,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'best-closing-scenes', date: '2026-12-01', section: 'opinion', kicker: 'רשימה', minutes: 7, reviewer: 'uri-gal',
-    lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'], cardTitle: 'סצנות סיום', teaser: 'עשרה סיומים שאי אפשר לשכוח',
+    photo: 'archive', lines: ['10 סצנות הסיום הטובות', 'ביותר בקולנוע'], cardTitle: 'סצנות סיום', teaser: 'עשרה סיומים שאי אפשר לשכוח',
     summary: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשר סצנות שסוגרות סיפור, פותחות אותו מחדש או משנות את כל מה שבא לפניהן. כולל ספוילרים.',
     deck: 'הפריים האחרון הוא הדבר שלוקחים הביתה. עשרה סיומים שמשנים את כל מה שבא לפניהם.',
     body: [
