@@ -15,8 +15,8 @@
   font: var(--type-meta);
 }
 
-/* Full-bleed hero: preserve the source image in the center and extend its
-   colors and atmosphere behind it, rather than cropping or stretching it. */
+/* Full-bleed hero: keep the complete source image centered and extend its
+   atmosphere behind it on every screen size. */
 .article-photo--hero {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
@@ -31,9 +31,10 @@
   background: #101b25;
 }
 
+/* Keep the backdrop in the visible stacking context, behind the source image. */
 .article-photo__backdrop {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: -28px;
   background-position: center;
   background-size: cover;
@@ -44,6 +45,7 @@
 
 .article-photo--hero .article-photo__media > img {
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
