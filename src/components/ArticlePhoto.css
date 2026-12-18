@@ -15,14 +15,42 @@
   font: var(--type-meta);
 }
 
+/* Full-bleed hero: preserve the source image in the center and extend its
+   colors and atmosphere behind it, rather than cropping or stretching it. */
 .article-photo--hero {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
 }
 
-.article-photo--hero img,
-.article-photo__empty {
-  aspect-ratio: 5 / 4;
+.article-photo__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101b25;
+}
+
+.article-photo__backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: -28px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(24px) brightness(0.68);
+  transform: scale(1.04);
+}
+
+.article-photo--hero .article-photo__media > img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
 }
 
 /* The caption returns to the page grid. */
@@ -32,11 +60,8 @@
   padding-inline: var(--gutter);
 }
 
-@media (min-width: 640px) {
-  .article-photo--hero img,
-  .article-photo__empty {
-    aspect-ratio: 2 / 1;
-    /* Leaves the caption and the start of the headline in view on laptop screens. */
-    max-height: max(480px, 100svh - 200px);
+@media (prefers-reduced-motion: reduce) {
+  .article-photo__backdrop {
+    filter: brightness(0.68);
   }
 }
