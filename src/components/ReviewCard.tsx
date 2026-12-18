@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { articlePath, type Article } from '../content/articles.ts'
-import { stillSources } from '../content/images.ts'
+import { featureSources, stillSources } from '../content/images.ts'
 import { ReviewerProfile } from './ReviewerProfile.tsx'
 import './ReviewCard.css'
 
@@ -22,13 +22,13 @@ export function ReviewCard({ article, priority = false }: { article: Article; pr
   return (
     <article className="review-card">
       <Link to={articlePath(article)} className="review-card__body">
-        {article.still ? (
+        {article.still || article.wide ? (
           <img
             className="review-card__still"
-            {...stillSources(article.still)}
+            {...(article.still ? stillSources(article.still) : featureSources(article.wide!))}
             sizes="(min-width: 1344px) 302px, (min-width: 1024px) 23vw, (min-width: 640px) 28vw, 76vw"
-            width={1128}
-            height={1728}
+            width={article.still ? 1128 : 1400}
+            height={article.still ? 1728 : 625}
             alt=""
             fetchPriority={priority ? 'high' : undefined}
           />
