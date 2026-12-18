@@ -443,7 +443,7 @@ export const isSample = (a: Article) => !a.scores && !a.final
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
 /** Homepage curation. Reviews here are only of films from the current year, the newest first. */
-export const featured = pick('dune-part-three', 'wild-horse-nine', 'you-can-see-everything', 'the-odyssey')
+export const featured = pick('avengers-doomsday', 'dune-part-three', 'wild-horse-nine', 'you-can-see-everything', 'the-odyssey')
 
 export const spotlight = pick('why-we-still-go-to-the-movies')[0]
 
