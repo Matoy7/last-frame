@@ -29,10 +29,26 @@
 }
 
 .review-card__still {
+  display: block;
   width: 100%;
   height: calc(100% - var(--tail) + var(--border));
   object-fit: cover;
   object-position: 50% 20%;
+}
+
+/* The picture wrapper must have a real box so its responsive source fills the card. */
+.review-card__body > picture {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: calc(100% - var(--tail) + var(--border));
+}
+
+.review-card__body > picture .review-card__still {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .review-card__body::after {
