@@ -19,10 +19,29 @@ export function ReviewCardShape() {
 }
 
 export function ReviewCard({ article, priority = false }: { article: Article; priority?: boolean }) {
+  const isAvengers = article.slug === 'avengers-doomsday'
+
   return (
     <article className="review-card">
       <Link to={articlePath(article)} className="review-card__body">
-        {article.still || article.wide ? (
+        {isAvengers ? (
+          <picture>
+            <source
+              media="(max-width: 639px)"
+              srcSet={stillSources('avengers-doomsday').srcSet}
+              sizes="76vw"
+            />
+            <img
+              className="review-card__still"
+              {...featureSources('avengers-doomsday')}
+              sizes="(min-width: 1344px) 302px, (min-width: 1024px) 23vw, (min-width: 640px) 28vw, 76vw"
+              width={1400}
+              height={625}
+              alt=""
+              fetchPriority={priority ? 'high' : undefined}
+            />
+          </picture>
+        ) : article.still || article.wide ? (
           <img
             className="review-card__still"
             {...(article.still ? stillSources(article.still) : featureSources(article.wide!))}
