@@ -6,12 +6,15 @@ import './FeaturedReview.css'
 
 /** A lead review on phones: one picture, its label and the headline. The whole card is the link. */
 export function FeaturedReview({ article, priority }: { article: Article; priority?: boolean }) {
+  // The Avengers review has a wide image for desktop, but the phone carousel needs its portrait still.
+  const still = article.still ?? (article.slug === 'avengers-doomsday' ? 'avengers-doomsday' : undefined)
+
   return (
     <article>
       <Link to={articlePath(article)} className="featured-review">
-        {article.still ? (
+        {still ? (
           <img
-            {...stillSources(article.still)}
+            {...stillSources(still)}
             sizes="100vw"
             width={1128}
             height={1728}
