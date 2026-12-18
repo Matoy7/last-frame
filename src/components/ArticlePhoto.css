@@ -1,8 +1,10 @@
+/* Article photographs */
 .article-photo {
   margin: 0;
 }
 
 .article-photo img {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -15,28 +17,21 @@
   font: var(--type-meta);
 }
 
+/* Keep the article hero cinematic, but prevent it from stretching across very wide screens. */
 .article-photo--hero {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  width: min(100%, 1200px);
+  margin-inline: auto;
 }
 
 .article-photo--hero img,
 .article-photo__empty {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 9;
+  max-height: none;
 }
 
-/* The caption returns to the page grid. */
+/* The caption aligns with the image rather than the full page viewport. */
 .article-photo--hero figcaption {
-  max-width: calc(var(--page-max) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-@media (min-width: 640px) {
-  .article-photo--hero img,
-  .article-photo__empty {
-    aspect-ratio: 2 / 1;
-    /* Leaves the caption and the start of the headline in view on laptop screens. */
-    max-height: max(480px, 100svh - 200px);
-  }
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
 }
