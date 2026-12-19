@@ -7,7 +7,7 @@
 }
 
 .article-page .article-intro {
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
 }
 
 .article-page .article-body {
@@ -23,7 +23,7 @@
 
 @media (min-width: 640px) {
   .article-page .article-intro {
-    margin-top: var(--space-7);
+    margin-top: var(--space-4);
   }
 
   .article-page .article-body {

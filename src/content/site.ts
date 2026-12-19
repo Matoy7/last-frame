@@ -24,9 +24,6 @@ export const pages: PageMeta[] = [
   { path: '/events', nav: 'אירועים', title: 'אירועים' },
   { path: '/about', nav: 'על האתר', title: 'על האתר' },
   { path: '/topics', title: 'כל הנושאים' },
-  { path: '/israeli', title: 'קולנוע ישראלי' },
-  { path: '/world', title: 'קולנוע עולמי' },
-  { path: '/documentary', title: 'דוקומנטרי' },
   { path: '/design-system', title: 'מערכת העיצוב', internal: true },
 ]
 
@@ -35,6 +32,9 @@ export const redirects: Record<string, string> = {
   '/lists': '/opinions',
   '/articles': '/opinions',
   '/festivals': '/events',
+  '/israeli': '/reviews',
+  '/world': '/reviews',
+  '/documentary': '/reviews',
 }
 
 export const navItems = pages.filter((p): p is PageMeta & { nav: string } => Boolean(p.nav))
@@ -47,8 +47,8 @@ export const link = (path: string) => {
 
 /** Every section of the site, for the desktop menu. */
 export const menuColumns = [
-  { title: 'קטגוריות', links: ['/reviews', '/israeli', '/world', '/documentary'].map(link) },
-  { title: 'עוד באתר', links: ['/opinions', '/events', '/about'].map(link) },
+  { title: 'מדורים', links: ['/reviews', '/opinions', '/events'].map(link) },
+  { title: 'עוד באתר', links: ['/about'].map(link) },
 ]
 
 /** Fill in the profile addresses: an icon becomes a link as soon as it has one. */

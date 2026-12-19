@@ -11,8 +11,7 @@ const formatDate = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'lo
 
 export function ArticleIntro({ article }: { article: Article }) {
   const rating = articleRating(article)
-  const category = article.categories?.[0]
-  const trail = [sectionPath[article.section], ...(category ? [`/${category}`] : [])].map(link)
+  const trail = [link(sectionPath[article.section])]
   return (
     <header className="article-intro">
       <nav className="article-intro__trail" aria-label="מיקום באתר">

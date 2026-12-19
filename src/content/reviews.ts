@@ -27,7 +27,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'dune-part-three', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 3, reviewer: 'yotam-eliraz', final: true,
-    still: 'dune-part-three', wide: 'dune-part-three', focus: '47% 20%',
+    still: 'dune-part-three', wide: 'dune-part-three', focus: '47% 35%',
     lines: ['חולית 3'], subtitle: 'דניס וילנב חותם את הטרילוגיה במפגן קולנועי אדיר',
     summary: 'האימפריה מכה בחזרה, אבל הפעם גם הגיבור הוא האיום: דניס וילנב חותם את הטרילוגיה במפגן קולנועי אדיר, שלא תמיד מצליח להחזיק סיפור באותו גודל.',
     deck: 'האימפריה מכה בחזרה, אבל הפעם גם הגיבור הוא האיום: דניס וילנב חותם את הטרילוגיה במפגן קולנועי אדיר, שלא תמיד מצליח להחזיק סיפור באותו גודל.',
@@ -100,7 +100,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'you-can-see-everything', date: '2026-12-16', section: 'reviews', categories: ['world', 'documentary'], kicker: 'ביקורת', minutes: 3, reviewer: 'anat-sade', final: true,
-    still: 'you-can-see-everything', wide: 'you-can-see-everything', focus: '52% 20%',
+    still: 'you-can-see-everything', wide: 'you-can-see-everything', focus: '52% 42%',
     lines: ['לראות את הכל'], subtitle: 'סרט על הגבולות של המצלמה ושל האמת',
     summary: 'נתן פילדר ולאנס אופנהיים נכנסים אל ביתה של אליזבת הולמס, ומגלים שסרט תיעודי על אישה שהפכה לסמל של הונאה הוא גם סרט על הגבולות של המצלמה ושל האמת.',
     deck: 'נתן פילדר ולאנס אופנהיים נכנסים אל ביתה של אליזבת הולמס, ומגלים שסרט תיעודי על אישה שהפכה לסמל של הונאה הוא גם סרט על הגבולות של המצלמה ושל האמת.',
@@ -275,7 +275,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'the-mastermind', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'anat-sade', final: true,
-    still: 'the-mastermind', wide: 'the-mastermind', focus: '48% 20%',
+    still: 'the-mastermind', wide: 'the-mastermind', focus: '48% 62%',
     lines: ['המוח'], subtitle: 'קלי רייכארדט לוקחת סיפור שוד אמנות',
     summary: 'קלי רייכארדט לוקחת סיפור שוד אמנות והופכת אותו לדיוקן שקט של אדם שמגלה שהוא פחות מוכשר מכפי שחשב.',
     deck: 'קלי רייכארדט לוקחת סיפור שוד אמנות והופכת אותו לדיוקן שקט של אדם שמגלה שהוא פחות מוכשר מכפי שחשב.',
@@ -299,7 +299,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'sound-of-falling', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
-    still: 'sound-of-falling', wide: 'sound-of-falling', focus: '56% 20%',
+    still: 'sound-of-falling', wide: 'sound-of-falling', focus: '56% 85%',
     lines: ['צליל הנפילה'], subtitle: 'ארבעה דורות של נשים, בית אחד',
     summary: 'ארבעה דורות של נשים, בית אחד וזיכרונות שמסרבים להישאר בעבר. סרט תובעני, מהפנט ולא תמיד קל לפענוח.',
     deck: 'ארבעה דורות של נשים, בית אחד וזיכרונות שמסרבים להישאר בעבר. סרט תובעני, מהפנט ולא תמיד קל לפענוח.',
@@ -347,7 +347,7 @@ export const reviews: Article[] = [
   },
   {
     slug: 'train-dreams', date: '2026-12-16', section: 'reviews', categories: ['world'], kicker: 'ביקורת', minutes: 1, reviewer: 'dana-ben-horin', final: true,
-    still: 'train-dreams', wide: 'train-dreams', focus: '52% 20%',
+    still: 'train-dreams', wide: 'train-dreams', focus: '52% 95%',
     lines: ['חלומות רכבת'], subtitle: 'דיוקן שקט של אדם פשוט בעולם שמשתנה',
     summary: 'דיוקן שקט של אדם פשוט בעולם שמשתנה במהירות, שמוצא יופי דווקא במה שנראה בתחילה חסר חשיבות.',
     deck: 'דיוקן שקט של אדם פשוט בעולם שמשתנה במהירות, שמוצא יופי דווקא במה שנראה בתחילה חסר חשיבות.',
