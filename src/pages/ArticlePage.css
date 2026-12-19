@@ -21,6 +21,30 @@
   font: var(--type-meta);
 }
 
+.article-page__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  max-width: var(--measure-text);
+  margin: var(--space-5) auto 0;
+  padding-top: var(--space-3);
+  border-top: var(--border) solid var(--color-line);
+}
+
+.article-page__score-label {
+  width: 100%;
+  font: var(--type-label);
+}
+
+.article-page__stars {
+  --star: var(--icon);
+}
+
+.article-page__score-value {
+  font: var(--type-label);
+}
+
 @media (min-width: 640px) {
   .article-page .article-intro {
     margin-top: var(--space-2);

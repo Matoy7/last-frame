@@ -35,6 +35,14 @@ function BodyBlock({ block }: { block: Block }) {
   switch (block.type) {
     case 'heading':
       return <h2>{block.text}</h2>
+    case 'list':
+      return (
+        <ul>
+          {block.items.map((item, i) => (
+            <li key={i}>{withLinks(item)}</li>
+          ))}
+        </ul>
+      )
     case 'quote':
       return (
         <blockquote>

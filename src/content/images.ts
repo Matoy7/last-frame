@@ -7,13 +7,20 @@ const features = import.meta.glob<string>('../assets/features/*.webp', { eager: 
 const portraits = import.meta.glob<string>('../assets/portraits/*.webp', { eager: true, import: 'default', query: '?url' })
 const faces = import.meta.glob<string>('../assets/reviewers/*.webp', { eager: true, import: 'default', query: '?url' })
 
+/** Pictures the admin has not published yet, shown in its preview: name to address. */
+export const previewImages = new Map<string, string>()
+
 export function stillSources(name: string) {
+  const preview = previewImages.get(name)
+  if (preview) return { src: preview, srcSet: undefined }
   const small = stills[`../assets/stills/${name}-564.webp`]
   const large = stills[`../assets/stills/${name}-1128.webp`]
   return { src: large, srcSet: `${small} 564w, ${large} 1128w` }
 }
 
 export function featureSources(name: string) {
+  const preview = previewImages.get(name)
+  if (preview) return { src: preview, srcSet: undefined }
   const small = features[`../assets/features/${name}-720.webp`]
   const large = features[`../assets/features/${name}-1440.webp`]
   // Optional, for pictures sharp enough to fill a large or dense screen.
@@ -42,7 +49,7 @@ export function listingPhoto(article: Article): { src: string; srcSet?: string }
 
 /** The large portrait of the about page. The small round one is reviewerUrl. */
 export const portraitUrl = (id: ReviewerId) => portraits[`../assets/portraits/${id}.webp`]
-export const reviewerUrl = (id: ReviewerId) => faces[`../assets/reviewers/${id}.webp`]
+export const reviewerUrl = (id: ReviewerId) => previewImages.get(`reviewer:${id}`) ?? faces[`../assets/reviewers/${id}.webp`]
 
 /** Cinema photographs for articles that only have a thumbnail, which is too small for a hero. */
 const sectionPhoto: Record<Section, { photo: string; caption: string }> = {
@@ -71,6 +78,7 @@ const pictureNotes: Record<string, PictureNote> = {
 
 export function heroPhoto(article: Article) {
   const credit = 'הדמיה'
+  if (article.wide && article.heroCaption) return { ...featureSources(article.wide), caption: article.heroCaption, credit: article.heroCredit }
   if (article.wide) return { ...featureSources(article.wide), ...(pictureNotes[article.wide] ?? { caption: `מתוך ${article.lines.join(' ')}` }) }
   if (article.still) return { ...stillSources(article.still), caption: 'תמונת אווירה', credit }
   const { photo, caption } = sectionPhoto[article.section]

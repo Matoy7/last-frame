@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every night, so that articles scheduled in the admin go live on their day.
+  schedule:
+    - cron: '5 22 * * *'
 
 permissions:
   contents: read

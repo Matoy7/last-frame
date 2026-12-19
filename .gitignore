@@ -6,3 +6,6 @@ dist
 *.log
 src/content/data.json
 tsconfig.tsbuildinfo
+admin/.dev.vars
+admin/dist
+.wrangler

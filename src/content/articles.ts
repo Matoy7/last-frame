@@ -18,6 +18,8 @@ export type Block =
   | string
   | { type: 'heading'; text: string }
   | { type: 'quote'; text: string }
+  /** Bulleted list; each item is written like a paragraph. */
+  | { type: 'list'; items: string[] }
   /** Landscape picture from src/assets/features. As the last block it closes the article. */
   | { type: 'image'; photo: string; caption: string; credit: string }
 
@@ -59,6 +61,13 @@ export interface Article {
   /** Focal point of the hero picture, as a CSS object-position. */
   focus?: string
   categories?: Category[]
+  /** Caption and credit of the hero picture, when it is not the default "מתוך" line. */
+  heroCaption?: string
+  heroCredit?: string
+  /** The film under review, for the admin. */
+  film?: { name: string; year?: number }
+  /** The critic's score, 0.5 to 5 in halves. Shown only at the end of the review. */
+  score?: number
   /** What the piece is about and how it looks at it, for the listing pages and search: two or three lines on desktop. */
   summary: string
   /** Short introduction under the headline, also shown on the homepage feature. */
@@ -76,12 +85,9 @@ export function findArticle(slug: string | undefined) {
   return slug ? bySlug.get(slug) : undefined
 }
 
+/** Drafts and deleted articles drop out of the homepage choices instead of breaking the build. */
 function pick(...slugs: string[]): Article[] {
-  return slugs.map((slug) => {
-    const article = bySlug.get(slug)
-    if (!article) throw new Error(`Unknown article: ${slug}`)
-    return article
-  })
+  return slugs.map((slug) => bySlug.get(slug)).filter((a): a is Article => Boolean(a))
 }
 
 export const articleTitle = (a: Article) => a.lines.join(' ')
@@ -94,7 +100,8 @@ export const articleFullTitle = (a: Article) =>
 /** Plain text of the running copy, for search. */
 export const articleText = (a: Article) =>
   a.body
-    .map((b) => (typeof b === 'string' ? b.replace(/\[(.+?)\]\(.+?\)/g, '$1').replaceAll('*', '') : b.type === 'image' ? b.caption : b.text))
+    .map((b) => (typeof b === 'string' ? b : b.type === 'image' ? b.caption : b.type === 'list' ? b.items.join(' ') : b.text))
+    .map((t) => t.replace(/\[(.+?)\]\(.+?\)/g, '$1').replaceAll('*', ''))
     .join(' ')
 
 export const isSample = (a: Article) => !a.scores && !a.final
@@ -104,7 +111,7 @@ export const articlePath = (a: Article) => `/article/${a.slug}`
 /** Homepage curation, set in the admin. */
 export const featured = pick(...data.home.featured)
 
-export const spotlight = pick(data.home.spotlight)[0]
+export const spotlight = pick(data.home.spotlight)[0] ?? articles.find((a) => a.section === 'opinion') ?? articles[0]
 
 export type TopicTone = 'cream' | 'lavender' | 'dark'
 export interface Topic {

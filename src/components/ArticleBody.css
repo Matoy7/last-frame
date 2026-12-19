@@ -73,3 +73,19 @@
     margin-top: var(--space-7);
   }
 }
+
+.article-body ul {
+  padding-inline-start: var(--space-3);
+  list-style: disc;
+}
+
+.article-body li + li {
+  margin-top: var(--space-1);
+}
+
+.article-body li a {
+  color: var(--color-orange);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border);
+  text-underline-offset: var(--space-half);
+}

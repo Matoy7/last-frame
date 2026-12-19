@@ -1,0 +1,14 @@
+// The admin of Last Frame: a Cloudflare Worker that serves the admin screens (admin/dist)
+// and the API under /api. Settings to add in the Cloudflare dashboard, as secrets:
+//   ADMIN_USER      the user name
+//   ADMIN_PASSWORD  the password
+//   GITHUB_TOKEN    a fine-grained GitHub token for Matoy7/last-frame: Contents and Actions, read and write
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "last-frame-admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "vars": { "REPO": "Matoy7/last-frame", "BRANCH": "main", "SITE_URL": "https://lastframe.co.il" },
+  "observability": { "enabled": true }
+}
