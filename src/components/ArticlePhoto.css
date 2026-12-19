@@ -50,6 +50,18 @@
   object-fit: contain;
 }
 
+/* Phones: the picture alone fills the frame, aimed with `focus`. */
+@media (max-width: 639px) {
+  .article-photo--hero .article-photo__backdrop {
+    display: none;
+  }
+
+  .article-photo--hero .article-photo__picture {
+    object-fit: cover;
+    object-position: var(--focus, 50% 30%);
+  }
+}
+
 /* The caption returns to the page grid. */
 .article-photo--hero figcaption {
   max-width: calc(var(--page-max) + 2 * var(--gutter));

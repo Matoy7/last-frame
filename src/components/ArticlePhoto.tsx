@@ -1,3 +1,4 @@
+import type React from 'react'
 import './ArticlePhoto.css'
 
 interface Props {
@@ -22,7 +23,14 @@ export function ArticlePhoto({ caption, credit, creditLabel = 'צילום', cred
       {hero ? (
         <div className="article-photo__media">
           <img {...image} alt="" aria-hidden="true" className="article-photo__backdrop" loading="eager" />
-          <img {...image} alt={caption} className="article-photo__picture" loading="eager" fetchPriority="high" />
+          <img
+            {...image}
+            alt={caption}
+            className="article-photo__picture"
+            style={focus ? ({ '--focus': focus } as React.CSSProperties) : undefined}
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
       ) : (
         <img {...image} alt={caption} style={focus ? { objectPosition: focus } : undefined} loading="lazy" />
