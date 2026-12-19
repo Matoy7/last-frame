@@ -12,7 +12,8 @@
     "content": "node scripts/collect-content.mjs && node scripts/build-images.mjs",
     "admin:dev": "npm run content && vite admin",
     "admin:build": "npm run content && tsc -p admin/tsconfig.json --noEmit && tsc -p admin/tsconfig.worker.json && vite build admin",
-    "admin:deploy": "npm run admin:build && wrangler deploy -c admin/wrangler.jsonc"
+    "admin:deploy": "npm run admin:build && wrangler deploy -c admin/wrangler.jsonc",
+    "admin:build:pages": "npm run admin:build && esbuild admin/worker/index.ts --bundle --format=esm --target=es2022 --outfile=admin/dist/_worker.js"
   },
   "dependencies": {
     "@fontsource-variable/heebo": "^5.3.1",

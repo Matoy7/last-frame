@@ -144,7 +144,8 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, rawEnv: Env): Promise<Response> {
+    const env: Env = { ...rawEnv, REPO: rawEnv.REPO || 'Matoy7/last-frame', BRANCH: rawEnv.BRANCH || 'main', SITE_URL: rawEnv.SITE_URL || 'https://lastframe.co.il' }
     const url = new URL(request.url)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     try {
