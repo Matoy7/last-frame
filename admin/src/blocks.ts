@@ -118,3 +118,19 @@ export const slugify = (title: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
+
+/** The highlighted quote always sits in the middle of the article. Never right after a heading. */
+export function placeHighlight(blocks: Block[], text: string): Block[] {
+  const out = [...blocks]
+  let at = Math.ceil(out.length / 2)
+  while (at > 0 && typeof out[at - 1] === 'object' && (out[at - 1] as { type: string }).type === 'heading') at--
+  out.splice(at, 0, { type: 'quote', text })
+  return out
+}
+
+/** Takes the highlighted quote (the first quote in the body) out of the body. */
+export function splitHighlight(blocks: Block[]): { highlight: string; rest: Block[] } {
+  const i = blocks.findIndex((b) => typeof b === 'object' && b.type === 'quote')
+  if (i < 0) return { highlight: '', rest: blocks }
+  return { highlight: (blocks[i] as { text: string }).text, rest: blocks.filter((_, k) => k !== i) }
+}

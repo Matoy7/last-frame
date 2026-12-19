@@ -5,7 +5,7 @@ import { featureSources, previewImages, reviewerUrl, stillSources } from '../../
 import { StarRating } from '../../src/components/StarRating.tsx'
 import type { Rating } from '../../src/content/rating.ts'
 import { api, readPicture, uniqueName, type Content, type StoredArticle, type Upload, type Writer } from './api.ts'
-import { blocksToDoc, docToBlocks, slugify, wordCount } from './blocks.ts'
+import { blocksToDoc, docToBlocks, placeHighlight, slugify, splitHighlight, wordCount } from './blocks.ts'
 import { Confirm, Dialog } from './Dialog.tsx'
 import { Preview } from './Preview.tsx'
 import { RichText } from './RichText.tsx'
@@ -41,8 +41,7 @@ interface Form {
 
 function toForm(a: StoredArticle | undefined, featured: boolean, writers: Writer[]): Form {
   const body = a?.body ?? []
-  const last = body.at(-1)
-  const hasHighlight = typeof last === 'object' && last.type === 'quote'
+  const { highlight, rest } = splitHighlight(body)
   const hero = a?.wide ?? a?.still ?? ''
   return {
     section: a?.section ?? 'reviews',
@@ -53,8 +52,8 @@ function toForm(a: StoredArticle | undefined, featured: boolean, writers: Writer
     subtitle: a?.subtitle ?? '',
     summary: a?.summary ?? '',
     cardTitle: a?.cardTitle ?? '',
-    highlight: hasHighlight ? (last as { text: string }).text : '',
-    doc: blocksToDoc(hasHighlight ? body.slice(0, -1) : body),
+    highlight,
+    doc: blocksToDoc(rest),
     reviewer: a?.reviewer ?? writers[0]?.id ?? '',
     hero,
     heroUrl: a?.wide ? featureSources(a.wide).src : a?.still ? stillSources(a.still).src : '',
@@ -70,8 +69,8 @@ function toForm(a: StoredArticle | undefined, featured: boolean, writers: Writer
 }
 
 function toArticle(f: Form, base: StoredArticle | undefined, status: 'draft' | 'published', position: number): StoredArticle {
-  const body: Block[] = docToBlocks(f.doc)
-  if (f.highlight.trim()) body.push({ type: 'quote', text: f.highlight.trim() })
+  const text = docToBlocks(f.doc)
+  const body: Block[] = f.highlight.trim() ? placeHighlight(text, f.highlight.trim()) : text
   const isReview = f.section === 'reviews'
   const a: StoredArticle = {
     ...(base ?? {}),
