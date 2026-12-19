@@ -1,5 +1,7 @@
-import { articleTitle, type Article } from '../content/articles.ts'
+import { Link } from 'react-router-dom'
+import { articleTitle, sectionPath, type Article } from '../content/articles.ts'
 import { articleRating } from '../content/rating.ts'
+import { link } from '../content/site.ts'
 import { CalendarIcon, ClockIcon } from './Icons.tsx'
 import { ReviewerProfile } from './ReviewerProfile.tsx'
 import { StarRating } from './StarRating.tsx'
@@ -11,6 +13,15 @@ export function ArticleIntro({ article }: { article: Article }) {
   const rating = articleRating(article)
   return (
     <header className="article-intro">
+      <nav className="article-intro__trail" aria-label="מיקום באתר">
+        <ol>
+          {[link(sectionPath[article.section])].map((page) => (
+            <li key={page.path}>
+              <Link to={page.path}>{page.label}</Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
       <h1 className="article-intro__title">{articleTitle(article)}</h1>
       <p className="article-intro__deck">{article.deck}</p>
       {rating && <StarRating value={rating} className="article-intro__stars" />}
