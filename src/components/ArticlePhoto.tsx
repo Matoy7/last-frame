@@ -19,13 +19,14 @@ interface Props {
 export function ArticlePhoto({ caption, credit, creditLabel = 'צילום', creditUrl, hero = false, focus, ...image }: Props) {
   return (
     <figure className={`article-photo${hero ? ' article-photo--hero' : ''}`}>
-      <img
-        {...image}
-        alt={caption}
-        style={focus ? { objectPosition: focus } : undefined}
-        loading={hero ? 'eager' : 'lazy'}
-        fetchPriority={hero ? 'high' : undefined}
-      />
+      {hero ? (
+        <div className="article-photo__media">
+          <img {...image} alt="" aria-hidden="true" className="article-photo__backdrop" loading="eager" />
+          <img {...image} alt={caption} className="article-photo__picture" loading="eager" fetchPriority="high" />
+        </div>
+      ) : (
+        <img {...image} alt={caption} style={focus ? { objectPosition: focus } : undefined} loading="lazy" />
+      )}
       <figcaption>
         {caption}
         {credit && (

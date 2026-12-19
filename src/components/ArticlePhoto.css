@@ -15,19 +15,39 @@
   font: var(--type-meta);
 }
 
-/* Full-bleed hero: fills the screen width at a fixed height, so the title and
-   the critic stay in the first screen. Each picture is aimed with `focus`. */
+/* Full-bleed hero: the whole picture, uncropped, in the middle; a blurred,
+   darkened copy of it fills the rest of the width. */
 .article-photo--hero {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
 }
 
-.article-photo--hero img {
-  display: block;
+.article-photo__media {
+  position: relative;
   height: 304px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-ink);
+}
+
+.article-photo--hero .article-photo__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   aspect-ratio: auto;
+  background: none;
+}
+
+.article-photo--hero .article-photo__backdrop {
   object-fit: cover;
-  object-position: 50% 30%;
+  filter: blur(24px) brightness(0.6);
+  transform: scale(1.1);
+}
+
+.article-photo--hero .article-photo__picture {
+  object-fit: contain;
 }
 
 /* The caption returns to the page grid. */
@@ -38,7 +58,7 @@
 }
 
 @media (min-width: 900px) {
-  .article-photo--hero img {
+  .article-photo__media {
     height: clamp(400px, 30vw, 456px);
   }
 }
