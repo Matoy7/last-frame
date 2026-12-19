@@ -35,6 +35,7 @@ export async function checkPassword(env: Env, user: string, password: string) {
 }
 
 export async function sessionCookie(env: Env) {
+  if (!env.ADMIN_PASSWORD || !env.GITHUB_TOKEN) throw new Error('not configured')
   const payload = b64url(enc.encode(JSON.stringify({ exp: Date.now() + HOURS * 3600_000 })))
   const sig = b64url(await crypto.subtle.sign('HMAC', await key(env), enc.encode(payload)))
   return `${COOKIE}=${payload}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${HOURS * 3600}`
@@ -43,6 +44,7 @@ export async function sessionCookie(env: Env) {
 export const signedOutCookie = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`
 
 export async function signedIn(env: Env, request: Request) {
+  if (!env.ADMIN_USER || !env.ADMIN_PASSWORD || !env.GITHUB_TOKEN) return false // not set up yet: nobody gets in
   const value = request.headers.get('Cookie')?.match(new RegExp(`${COOKIE}=([^;]+)`))?.[1]
   if (!value) return false
   const [payload, sig] = value.split('.')
