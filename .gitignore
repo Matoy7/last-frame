@@ -4,3 +4,5 @@ dist
 .env*
 .DS_Store
 *.log
+src/content/data.json
+tsconfig.tsbuildinfo

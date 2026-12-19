@@ -1,17 +1,6 @@
-/** The team, in the order of the about page. The bios are the writers' own. */
-export const reviewers = {
-  'yotam-eliraz': {
-    name: 'יותם אלירז',
-    bio: 'מהנדס תוכנה במקצוע, חובב קולנוע בהגדרה העצמית. אוהב קולנוע מסחרי, אינדי, דוקומנטרי, מקומי, הוליוודי ואירופי. מבחינתו, סרט טוב יכול להגיע מכל מקום ומכל ז׳אנר. לא אוהב פלצנות, טיפשות וסלרי.',
-  },
-  'dana-ben-horin': {
-    name: 'דנה בן-חורין',
-    bio: 'בוגרת בית הספר לקולנוע ״סם שפיגל״ (2008). השתתפה במספר הפקות קולנוע ותיאטרון בתפקידי יצירה שונים. נושמת קולנוע, חולמת תיאטרון, ואוכלת מה שיש, כי פרנסה בקולנוע היא לא בדיוק כמו בהייטק.',
-  },
-  'anat-sade': {
-    name: 'ענת שדה',
-    bio: 'בוגרת החוג לטלוויזיה וקולנוע באוניברסיטת תל אביב (2015). עובדת בהייטק בתפקיד שמופקד על כך שלעובדים יהיה קצת יותר כיף. בילתה שנים בסצנה התל אביבית, עד שגילתה את החיים הטובים ועברה עם בן זוגה לפרדס חנה.',
-  },
-} as const
+import data from './data.json' with { type: 'json' }
 
-export type ReviewerId = keyof typeof reviewers
+/** The team, in the order of the about page, set in the admin. The bios are the writers' own. */
+export const reviewers = Object.fromEntries(data.reviewers.map(({ id, ...r }) => [id, r])) as Record<string, { name: string; bio: string }>
+
+export type ReviewerId = string

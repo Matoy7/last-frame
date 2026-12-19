@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run content && vite",
     "typecheck": "tsc --noEmit",
-    "check:design": "node scripts/check-design.mjs && node scripts/check-cards.mjs",
+    "check:design": "npm run content && node scripts/check-design.mjs && node scripts/check-cards.mjs",
     "build": "npm run check:design && tsc --noEmit && vite build && node scripts/prerender-routes.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "content": "node scripts/collect-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/heebo": "^5.3.1",

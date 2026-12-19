@@ -1,0 +1,51 @@
+{
+  "featured": [
+    "avengers-doomsday",
+    "dune-part-three",
+    "wild-horse-nine",
+    "you-can-see-everything",
+    "the-odyssey"
+  ],
+  "spotlight": "why-we-still-go-to-the-movies",
+  "topics": [
+    {
+      "tone": "cream",
+      "lines": [
+        "ביקורות חדשות"
+      ],
+      "all": "לכל הביקורות",
+      "path": "/reviews",
+      "items": [
+        "paper-tiger",
+        "the-invite",
+        "sirat"
+      ]
+    },
+    {
+      "tone": "lavender",
+      "lines": [
+        "אירועים"
+      ],
+      "all": "לכל האירועים",
+      "path": "/events",
+      "items": [
+        "jerusalem-festival",
+        "cannes",
+        "haifa-what-to-see"
+      ]
+    },
+    {
+      "tone": "dark",
+      "lines": [
+        "דעות"
+      ],
+      "all": "לכל הדעות",
+      "path": "/opinions",
+      "items": [
+        "sci-fi-must-see",
+        "charlie-chaplin",
+        "coming-of-age"
+      ]
+    }
+  ]
+}
