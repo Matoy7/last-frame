@@ -1,20 +1,9 @@
 .review-rating {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-half) var(--space-2);
   margin-top: var(--space-2);
 }
 
 .review-rating__stars {
   --star: var(--icon);
-}
-
-.review-rating__value {
-  font: var(--type-label);
-}
-
-.review-rating__label {
-  color: var(--color-grey);
-  font: var(--type-meta);
 }
