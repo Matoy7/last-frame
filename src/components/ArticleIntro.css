@@ -35,12 +35,6 @@
   text-wrap: pretty;
 }
 
-.article-intro__stars {
-  --star: var(--icon);
-  justify-content: flex-end;
-  margin-top: var(--space-3);
-}
-
 .article-intro__meta {
   display: flex;
   flex-wrap: wrap;

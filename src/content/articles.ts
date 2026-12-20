@@ -1,4 +1,4 @@
-import type { Rating, Scores } from './rating.ts'
+import type { ExternalRating } from './rating.ts'
 import type { ReviewerId } from './reviewers.ts'
 import data from './data.json' with { type: 'json' }
 
@@ -43,13 +43,9 @@ export interface Article {
   date: string
   minutes: number
   reviewer: ReviewerId
-  /** Stars of a sample review. A real one has `scores` instead. */
-  rating?: Rating
-  /** Outside scores as published, the day they were collected, and what the writer read. Set together, on real reviews only. */
-  scores?: Scores
-  checked?: string
-  sources?: { title: string; url: string }[]
-  /** Final text by the magazine: no sample note and no sample comments. Reviews with `scores` are final too. */
+  /** IMDb and Rotten Tomatoes scores for the film, with the film's identity, links and the day they were read. Reviews only. */
+  externalRating?: ExternalRating
+  /** Final text by the magazine: no sample note and no sample comments. Reviews with `externalRating` are final too. */
   final?: boolean
   /** File name in src/assets/stills or src/assets/thumbs. */
   still?: string
@@ -104,7 +100,7 @@ export const articleText = (a: Article) =>
     .map((t) => t.replace(/\[(.+?)\]\(.+?\)/g, '$1').replaceAll('*', ''))
     .join(' ')
 
-export const isSample = (a: Article) => !a.scores && !a.final
+export const isSample = (a: Article) => !a.externalRating && !a.final
 
 export const articlePath = (a: Article) => `/article/${a.slug}`
 
