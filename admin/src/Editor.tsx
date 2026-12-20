@@ -372,7 +372,7 @@ export function Editor({ content, slug, onSaved, onClose, onWritersChanged }: Pr
           {isReview && (
             <section className="card">
               <h2 className="card__title">ציון</h2>
-              <p className="muted">מופיע רק בסוף הביקורת.</p>
+              <p className="muted">מופיע מתחת לכותרת הביקורת, עם התווית דירוג מערכתי לפי הביקורת.</p>
               <StarPicker value={form.score} onChange={(v) => set('score', v)} />
             </section>
           )}

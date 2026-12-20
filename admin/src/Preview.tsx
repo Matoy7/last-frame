@@ -3,7 +3,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { ArticleBody } from '../../src/components/ArticleBody.tsx'
 import { ArticleIntro } from '../../src/components/ArticleIntro.tsx'
 import { ArticlePhoto } from '../../src/components/ArticlePhoto.tsx'
-import { ArticleScore } from '../../src/pages/ArticlePage.tsx'
 import type { Article } from '../../src/content/articles.ts'
 import { awaitsPicture, heroPhoto } from '../../src/content/images.ts'
 
@@ -42,7 +41,6 @@ export function Preview({ article, onClose }: { article: Article; onClose: () =>
                   )}
                   <ArticleIntro article={article} />
                   <ArticleBody blocks={article.body} />
-                  {article.score && <ArticleScore score={article.score} />}
                 </article>
               </div>
             </main>

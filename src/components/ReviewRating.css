@@ -14,14 +14,7 @@
   font: var(--type-label);
 }
 
-.review-rating__note {
-  flex-basis: 100%;
+.review-rating__label {
   color: var(--color-grey);
   font: var(--type-meta);
-}
-
-.review-rating__note a {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: var(--space-half);
 }
