@@ -4,7 +4,9 @@
 // so each page also gets its own description and share tags here.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { articles, articlePath, articleFullTitle } from '../src/content/articles.ts'
+import { articles, articlePath, articleFullTitle, articleTitle, isSample } from '../src/content/articles.ts'
+import { reviewers } from '../src/content/reviewers.ts'
+import { reviewStars } from '../src/content/rating.ts'
 import { pages, redirects, site } from '../src/content/site.ts'
 
 const dist = new URL('../dist/', import.meta.url).pathname
@@ -13,17 +15,46 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 const root = (process.env.SITE_ORIGIN || site.origin) + (process.env.BASE_PATH ?? '/last-frame/')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-function render({ path, title, description = site.description, type = 'website', internal = false }) {
+const urlOf = (path) => root + (path === '/' ? '' : `${path.slice(1)}/`)
+
+/** Structured data for search engines: the site, and for articles a Review (with stars) or an Article. */
+function structuredData(path, article) {
+  const publisher = { '@type': 'Organization', name: site.name, url: root, logo: { '@type': 'ImageObject', url: `${root}icon-192.png` } }
+  if (path === '/') return [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: root, inLanguage: 'he', description: site.description, publisher }]
+  if (!article) return []
+  const base = {
+    '@context': 'https://schema.org',
+    headline: articleTitle(article),
+    description: article.deck,
+    inLanguage: 'he',
+    datePublished: article.date,
+    dateModified: article.date,
+    mainEntityOfPage: urlOf(path),
+    image: [`${root}share.jpg`],
+    author: { '@type': 'Person', name: reviewers[article.reviewer]?.name ?? site.name },
+    publisher,
+  }
+  const stars = reviewStars(article)
+  if (!stars) return [{ ...base, '@type': 'Article' }]
+  return [{
+    ...base,
+    '@type': 'Review',
+    itemReviewed: { '@type': 'Movie', name: articleTitle(article) },
+    reviewRating: { '@type': 'Rating', ratingValue: stars, bestRating: 5, worstRating: 0.5 },
+  }]
+}
+
+function render({ path, title, description = site.description, type = 'website', internal = false, article }) {
   const fullTitle = path === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`
   const tags = [
-    ...(internal ? [['name', 'robots', 'noindex']] : []),
+    ...(internal || (article && isSample(article)) ? [['name', 'robots', 'noindex']] : []),
     ['name', 'description', description],
     ['property', 'og:type', type],
     ['property', 'og:site_name', site.name],
     ['property', 'og:locale', 'he_IL'],
     ['property', 'og:title', path === '/' ? fullTitle : title],
     ['property', 'og:description', description],
-    ...(path ? [['property', 'og:url', root + (path === '/' ? '' : `${path.slice(1)}/`)]] : []),
+    ...(path ? [['property', 'og:url', urlOf(path)]] : []),
     ['property', 'og:image', `${root}share.jpg`],
     ['property', 'og:image:type', 'image/jpeg'],
     ['property', 'og:image:width', '1200'],
@@ -31,7 +62,10 @@ function render({ path, title, description = site.description, type = 'website',
     ['property', 'og:image:alt', site.name],
     ['name', 'twitter:card', 'summary_large_image'],
   ]
-  const html = tags.map(([kind, key, value]) => `<meta ${kind}="${key}" content="${escape(value)}" />`).join('\n    ')
+  const metas = tags.map(([kind, key, value]) => `<meta ${kind}="${key}" content="${escape(value)}" />`)
+  const canonical = path ? [`<link rel="canonical" href="${escape(urlOf(path))}" />`] : []
+  const json = structuredData(path, article).map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`)
+  const html = [...metas, ...canonical, ...json].join('\n    ')
   // Replacement functions, so a $ in the copy is never read as a pattern.
   return template
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(fullTitle)}</title>`)
@@ -41,11 +75,15 @@ function render({ path, title, description = site.description, type = 'website',
 const routes = [
   ...pages,
   ...Object.entries(redirects).map(([path, to]) => ({ ...pages.find((p) => p.path === to), path })),
-  ...articles.map((a) => ({ path: articlePath(a), title: articleFullTitle(a), description: a.deck, type: 'article' })),
+  ...articles.map((a) => ({ path: articlePath(a), title: articleFullTitle(a), description: a.deck, type: 'article', article: a })),
 ]
 for (const route of routes) {
   await mkdir(join(dist, route.path), { recursive: true })
   await writeFile(join(dist, route.path, 'index.html'), render(route))
 }
+const indexable = routes.filter((r) => !r.internal && !(r.article && isSample(r.article)) && !(r.path in redirects))
+const entry = (r) => `  <url><loc>${urlOf(r.path)}</loc>${r.article ? `<lastmod>${r.article.date}</lastmod>` : ''}</url>`
+await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(entry).join('\n')}\n</urlset>\n`)
+await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${root}sitemap.xml\n`)
 await writeFile(join(dist, '404.html'), render({ title: 'הדף לא נמצא' }))
 console.log(`Prerendered ${routes.length} routes + 404.html`)
