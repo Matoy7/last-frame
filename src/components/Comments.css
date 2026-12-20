@@ -219,3 +219,7 @@
     min-width: 320px;
   }
 }
+
+.comment-form__trap {
+  display: none;
+}

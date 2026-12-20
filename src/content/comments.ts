@@ -12,6 +12,8 @@ export interface Comment {
   likes: number
   /** Id of the comment this one answers. */
   parent?: string
+  /** Stored in the shared service: its like count already includes the visitor's like. */
+  remote?: boolean
 }
 
 /** Sample readers' comments. Replace with the real service when there is one. */

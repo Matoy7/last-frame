@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { isSample, type Article } from '../content/articles.ts'
 import { sampleComments, type Comment } from '../content/comments.ts'
+import { addComment, commentsEnabled, likeComment, loadComments } from '../content/commentsApi.ts'
 import { reviewerUrl } from '../content/images.ts'
 import { reviewers } from '../content/reviewers.ts'
 import { CommentIcon, LikeIcon, PlusIcon } from './Icons.tsx'
@@ -43,13 +44,14 @@ function timeAgo(iso: string) {
   return unit ? relative.format(-Math.floor(seconds / unit[1]), unit[0]) : 'עכשיו'
 }
 
-function CommentForm({ label, onSubmit, onCancel }: { label: string; onSubmit: (author: string, text: string) => void; onCancel: () => void }) {
+function CommentForm({ label, onSubmit, onCancel, busy, error }: { label: string; onSubmit: (author: string, text: string) => void; onCancel: () => void; busy?: boolean; error?: string }) {
   const first = useRef<HTMLInputElement>(null)
   useEffect(() => first.current?.focus(), [])
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    if (data.get('website')) return
     const author = String(data.get('author')).trim()
     const text = String(data.get('text')).trim()
     if (author && text) onSubmit(author, text)
@@ -65,8 +67,10 @@ function CommentForm({ label, onSubmit, onCancel }: { label: string; onSubmit: (
         {label}
         <textarea name="text" required rows={4} maxLength={1000} />
       </label>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="comment-form__trap" />
+      {error && <p role="alert">{error}</p>}
       <div className="comment-form__actions">
-        <button type="submit" className="button">
+        <button type="submit" className="button" disabled={busy}>
           פרסום
         </button>
         <button type="button" className="comment__action" onClick={onCancel}>
@@ -80,7 +84,7 @@ function CommentForm({ label, onSubmit, onCancel }: { label: string; onSubmit: (
 function CommentCard({ comment, liked, onLike, onReply }: { comment: Comment; liked: boolean; onLike: () => void; onReply: () => void }) {
   const editor = comment.reviewer && reviewers[comment.reviewer]
   const author = editor ? editor.name : comment.author
-  const likes = comment.likes + (liked ? 1 : 0)
+  const likes = comment.likes + (liked && !comment.remote ? 1 : 0)
   return (
     <article className="comment">
       {comment.reviewer ? (
@@ -118,19 +122,57 @@ function CommentCard({ comment, liked, onLike, onReply }: { comment: Comment; li
 
 /** Give it key={slug}: its state belongs to one article. */
 export function Comments({ article }: { article: Article }) {
+  const sample = isSample(article)
+  /** Real articles use the shared comments service; sample articles keep invented, browser-only comments. */
+  const remote = commentsEnabled && !sample
   const [saved, setSaved] = useSaved(article.slug)
+  const [shared, setShared] = useState<Comment[]>([])
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   /** 'new' for a top-level comment, otherwise the id of the comment being answered. */
   const [writing, setWriting] = useState<string | null>(null)
 
+  const refresh = () =>
+    loadComments(article.slug).then(
+      (list) => {
+        setShared(list)
+        setLoadFailed(false)
+      },
+      () => setLoadFailed(true),
+    )
+
+  useEffect(() => {
+    if (remote) void refresh()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [remote, article.slug])
+
   /** Invented readers never appear under a real review. */
-  const samples = isSample(article) ? sampleComments(article) : []
-  const comments = [...samples, ...saved.added]
+  const samples = sample ? sampleComments(article) : []
+  const comments = remote ? shared : [...samples, ...saved.added]
   const threads = comments.filter((c) => !c.parent)
 
-  const toggleLike = (id: string) =>
-    setSaved({ ...saved, liked: saved.liked.includes(id) ? saved.liked.filter((x) => x !== id) : [...saved.liked, id] })
+  const toggleLike = (id: string) => {
+    const was = saved.liked.includes(id)
+    setSaved({ ...saved, liked: was ? saved.liked.filter((x) => x !== id) : [...saved.liked, id] })
+    if (remote) likeComment(id, was ? -1 : 1).catch(() => undefined)
+  }
 
-  const add = (parent?: string) => (author: string, text: string) => {
+  const add = (parent?: string) => async (author: string, text: string) => {
+    if (remote) {
+      setBusy(true)
+      setError('')
+      try {
+        await addComment(article.slug, author, text, parent)
+        await refresh()
+        setWriting(null)
+      } catch {
+        setError('לא הצלחנו לשמור את התגובה. נסו שוב בעוד רגע.')
+      } finally {
+        setBusy(false)
+      }
+      return
+    }
     const now = new Date()
     setSaved({ ...saved, added: [...saved.added, { id: `own-${now.getTime()}`, author, text, parent, likes: 0, time: now.toISOString() }] })
     setWriting(null)
@@ -164,7 +206,7 @@ export function Comments({ article }: { article: Article }) {
                   ))}
                   {writing === thread.id && (
                     <li>
-                      <CommentForm label="התשובה שלכם" onSubmit={add(thread.id)} onCancel={() => setWriting(null)} />
+                      <CommentForm label="התשובה שלכם" onSubmit={add(thread.id)} onCancel={() => setWriting(null)} busy={busy} error={error} />
                     </li>
                   )}
                 </ul>
@@ -174,14 +216,20 @@ export function Comments({ article }: { article: Article }) {
         })}
       </ul>
       {writing === 'new' ? (
-        <CommentForm label="התגובה שלכם" onSubmit={add()} onCancel={() => setWriting(null)} />
+        <CommentForm label="התגובה שלכם" onSubmit={add()} onCancel={() => setWriting(null)} busy={busy} error={error} />
       ) : (
         <button type="button" className="button comments__add" onClick={() => setWriting('new')}>
           <PlusIcon />
           הוסיפו תגובה
         </button>
       )}
-      <p className="comments__note">{samples.length > 0 && 'התגובות המוצגות הן לדוגמה. '}תגובה שתוסיפו תישמר בדפדפן שלכם בלבד.</p>
+      <p className="comments__note">
+        {remote
+          ? loadFailed
+            ? 'לא הצלחנו לטעון את התגובות. נסו לרענן את הדף.'
+            : 'אין צורך להירשם. התגובות מוצגות לכולם.'
+          : `${samples.length > 0 ? 'התגובות המוצגות הן לדוגמה. ' : ''}תגובה שתוסיפו תישמר בדפדפן שלכם בלבד.`}
+      </p>
     </section>
   )
 }
