@@ -71,7 +71,7 @@ export const api = {
   login: (user: string, password: string) => call('/login', { method: 'POST', body: JSON.stringify({ user, password }) }),
   logout: () => call('/logout', { method: 'POST', body: '{}' }),
   comments: () => call<{ configured: boolean; comments?: AdminComment[] }>('/comments'),
-  deleteComment: (id: string) => call<{ removed: number }>(`/comments/${id}`, { method: 'DELETE' }),
+  deleteComment: (id: string) => call<{ removed: number }>(`/comments/${id}`, { method: 'DELETE', body: '{}' }),
   dashboard: (days: number) => call<Dashboard | { configured: false }>(`/dashboard?days=${days}`),
   me: () => call<{ site: string }>('/me'),
   content: () => call<Content>('/content'),
