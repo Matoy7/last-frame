@@ -22,6 +22,26 @@ export interface Upload {
   base64: string
 }
 
+export interface Dashboard {
+  configured: boolean
+  days: number
+  now_online: number
+  views: number
+  visitors: number
+  new_visitors: number
+  sessions: number
+  today: { views: number; visitors: number }
+  daily: { day: string; views: number; visitors: number; new: number }[]
+  devices: Partial<Record<'mobile' | 'tablet' | 'desktop', number>>
+  sources: { source: string; visitors: number }[]
+  pages: { slug: string; path: string; views: number; visitors: number }[]
+  other_pages: { path: string; views: number }[]
+  comments_today: number
+  comments_period: number
+  comments_total: number
+  latest_comments: { id: string; slug: string; author: string; body: string; reply: boolean; hidden: boolean; at: string }[]
+}
+
 export class SignedOut extends Error {}
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -39,6 +59,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const api = {
   login: (user: string, password: string) => call('/login', { method: 'POST', body: JSON.stringify({ user, password }) }),
   logout: () => call('/logout', { method: 'POST', body: '{}' }),
+  dashboard: (days: number) => call<Dashboard | { configured: false }>(`/dashboard?days=${days}`),
   me: () => call<{ site: string }>('/me'),
   content: () => call<Content>('/content'),
   deploy: () => call<{ status: string; conclusion: string | null; sha: string; at: string } | null>('/deploy'),

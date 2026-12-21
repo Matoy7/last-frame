@@ -1,3 +1,4 @@
+import { trackView } from './analytics.ts'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer.tsx'
@@ -26,6 +27,8 @@ export function App() {
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const firstRender = useRef(true)
+
+  useEffect(() => trackView(pathname), [pathname])
 
   useEffect(() => {
     document.title = documentTitle(pathname)

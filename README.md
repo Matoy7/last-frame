@@ -53,3 +53,10 @@ Every article uses one template, `src/pages/ArticlePage.tsx`. Every article is o
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds, deploys to GitHub Pages and checks that the site answers.
 The repository needs **Settings → Pages → Source: GitHub Actions**. The base path is taken from the Pages settings, and so is the address in link previews. `origin` in `src/content/site.ts` is used for local builds only.
+
+## Dashboard (visitor statistics)
+
+The admin has a **דשבורד** screen: new and unique visitors, page views, phone or desktop, where visitors come from, the most read articles and the latest comments.
+
+- The site counts visits itself (`src/analytics.ts`): a random id in the visitor's browser, no cookies, no IP addresses. Open any page with `?notrack` once to leave your own browser out. Bots are not counted.
+- Run `supabase/analytics.sql` once in the Supabase SQL Editor. The last result is the `ANALYTICS_TOKEN`: add it as a secret to the admin in Cloudflare and redeploy the admin. Only the admin's server sends it; the page views table cannot be read with the public key.

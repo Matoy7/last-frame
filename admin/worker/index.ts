@@ -1,4 +1,5 @@
 import { checkPassword, sessionCookie, signedIn, signedOutCookie, type Env } from './auth.ts'
+import { supabaseAnonKey, supabaseUrl } from '../../src/config/supabase.ts'
 import { commit, deployState, readFile, readFolder, readRaw, type Change } from './github.ts'
 
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -83,6 +84,21 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
     ])
     const articles = Object.values(files).map((t) => JSON.parse(t))
     return json({ articles, home, reviewers: JSON.parse(reviewers ?? '[]') })
+  }
+
+  if (path === '/api/dashboard' && method === 'GET') {
+    if (!env.ANALYTICS_TOKEN) return json({ configured: false })
+    const days = Math.min(365, Math.max(1, Number(new URL(request.url).searchParams.get('days')) || 30))
+    const res = await fetch(`${supabaseUrl}/rest/v1/rpc/admin_dashboard`, {
+      method: 'POST',
+      headers: { apikey: supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.ANALYTICS_TOKEN, days }),
+    })
+    if (!res.ok) {
+      console.error('dashboard', res.status, await res.text())
+      return fail('לא הצלחנו לקרוא את הנתונים. בדקו ש־analytics.sql הורץ ושהמפתח ANALYTICS_TOKEN נכון.', 502)
+    }
+    return json({ configured: true, ...((await res.json()) as object) })
   }
 
   if (path === '/api/deploy' && method === 'GET') return json(await deployState(env))

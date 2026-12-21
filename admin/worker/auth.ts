@@ -4,6 +4,8 @@ export interface Env {
   ADMIN_USER: string
   ADMIN_PASSWORD: string
   GITHUB_TOKEN: string
+  /** Key of the dashboard numbers, made by supabase/analytics.sql. */
+  ANALYTICS_TOKEN?: string
   REPO: string
   BRANCH: string
   SITE_URL: string

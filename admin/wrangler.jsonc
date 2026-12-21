@@ -3,6 +3,7 @@
 //   ADMIN_USER      the user name
 //   ADMIN_PASSWORD  the password
 //   GITHUB_TOKEN    a fine-grained GitHub token for Matoy7/last-frame: Contents and Actions, read and write
+//   ANALYTICS_TOKEN the key printed by supabase/analytics.sql, for the dashboard numbers (optional)
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "last-frame-admin",

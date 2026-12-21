@@ -3,13 +3,15 @@ import { Wordmark } from '../../src/components/Wordmark.tsx'
 import { reviewers as siteWriters } from '../../src/content/reviewers.ts'
 import { featureSources, previewImages, reviewerUrl, stillSources } from '../../src/content/images.ts'
 import { api, SignedOut, type Content, type Writer } from './api.ts'
+import { Dashboard } from './Dashboard.tsx'
 import { Editor } from './Editor.tsx'
 import { List } from './List.tsx'
 import { Login } from './Login.tsx'
 
-type Route = { page: 'list' } | { page: 'edit'; slug: string | null }
+type Route = { page: 'list' } | { page: 'dashboard' } | { page: 'edit'; slug: string | null }
 const readRoute = (): Route => {
   const h = location.hash.slice(1)
+  if (h === 'dashboard') return { page: 'dashboard' }
   if (h === 'new') return { page: 'edit', slug: null }
   if (h.startsWith('edit/')) return { page: 'edit', slug: decodeURIComponent(h.slice(5)) }
   return { page: 'list' }
@@ -87,7 +89,7 @@ export function App() {
   }, [publishing, handle])
 
   const go = (r: Route) => {
-    location.hash = r.page === 'list' ? '' : r.slug ? `edit/${encodeURIComponent(r.slug)}` : 'new'
+    location.hash = r.page === 'list' ? '' : r.page === 'dashboard' ? 'dashboard' : r.slug ? `edit/${encodeURIComponent(r.slug)}` : 'new'
     window.scrollTo(0, 0)
   }
   const saved = (message: string) => {
@@ -113,6 +115,12 @@ export function App() {
             {publishing.state === 'running' ? 'האתר מתעדכן…' : publishing.state === 'done' ? 'האתר עודכן' : 'עדכון האתר נכשל, נסו לשמור שוב'}
           </span>
         )}
+        <a className="link" href="#" aria-current={route.page === 'list' || route.page === 'edit' ? 'page' : undefined}>
+          כתבות
+        </a>
+        <a className="link" href="#dashboard" aria-current={route.page === 'dashboard' ? 'page' : undefined}>
+          דשבורד
+        </a>
         <span className="top__spacer" />
         <a className="link" href={site} target="_blank" rel="noreferrer">
           לאתר
@@ -132,6 +140,8 @@ export function App() {
         )}
         {!content ? (
           !loadError && <p className="loading">טוען את הכתבות…</p>
+        ) : route.page === 'dashboard' ? (
+          <Dashboard content={content} site={site} />
         ) : route.page === 'list' ? (
           <List content={content} site={site} onOpen={(slug) => go({ page: 'edit', slug })} onSaved={saved} />
         ) : (
