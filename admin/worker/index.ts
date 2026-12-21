@@ -101,6 +101,35 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
     return json({ configured: true, ...((await res.json()) as object) })
   }
 
+  if (path === '/api/comments' && method === 'GET') {
+    if (!env.ANALYTICS_TOKEN) return json({ configured: false })
+    const res = await fetch(`${supabaseUrl}/rest/v1/rpc/admin_comments`, {
+      method: 'POST',
+      headers: { apikey: supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.ANALYTICS_TOKEN }),
+    })
+    if (!res.ok) {
+      console.error('comments', res.status, await res.text())
+      return fail('לא הצלחנו לקרוא את התגובות. בדקו ש־comments-admin.sql הורץ ב־Supabase.', 502)
+    }
+    return json({ configured: true, comments: await res.json() })
+  }
+
+  const comment = path.match(/^\/api\/comments\/([0-9a-f-]{36})$/)
+  if (comment && method === 'DELETE') {
+    if (!env.ANALYTICS_TOKEN) return fail('חסר ANALYTICS_TOKEN', 400)
+    const res = await fetch(`${supabaseUrl}/rest/v1/rpc/admin_delete_comment`, {
+      method: 'POST',
+      headers: { apikey: supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: env.ANALYTICS_TOKEN, comment_id: comment[1] }),
+    })
+    if (!res.ok) {
+      console.error('delete comment', res.status, await res.text())
+      return fail('המחיקה נכשלה. בדקו ש־comments-admin.sql הורץ ב־Supabase.', 502)
+    }
+    return json({ removed: await res.json() })
+  }
+
   if (path === '/api/deploy' && method === 'GET') return json(await deployState(env))
 
   const upload = path.match(/^\/api\/uploads\/((?:reviewers\/)?[a-z0-9-]+\.(?:jpg|jpeg|png|webp))$/)

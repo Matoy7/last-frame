@@ -987,3 +987,7 @@ textarea.input {
     padding-inline: var(--space-2);
   }
 }
+
+.comments-feed li.is-reply {
+  margin-inline-start: var(--space-4);
+}

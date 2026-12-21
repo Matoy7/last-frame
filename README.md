@@ -60,3 +60,7 @@ The admin has a **דשבורד** screen: new and unique visitors, page views, ph
 
 - The site counts visits itself (`src/analytics.ts`): a random id in the visitor's browser, no cookies, no IP addresses. Open any page with `?notrack` once to leave your own browser out. Bots are not counted.
 - Run `supabase/analytics.sql` once in the Supabase SQL Editor. The last result is the `ANALYTICS_TOKEN`: add it as a secret to the admin in Cloudflare and redeploy the admin. Only the admin's server sends it; the page views table cannot be read with the public key.
+
+### Managing comments from the admin
+
+The admin has a **תגובות** screen: every comment grouped by review, with a delete button (replies go with their comment). Run `supabase/comments-admin.sql` once in the Supabase SQL Editor (it uses the same `ANALYTICS_TOKEN`, no new token) and redeploy the admin.

@@ -267,7 +267,7 @@ export function Dashboard({ content, site }: { content: Content; site: string })
                 ))}
               </ul>
             )}
-            <p className="muted">להסתרת תגובה: בטבלה comments ב־Supabase מסמנים hidden.</p>
+            <a className="link" href="#comments">לכל התגובות, לפי ביקורת, ולמחיקה</a>
           </section>
         </>
       )}

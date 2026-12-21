@@ -22,6 +22,17 @@ export interface Upload {
   base64: string
 }
 
+export interface AdminComment {
+  id: string
+  parent_id: string | null
+  slug: string
+  author: string
+  body: string
+  likes: number
+  hidden: boolean
+  at: string
+}
+
 export interface Dashboard {
   configured: boolean
   days: number
@@ -59,6 +70,8 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const api = {
   login: (user: string, password: string) => call('/login', { method: 'POST', body: JSON.stringify({ user, password }) }),
   logout: () => call('/logout', { method: 'POST', body: '{}' }),
+  comments: () => call<{ configured: boolean; comments?: AdminComment[] }>('/comments'),
+  deleteComment: (id: string) => call<{ removed: number }>(`/comments/${id}`, { method: 'DELETE' }),
   dashboard: (days: number) => call<Dashboard | { configured: false }>(`/dashboard?days=${days}`),
   me: () => call<{ site: string }>('/me'),
   content: () => call<Content>('/content'),
