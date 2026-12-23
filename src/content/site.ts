@@ -27,6 +27,11 @@ export const pages: PageMeta[] = [
   { path: '/design-system', title: 'מערכת העיצוב', internal: true },
 ]
 
+/** Article addresses that were renamed: the old link opens the new one. */
+export const renamedArticles: Record<string, string> = {
+  'klynt-aystvvd-haysh-shla-hyh-tzryk-lvmr-hrbh': 'clint-eastwood',
+}
+
 /** Former addresses, kept so links shared before the sections were renamed still work. */
 export const redirects: Record<string, string> = {
   '/lists': '/opinions',

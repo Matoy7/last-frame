@@ -9,7 +9,7 @@ import sharp from 'sharp'
 import { articles, articlePath, articleFullTitle, articleTitle, isSample } from '../src/content/articles.ts'
 import { reviewers } from '../src/content/reviewers.ts'
 import { reviewStars } from '../src/content/rating.ts'
-import { pages, redirects, site } from '../src/content/site.ts'
+import { pages, redirects, renamedArticles, site } from '../src/content/site.ts'
 
 const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(join(dist, 'index.html'), 'utf8')
@@ -106,6 +106,17 @@ const routes = [
 for (const route of routes) {
   await mkdir(join(dist, route.path), { recursive: true })
   await writeFile(join(dist, route.path, 'index.html'), render(route))
+}
+// An old article address answers with the new article's share tags and sends the reader on.
+for (const [oldSlug, newSlug] of Object.entries(renamedArticles)) {
+  const target = routes.find((r) => r.article?.slug === newSlug)
+  if (!target) throw new Error(`renamedArticles: no article ${newSlug}`)
+  const newUrl = urlOf(target.path)
+  const stub = render(target)
+    .replace(/<link rel="canonical"[^>]*>/, () => `<meta name="robots" content="noindex" />\n    <link rel="canonical" href="${escape(newUrl)}" />\n    <meta http-equiv="refresh" content="0; url=${escape(newUrl)}" />`)
+    .replace('</head>', () => `<script>location.replace(${JSON.stringify(newUrl)})</script></head>`)
+  await mkdir(join(dist, 'article', oldSlug), { recursive: true })
+  await writeFile(join(dist, 'article', oldSlug, 'index.html'), stub)
 }
 const indexable = routes.filter((r) => !r.internal && !(r.article && isSample(r.article)) && !(r.path in redirects))
 const entry = (r) => `  <url><loc>${urlOf(r.path)}</loc>${r.article ? `<lastmod>${r.article.date}</lastmod>` : ''}</url>`
