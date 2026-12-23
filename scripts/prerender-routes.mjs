@@ -4,6 +4,8 @@
 // so each page also gets its own description and share tags here.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { existsSync } from 'node:fs'
+import sharp from 'sharp'
 import { articles, articlePath, articleFullTitle, articleTitle, isSample } from '../src/content/articles.ts'
 import { reviewers } from '../src/content/reviewers.ts'
 import { reviewStars } from '../src/content/rating.ts'
@@ -14,6 +16,29 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 // On GitHub the address comes from the Pages settings, so it follows a change of domain.
 const root = (process.env.SITE_ORIGIN || site.origin) + (process.env.BASE_PATH ?? '/last-frame/')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+const assets = new URL('../src/assets/', import.meta.url).pathname
+
+/** The article's own picture, if it has one, as the file to make its share image from. */
+function ownPicture(a) {
+  const options = [
+    a.wide && `features/${a.wide}-1440.webp`,
+    a.still && `stills/${a.still}-1128.webp`,
+    a.photo && `features/${a.photo}-1440.webp`,
+    a.thumb && `thumbs/${a.thumb}.webp`,
+  ].filter(Boolean)
+  return options.map((f) => join(assets, f)).find((f) => existsSync(f))
+}
+
+/** 1200 x 630 share picture per article, cut from its own picture. Pages without one keep the site's picture. */
+const shareImages = new Map()
+await mkdir(join(dist, 'share'), { recursive: true })
+for (const a of articles) {
+  const file = ownPicture(a)
+  if (!file) continue
+  await sharp(file).resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(dist, 'share', `${a.slug}.jpg`))
+  shareImages.set(a.slug, `${root}share/${a.slug}.jpg`)
+}
 
 const urlOf = (path) => root + (path === '/' ? '' : `${path.slice(1)}/`)
 
@@ -30,7 +55,7 @@ function structuredData(path, article) {
     datePublished: article.date,
     dateModified: article.date,
     mainEntityOfPage: urlOf(path),
-    image: [`${root}share.jpg`],
+    image: [shareImages.get(article.slug) ?? `${root}share.jpg`],
     author: { '@type': 'Person', name: reviewers[article.reviewer]?.name ?? site.name },
     publisher,
   }
@@ -45,6 +70,7 @@ function structuredData(path, article) {
 }
 
 function render({ path, title, description = site.description, type = 'website', internal = false, article }) {
+  const image = (article && shareImages.get(article.slug)) || `${root}share.jpg`
   const fullTitle = path === '/' ? `${site.name} | ${title}` : `${title} | ${site.name}`
   const tags = [
     ...(internal || (article && isSample(article)) ? [['name', 'robots', 'noindex']] : []),
@@ -55,11 +81,11 @@ function render({ path, title, description = site.description, type = 'website',
     ['property', 'og:title', path === '/' ? fullTitle : title],
     ['property', 'og:description', description],
     ...(path ? [['property', 'og:url', urlOf(path)]] : []),
-    ['property', 'og:image', `${root}share.jpg`],
+    ['property', 'og:image', image],
     ['property', 'og:image:type', 'image/jpeg'],
     ['property', 'og:image:width', '1200'],
     ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', site.name],
+    ['property', 'og:image:alt', article ? articleTitle(article) : site.name],
     ['name', 'twitter:card', 'summary_large_image'],
   ]
   const metas = tags.map(([kind, key, value]) => `<meta ${kind}="${key}" content="${escape(value)}" />`)
