@@ -23,7 +23,11 @@ export function Spotlight({ article }: { article: Article }) {
         <p className="tag">{article.kicker}</p>
         <h2 id="spotlight-title" className="spotlight__title">
           <Link to={articlePath(article)} className="spotlight__link">
-            {article.lines.join(' ')}
+            {article.lines.map((line) => (
+              <span key={line} className="spotlight__line">
+                {line}{' '}
+              </span>
+            ))}
           </Link>
         </h2>
         <p className="spotlight__deck">{article.deck}</p>
