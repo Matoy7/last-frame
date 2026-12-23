@@ -67,8 +67,10 @@
     min-height: 400px;
   }
 
+  /* Wider box, same picture scale: the fade starts further right, past the older face. */
   .spotlight__image {
-    width: 55%;
+    width: 60%;
+    mask-image: linear-gradient(to right, #000 84%, transparent);
   }
 
   .spotlight__content {
