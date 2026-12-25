@@ -35,6 +35,8 @@ export function thumbUrl(article: Article): string | undefined {
   if (article.thumb) return thumbs[`../assets/thumbs/${article.thumb}.webp`]
   if (article.wide) return features[`../assets/features/${article.wide}-720.webp`]
   if (article.still) return stills[`../assets/stills/${article.still}-564.webp`]
+  // Opinion pieces with no picture of their own take the cinema photograph their listing page already shows.
+  if (article.section === 'opinion' && article.photo) return features[`../assets/features/${article.photo}-720.webp`]
   return undefined
 }
 
