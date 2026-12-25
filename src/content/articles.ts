@@ -118,10 +118,10 @@ export interface Topic {
 
 const topicSection: Record<string, Section> = { '/reviews': 'reviews', '/events': 'events', '/opinions': 'opinion' }
 
-/** The three newest of the section, newest first. Same-day articles keep the order of the listing page. */
+/** The three newest of the section, newest first, without the article already shown large above. Same-day articles keep the order of the listing page. */
 function newest(section: Section | undefined, count: number) {
   return articles
-    .filter((a) => a.section === section)
+    .filter((a) => a.section === section && a.slug !== spotlight.slug)
     .map((a, i) => ({ a, i }))
     .sort((x, y) => y.a.date.localeCompare(x.a.date) || x.i - y.i)
     .slice(0, count)
