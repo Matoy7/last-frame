@@ -116,4 +116,20 @@ export interface Topic {
   items: Article[]
 }
 
-export const topics: Topic[] = data.home.topics.map((t) => ({ ...t, tone: t.tone as TopicTone, items: pick(...t.items) }))
+const topicSection: Record<string, Section> = { '/reviews': 'reviews', '/events': 'events', '/opinions': 'opinion' }
+
+/** The three newest of the section, newest first. Same-day articles keep the order of the listing page. */
+function newest(section: Section | undefined, count: number) {
+  return articles
+    .filter((a) => a.section === section)
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => y.a.date.localeCompare(x.a.date) || x.i - y.i)
+    .slice(0, count)
+    .map((x) => x.a)
+}
+
+export const topics: Topic[] = data.home.topics.map((t) => ({
+  ...t,
+  tone: t.tone as TopicTone,
+  items: topicSection[t.path] ? newest(topicSection[t.path], 3) : pick(...t.items),
+}))
